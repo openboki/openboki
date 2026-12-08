@@ -35,9 +35,12 @@ describe("科目が合っていて金額だけ違う仕訳", () => {
     expect(result.feedback).toContain("金額");
   });
 
+  // 正解にもwrong_patternsにも無い科目として貸付金を使う(現金は#640で専用の誤答パターンを持つ)
+  const other = "loans_receivable";
+
   it("alternativesの科目でも金額の説明になる", () => {
-    const alternative = { debit: [{ account: "cash", amount: 50000 }], credit: [{ account: "equipment", amount: 50000 }] };
-    const result = gradePost({ ...task, alternatives: [alternative] }, entry(5000, 5000, ["cash", "equipment"]));
+    const alternative = { debit: [{ account: other, amount: 50000 }], credit: [{ account: "equipment", amount: 50000 }] };
+    const result = gradePost({ ...task, alternatives: [alternative] }, entry(5000, 5000, [other, "equipment"]));
     expect(result.correct).toBe(false);
     expect(result.feedback).toContain("金額");
     expect(result.feedback).not.toContain("何が動くはず");
@@ -53,12 +56,12 @@ describe("科目が合っていて金額だけ違う仕訳", () => {
   });
 
   it("科目が違えば金額の説明にしない", () => {
-    const result = gradePost(task, entry(5000, 5000, ["cash", "equipment"]));
+    const result = gradePost(task, entry(5000, 5000, [other, "equipment"]));
     expect(result.feedback).toContain("何が動くはず");
   });
 
   it("余分な科目があるときは金額の説明にしない", () => {
-    const result = gradePost(task, { debit: [{ account: "accounts_receivable_other", amount: 5000 }, { account: "cash", amount: 5000 }], credit: [{ account: "equipment", amount: 10000 }] });
+    const result = gradePost(task, { debit: [{ account: "accounts_receivable_other", amount: 5000 }, { account: other, amount: 5000 }], credit: [{ account: "equipment", amount: 10000 }] });
     expect(result.feedback).toContain("何が動くはず");
   });
 });
