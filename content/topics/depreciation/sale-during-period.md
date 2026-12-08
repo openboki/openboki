@@ -165,6 +165,9 @@ wrong_patterns:
   - match: { credit: [{ account: equipment, amount: 420000 }] }
     misconception: accumulated_depreciation_left_on_sale
     feedback: 備品は取得原価の720,000で帳簿に載っています。右で720,000をすべて消し、累計額240,000は左で消しましょう。
+  - match: { credit: [{ account: equipment, amount: 480000 }] }
+    misconception: accumulated_depreciation_left_on_sale
+    feedback: 480,000は期首の帳簿価額で、帳簿に480,000という金額は載っていません。備品は取得原価の720,000で載っているので、右で720,000をすべて消し、累計額240,000は左で消しましょう。
   - match: { credit: [{ account: equipment, amount: 400000 }] }
     misconception: asset_removed_at_sale_price
     feedback: 消すのは売った金額ではなく、帳簿に載っている金額です。備品は取得原価の720,000を右で消します。
@@ -356,6 +359,9 @@ wrong_patterns:
   - match: { credit: [{ account: vehicle, amount: 198000 }] }
     misconception: accumulated_depreciation_left_on_sale
     feedback: 車両運搬具は取得原価の360,000で帳簿に載っています。右で360,000をすべて消し、累計額108,000は左で消しましょう。
+  - match: { credit: [{ account: vehicle, amount: 252000 }] }
+    misconception: accumulated_depreciation_left_on_sale
+    feedback: 252,000は期首の帳簿価額で、帳簿に252,000という金額は載っていません。車両運搬具は取得原価の360,000で載っているので、右で360,000をすべて消し、累計額108,000は左で消しましょう。
   - match: { credit: [{ account: vehicle, amount: 210000 }] }
     misconception: asset_removed_at_sale_price
     feedback: 消すのは売った金額ではなく、帳簿に載っている金額です。車両運搬具は取得原価の360,000を右で消します。
