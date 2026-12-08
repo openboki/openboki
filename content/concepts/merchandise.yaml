@@ -46,7 +46,7 @@ concepts:
     example: 掛けで60,000円分を納品すると売掛金が60,000増え、月末に入金されると売掛金が減って預金が増える。
     requires: [credit_transaction, asset]
     related: [accounts_payable, revenue]
-    contrasts: [accounts_payable]
+    contrasts: [accounts_payable, non_trade_receivable_payable]
   - id: accounts_payable
     name: 買掛金
     reading: [かいかけきん]
@@ -55,7 +55,7 @@ concepts:
     example: 問屋から豆40,000円分を掛けで仕入れると買掛金が40,000増え、月末に払うと買掛金と現金が減る。
     requires: [credit_transaction, liability]
     related: [accounts_receivable, purchase]
-    contrasts: [accounts_receivable]
+    contrasts: [accounts_receivable, non_trade_receivable_payable]
   - id: returns
     name: 返品
     reading: [へんぴん]
