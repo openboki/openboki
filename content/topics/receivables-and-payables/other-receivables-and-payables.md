@@ -90,6 +90,12 @@ wrong_patterns:
   - match: { debit: [{ account: equipment }], credit: [{ account: accounts_payable_other }] }
     misconception: nontrade_receivable_payable_confused
     feedback: 向きと科目の2つが違います。減る備品は右、増える科目は左です。増えるのは「後で払う義務」の未払金ではなく、代金をこれから受け取る「後で受け取る権利」の未収入金です。
+  - match: { debit: [{ account: cash }] }
+    no_misconception: 代金は来月受け取るという取引文の読み落としで、考え方の誤解ではない
+    feedback: 代金は来月振り込まれます。まだ受け取っていないので、増えるのは現金ではなく「後で受け取る権利」の未収入金です。
+  - match: { debit: [{ account: bank_deposit }] }
+    no_misconception: 代金は来月受け取るという取引文の読み落としで、考え方の誤解ではない
+    feedback: 代金は来月振り込まれます。まだ受け取っていないので、増えるのは普通預金ではなく「後で受け取る権利」の未収入金です。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも50,000にしましょう。
 hint: 左に未収入金50,000、右に備品50,000です。
