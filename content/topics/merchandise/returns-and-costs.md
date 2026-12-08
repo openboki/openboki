@@ -58,10 +58,13 @@ wrong_patterns:
     misconception: incidental_cost_separate
     feedback: この取引の運賃はお店が負担するので、豆の値段の一部です。発送費ではなく、仕入に含めて52,000にしましょう。
   - match: { debit: [{ account: purchases, amount: 50000 }] }
-    feedback: この取引の運賃2,000はお店が負担するので、仕入に含めます。仕入は52,000です。
+    no_misconception: 運賃を書かなかった書き漏れ。別の費用には書いていないので、仕入の運賃を別の費用にする誤解は当てない(Issue #80)
+    feedback: この取引の運賃2,000はお店が負担するので、豆の値段の一部として仕入に含めます。仕入は52,000です。
   - match: { credit: [{ account: cash, amount: 52000 }] }
-    feedback: 豆の代金50,000は掛け(買掛金)で、現金で払ったのは運賃の2,000だけです。右を2行に分けてみましょう。
+    misconception: credit_purchase_paid_in_cash
+    feedback: 豆の代金50,000は掛け(買掛金)で、まだ払っていません。現金で払ったのは運賃の2,000だけです。右を買掛金50,000と現金2,000の2行に分けてみましょう。
   - match: { credit: [{ account: accounts_payable, amount: 52000 }] }
+    no_misconception: 運賃を運送会社に現金で払ったという条件の読み落としで、考え方の誤解ではない(仕入52,000は合っている)
     feedback: 掛けにしたのは豆の代金50,000だけです。運賃2,000は運送会社に現金で払ったので、右を買掛金と現金の2行に分けてみましょう。
   - match: { swapped: true }
     misconception: debit_means_increase
@@ -143,7 +146,8 @@ wrong_patterns:
     misconception: shipping_in_purchases
     feedback: 売るときの運賃は仕入ではありません。発送費という費用を左に書きます。
   - match: { credit: [{ account: sales, amount: 28500 }] }
-    feedback: 売上から運賃を引きません。売上は30,000のまま、運賃は発送費として別に書きます。
+    misconception: shipping_mixed_into_sale
+    feedback: 売上から運賃を引きません。売上は焼き菓子の代金30,000のまま、お店が負担した運賃は発送費として別の行に書きます。
   - match: { debit: [{ account: cash, amount: 30000 }] }
     misconception: receivable_is_cash
     feedback: 代金はまだ受け取っていません。左は売掛金30,000です。
@@ -168,10 +172,13 @@ wrong_patterns:
     misconception: shipping_mixed_into_sale
     feedback: 売掛金は焼き菓子の代金30,000のままで、運賃の分を引かずに書きます。お店は運賃を現金で払ったので、右に現金1,500の行が要ります。
   - match: { debit: [{ account: accounts_receivable }, { account: shipping_expense }], credit: [{ account: sales }, { account: cash }] }
+    no_misconception: 4つの科目はそろっていて金額の打ち間違いで、考え方の誤解ではない
     feedback: 科目は合っています。金額をもう一度確かめましょう。
   - match: { debit: [{ account: accounts_receivable, amount: 30000 }], credit: [{ account: sales, amount: 30000 }] }
+    no_misconception: 売った分の2行は合っていて、運賃の2行の書き漏れ。運賃の扱いの誤解ではない
     feedback: 売掛金と売上の30,000は合っています。運賃の支払いも同じ取引なので、左に発送費1,500、右に現金1,500の行が要ります。
   - match: { debit: [{ account: shipping_expense, amount: 1500 }], credit: [{ account: cash, amount: 1500 }] }
+    no_misconception: 運賃の2行は合っていて、売った分の2行の書き漏れ。運賃の扱いの誤解ではない
     feedback: 発送費1,500と現金1,500は合っています。焼き菓子を掛けで売った分も同じ取引なので、左に売掛金30,000、右に売上30,000の行が要ります。
 hint: 左に売掛金30,000と発送費1,500、右に売上30,000と現金1,500です。
 success: 売上は30,000のまま、発送費1,500が費用に並びました。同じお店負担の運賃でも、仕入れるときは仕入に含め、売るときは発送費。向きで扱いが変わります。
@@ -202,7 +209,8 @@ wrong_patterns:
     misconception: return_as_new_transaction
     feedback: 割れた菓子が返ってきても、損を新しく記録するのではありません。返品は元の売上を取り消す逆仕訳なので、左に売上を書きます。
   - match: { credit: [{ account: cash }] }
-    feedback: 代金はまだ受け取っていなかったので、現金は動きません。減るのは売掛金(受け取る権利)です。
+    misconception: receivable_is_cash
+    feedback: 掛けで売った菓子なので、代金はまだ受け取っておらず、返されても現金は動きません。減るのは売掛金(受け取る権利)です。
   - match: { credit: [{ account: accounts_payable }] }
     misconception: receivable_payable_confused
     feedback: 買掛金は問屋に払う義務です。お客さんから受け取る権利が減るので、右は売掛金です。
@@ -226,16 +234,19 @@ wrong_patterns:
     misconception: incidental_cost_separate
     feedback: 運賃2,000は仕入に含めます。52,000から返品10,000を引きましょう。
   - match: 52000
-    feedback: 返品した10,000分は仕入から引きます。
+    misconception: return_as_new_transaction
+    feedback: 返品は元の仕入の一部を取り消すことなので、返品した10,000分は仕入から引きます。52,000 − 10,000です。
   - match: 40000
     misconception: incidental_cost_separate
     feedback: 運賃を引いてしまっています。仕入は運賃込みの52,000から、返品10,000を引いた金額です。
   - match: 132000
+    no_misconception: 結果の表の仕入(先月までを含む合計)をそのまま答えた問いの読み違いで、考え方の誤解ではない
     feedback: 132,000は結果の損益計算書の仕入で、先月までの90,000を含んだ合計です。今月の分だけを、運賃込みの仕入から返品を引いて求めましょう。
   - match: 62000
     misconception: return_as_new_transaction
     feedback: 返品は元の仕入の取り消しなので、足さずに引きます。
   - match: 122000
+    no_misconception: 返品をすでに引いた結果の表の合計から、もう一度返品を引いた問いの読み違いで、考え方の誤解ではない
     feedback: 結果の損益計算書の仕入は先月までの90,000を含み、返品もすでに引かれた合計です。そこからさらに引かず、今月の運賃込みの仕入から返品を引いて求めましょう。
 hint: 52,000 − 10,000。
 success: 今月の仕入は42,000円。運賃は足して、返品は引く。これが仕入の純額です。
