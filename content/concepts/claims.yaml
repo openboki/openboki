@@ -48,7 +48,7 @@ concepts:
     example: 古いショーケースを50,000円で売り、代金は来月なら未収入金。新しい椅子を80,000円で買い、代金は来月なら未払金。
     requires: [asset, liability]
     related: []
-    contrasts: []
+    contrasts: [accounts_receivable, accounts_payable]
   - id: advance_payment_receipt
     name: 前払金・前受金
     reading: [まえばらいきん, まえうけきん]
@@ -56,7 +56,7 @@ concepts:
     summary: 手付金を払った時点では商品を受け取る権利を持っているだけなので前払金(資産)。受け取った側は商品を渡す義務があるので前受金(負債)。商品が動いたときに仕入や売上へ振り替える。
     example: 新しい豆の予約で10,000円を先に払えば前払金。豆が届いたら、その10,000円は仕入の一部になる。
     requires: [asset, liability]
-    related: []
+    related: [purchase, revenue]
     contrasts: []
   - id: advances_and_deposits
     name: 立替金・預り金
