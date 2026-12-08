@@ -22,6 +22,7 @@ export function ResetUnitDialog({ unitId, unitTitle, open, onOpenChange, onReset
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
   const done = useRef(false);
+  const returnTo = useRef<HTMLElement | null>(null);
 
   const reset = async () => {
     setPending(true);
@@ -49,11 +50,19 @@ export function ResetUnitDialog({ unitId, unitTitle, open, onOpenChange, onReset
     >
       <DialogContent
         showCloseButton={false}
+        // DialogTriggerを使わない制御モードなので、Radixは閉じたあとの戻し先を持たない。開いたボタンを覚えておく(Issue #648)
+        onOpenAutoFocus={() => {
+          returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        }}
         onCloseAutoFocus={(e) => {
-          if (!done.current) return;
-          done.current = false;
           e.preventDefault();
-          focusAfterReset();
+          if (done.current) {
+            done.current = false;
+            focusAfterReset();
+          } else {
+            returnTo.current?.focus();
+          }
+          returnTo.current = null;
         }}
       >
         <DialogHeader>
