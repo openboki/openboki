@@ -69,6 +69,9 @@ wrong_patterns:
   - match: { debit: [{ account: loans_payable }] }
     misconception: lender_borrower_confused
     feedback: 借入金は自分が借りたときの科目です。今回は貸した側なので貸付金です。
+  - match: { credit: [{ account: loans_payable }] }
+    misconception: lender_borrower_confused
+    feedback: 貸した側に借入金は出てきません。借入金は自分が借りたときの科目です。出ていったのは普通預金なので、右は普通預金です。
   - match: { debit: [{ account: interest_expense }] }
     misconception: lending_is_expense
     feedback: 貸したお金は費用ではありません。返してもらう権利として資産に残ります。
@@ -111,6 +114,9 @@ wrong_patterns:
   - match: { asset: none, revenue: increase }
     no_misconception: 収益は見えていて預金が増えることだけの見落としで、貸付金が減ると見たかはこの回答だけでは決められない(収益も見ていない回答は貸付金の返済と見た予想で捕まえる)
     feedback: 利息が預金に振り込まれたので、資産は増えます。貸付金は減りませんが、普通預金が増えます。
+  - match: { asset: decrease }
+    misconception: interest_is_loan_return
+    feedback: 利息を受け取っても貸付金は減りません。元本の100,000円は別の入金で戻ります。利息2,000円が普通預金に入ったので、資産は増えます。
   - match: { equity: none }
     no_misconception: 収益と純資産のつながりの見落としで、利息の考え方の誤りではない
     feedback: 収益が増えると当期純利益が増え、純資産も増えます。
@@ -255,6 +261,9 @@ wrong_patterns:
   - match: { liability: none }
     no_misconception: 借入金が減ることの見落としで、返済をどう考えたかはこの回答だけでは決められない(費用と見た回答は費用の予想で捕まえる)
     feedback: 100,000円返したので、借入金という義務が減ります。
+  - match: { liability: increase }
+    no_misconception: 借入金が増えるのは借りたときで、返済と借り入れの向きの取り違え。費用と見た回答は費用の予想で捕まえる
+    feedback: 借入金が増えるのは、銀行からお金を借りたときです。今回は100,000円返したので、借入金という義務は減ります。
   - match: { equity: decrease }
     no_misconception: 資産と負債が同じだけ減ることの見落としで、返済を費用と見た回答は費用の予想で捕まえる
     feedback: 資産と負債が同じだけ減るので、差し引きの純資産は変わりません。
