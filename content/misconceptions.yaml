@@ -236,8 +236,8 @@ misconceptions:
     remediation: merchandise/credit-transactions
   - id: receivable_collection_is_sale
     name: 回収のときにもう一度売上
-    description: 売掛金や未収入金を回収したときに、売上をもう一度記録してしまう
-    correct: 代金を受け取る権利(売掛金・未収入金)は、売ったときに記録済み。回収では権利(資産)が現金や預金(資産)に変わるだけで、売上は増えない
+    description: 売掛金などの「後で代金を受け取る権利」を回収したときに、売上をもう一度記録してしまう
+    correct: 代金を受け取る権利(売掛金など)は、売ったときに記録済み。回収では権利(資産)が現金や預金(資産)に変わるだけで、売上は増えない
     concepts: [accounts_receivable, revenue]
     remediation: merchandise/credit-transactions
   - id: uncollectible_receivable_kept
@@ -345,7 +345,7 @@ misconceptions:
   - id: payable_payment_is_purchase
     name: 支払いのときにもう一度仕入
     description: 買掛金を支払ったときに、仕入をもう一度記録してしまう
-    correct: 仕入は商品を受け取ったときに記録済み。支払いでは買掛金(負債)が減り、払ったお金(現金や当座預金)が減るだけで、仕入は増えない
+    correct: 仕入は商品を受け取ったときに記録済み。支払いでは買掛金(負債)が減り、払ったお金(現金や預金)が減るだけで、仕入は増えない
     concepts: [accounts_payable, purchase]
     remediation: merchandise/credit-transactions
   - id: return_as_new_transaction
@@ -477,7 +477,7 @@ misconceptions:
   - id: deposit_kinds_confused
     name: 預金はどれも同じ科目
     description: 当座預金と普通預金を区別せず、どちらも「預金」として同じ科目で記録してしまう
-    correct: 普通預金と当座預金は別の口座で、別の勘定科目。普通預金から当座預金へ移したら、増える当座預金が左、減る普通預金が右
+    correct: 普通預金と当座預金は別の口座で、別の勘定科目。「預金」とひとまとめにせず、お金が実際に出入りした口座の科目で書く
     concepts: [checking_account, account_title]
     remediation: cash-and-deposits/checking-account
   - id: petty_cash_is_expense
