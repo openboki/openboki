@@ -1643,6 +1643,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
           onExit={exitTour}
           onPane={setPane}
           onLeaveUnit={() => saveProgress(unit.steps.length - 1)}
+          returnTo={returnFrom && returnTitle ? { href: `/units/${returnFrom}`, title: returnTitle } : undefined}
         />
       )}
       {/* 横向きのスマホのように低い画面では、50dvhだとタブ列と合わせて結果の表が150px前後しか残らないので上限を詰める(Issue #409) */}
