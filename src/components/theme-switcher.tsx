@@ -62,15 +62,30 @@ const getTheme = () => {
 };
 const getMode = () => readStorage(MODE_STORAGE_KEY, isMode, "auto");
 
+// transitionを持つ要素(ボタンなど)だけが旧テーマの色から補間され、一瞬中間色が混ざるのを防ぐ。
+// 切り替えの間だけtransitionを止め、再計算させてから外す(next-themesのdisableTransitionOnChangeと同じ方法)
+function withoutTransition(change: () => void) {
+  const style = document.createElement("style");
+  style.textContent = "*,*::before,*::after{transition:none!important}";
+  document.head.appendChild(style);
+  change();
+  void getComputedStyle(document.body).opacity;
+  requestAnimationFrame(() => style.remove());
+}
+
 function applyTheme(id: string) {
-  document.documentElement.dataset.theme = id;
+  withoutTransition(() => {
+    document.documentElement.dataset.theme = id;
+  });
   writeStorage(THEME_STORAGE_KEY, id);
   emit();
 }
 
 function applyMode(mode: Mode) {
   const dark = mode === "dark" || (mode === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
-  document.documentElement.dataset.mode = dark ? "dark" : "light";
+  withoutTransition(() => {
+    document.documentElement.dataset.mode = dark ? "dark" : "light";
+  });
   writeStorage(MODE_STORAGE_KEY, mode);
   emit();
 }
