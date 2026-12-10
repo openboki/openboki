@@ -137,6 +137,9 @@ wrong_patterns:
   - match: { debit: [{ account: accumulated_depreciation }], credit: [{ account: depreciation_expense }] }
     misconception: debit_means_increase
     feedback: 減価償却費は費用なので左で増えます。左右を入れ替えてみましょう。
+  - match: { debit: [{ account: accumulated_depreciation }], credit: [{ account: accumulated_depreciation_equipment }] }
+    misconception: accumulated_depreciation_any_asset
+    feedback: 左の減価償却累計額は、備品減価償却累計額や建物減価償却累計額をまとめて呼ぶ総称で、帳簿の科目ではありません。左に減価償却費が無いので、費用も増えていません。使った1年分を費用にするのが減価償却費なので、左には減価償却費100,000を書きましょう。右の備品減価償却累計額はそのままです。
   - match: { credit: [{ account: accumulated_depreciation_building }] }
     misconception: accumulated_depreciation_any_asset
     feedback: 建物減価償却累計額は、建物の価値の減りを積む科目です。累計額は資産ごとに分けて積み、その資産の取得原価から引いて、残っている価値を出します。マシンの減りは備品減価償却累計額に積みましょう。
@@ -237,6 +240,9 @@ wrong_patterns:
   - match: { debit: [{ account: accumulated_depreciation }], credit: [{ account: depreciation_expense }] }
     misconception: debit_means_increase
     feedback: 減価償却費は費用なので左で増えます。左右を入れ替えてみましょう。
+  - match: { debit: [{ account: accumulated_depreciation }], credit: [{ account: accumulated_depreciation_equipment }] }
+    misconception: accumulated_depreciation_any_asset
+    feedback: 左の減価償却累計額は、資産ごとの累計額をまとめて呼ぶ総称で、帳簿の科目ではありません。左に減価償却費が無いので、費用も増えていません。1年目と同じく、左には減価償却費100,000を書きましょう。右の備品減価償却累計額はそのままです。
   - match: { credit: [{ account: accumulated_depreciation_building }] }
     misconception: accumulated_depreciation_any_asset
     feedback: 建物減価償却累計額は、建物の価値の減りを積む科目です。累計額は資産ごとに分けて積み、その資産の取得原価から引いて帳簿価額を出します。マシンの減りは備品減価償却累計額に積みましょう。

@@ -43,10 +43,11 @@ describe("ステップ4: 2つのページに書く", () => {
 });
 
 describe("ステップ6: 写し忘れを見つける", () => {
-  it("写し忘れた行の右を現金にすると、後払いで売っても現金が増える誤解が付く", () => {
+  // 右の現金は現金が出ていく向きなので、左に書く誤解ではなく空いた側を現金で埋める誤解になる(Issue #690)
+  it("写し忘れた行の右を現金にすると、空いた側を現金で埋める誤解が付く", () => {
     const r = gradeDebug(task(5, "debug"), { index: 2, entry: { debit: [{ account: "giovanni", amount: 50 }], credit: [{ account: "cash", amount: 50 }] } }, accountMap, "history");
     expect(r.correct).toBe(false);
-    expect(r.misconception).toBe("credit_sale_as_cash_receipt");
+    expect(r.misconception).toBe("cash_fills_missing_side");
   });
   it("両側そろった行を選ぶのは行の選び間違いで、誤解は付かない", () => {
     for (const index of [0, 4]) {

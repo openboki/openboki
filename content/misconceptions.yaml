@@ -416,8 +416,8 @@ misconceptions:
     remediation: merchandise/credit-transactions
   - id: credit_purchase_paid_in_cash
     name: 掛けで買っても現金が減る
-    description: 商品を掛けで仕入れたり返品したりしたときに、代金をまだ払っていないのに現金の減少や戻りとして記録してしまう
-    correct: 掛けは代金を後で払う約束。仕入れた時点では現金は動かず、後で払う義務を買掛金(負債)として記録する。掛けで買った商品を返したときも現金は戻らず、買掛金が減る
+    description: 商品を掛けで仕入れたり返品したりしたときに、代金をまだ払っていないのに現金や預金の減少や戻りとして記録してしまう
+    correct: 掛けは代金を後で払う約束。仕入れた時点では現金も預金も動かず、後で払う義務を買掛金(負債)として記録する。掛けで買った商品を返したときもお金は戻らず、買掛金が減る
     concepts: [accounts_payable, purchase]
     remediation: merchandise/credit-transactions
   - id: shortage_is_loss
@@ -690,6 +690,12 @@ misconceptions:
     correct: 前払金は先に払って商品を受け取る権利なので資産、前受金は先に受け取って商品を渡す義務なので負債。手付金を払った側か受け取った側かで決まる
     concepts: [advance_payment_receipt, asset, liability]
     remediation: receivables-and-payables/other-receivables-and-payables
+  - id: order_amount_as_deposit
+    name: 予約額を手付金にする
+    description: 商品を予約して手付金を払ったとき、実際に払った手付金ではなく予約した商品の代金の全額を前払金にしてしまう
+    correct: 前払金にするのは今日払った手付金の金額だけ。予約額は商品が届いたときに仕入になる金額で、手付金はその一部にすぎない
+    concepts: [advance_payment_receipt]
+    remediation: receivables-and-payables/other-receivables-and-payables
   - id: net_pay_is_salary
     name: 手取りが給料
     description: 従業員に実際に振り込んだ手取り額を給料(費用)として記録してしまう
@@ -887,6 +893,12 @@ misconceptions:
     description: 2つの航海を並行して扱うとき、売った額やもうけを別の航海の口のページに書いている。ワインを売ったのに胡椒の口の右に書く、胡椒の口のもうけをワインの口から移すなど
     correct: 口別計算では航海ごとにページを分ける。売った額はその商品の口の右に書き、もうけもその口に残る。別の航海の口には書かない
     concepts: [venture_accounting]
+    remediation: birth-of-double-entry/venture-profit-and-double-entry
+  - id: cash_fills_missing_side
+    name: 空いた側を現金で埋める
+    description: 片方のページにしか写していない行の空いた側を、その取引で現金が動いていないのに現金のページで埋めている。右に現金を書けば、現金が出ていった記録になる
+    correct: 空いた側に書くのは、その取引で実際に動いたもう1つのページ。後払いで売ったなら現金は動かず、売った商品の口の右に書く。現金のページに書くのは、受け取った日か払った日だけ
+    concepts: [double_entry, venture_accounting]
     remediation: birth-of-double-entry/venture-profit-and-double-entry
   - id: venture_closed_before_end
     name: 終わっていない口を閉じる

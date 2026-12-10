@@ -22,9 +22,12 @@ export function homeStartTarget(
 ): HomeStartTarget | "all-done" | null {
   // コンテンツから消えた単元の進捗は無視する。ツアーが済んでいないチュートリアルは
   // 開くとステップ0から始まり直す(#44)ので、「続きから」を約束しない(Issue #317)
-  const latest = Object.entries(progress)
-    .filter(([id, u]) => units[id] && !(id === TUTORIAL_UNIT_ID && tourPending && u.status === "started"))
+  const tutorialStarted = ([id, u]: [string, { status: string }]) => id === TUTORIAL_UNIT_ID && u.status === "started";
+  let latest = Object.entries(progress)
+    .filter((entry) => units[entry[0]] && !(tourPending && tutorialStarted(entry)))
     .sort(([, a], [, b]) => b.updatedAt.localeCompare(a.updatedAt));
+  // ツアーを「閉じる」で抜けたチュートリアルはstartedのまま残るので、他の単元の進捗があればそちらを優先する(Issue #695)
+  if (latest.some((entry) => !tutorialStarted(entry))) latest = latest.filter((entry) => !tutorialStarted(entry));
   const started = latest.find(([, u]) => u.status === "started");
   if (started) return { label: "続きから", unitId: started[0] };
   const completedId = latest[0]?.[0];
