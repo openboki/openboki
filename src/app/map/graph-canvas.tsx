@@ -180,10 +180,12 @@ export function GraphCanvas({ nodes, links, selectedId, anchorId, matchedIds, on
         .nodeCanvasObject(paintNode)
         .onRenderFramePre(() => (labels = []))
         .onRenderFramePost(paintLabels)
-        .nodePointerAreaPaint((n, color, ctx) => {
+        // 当たりは図の座標で描くので、縮めた図(390pxでは0.5倍前後)では画面上で直径7px前後まで縮む。
+        // 指で押せるよう、画面上で直径24px(WCAG 2.5.8の目安)を下回らないようにする
+        .nodePointerAreaPaint((n, color, ctx, scale) => {
           ctx.fillStyle = color;
           ctx.beginPath();
-          ctx.arc(n.x ?? 0, n.y ?? 0, radius(n, n.id === anchorId) + 3, 0, 2 * Math.PI);
+          ctx.arc(n.x ?? 0, n.y ?? 0, Math.max(radius(n, n.id === anchorId) + 3, 12 / scale), 0, 2 * Math.PI);
           ctx.fill();
         })
         .linkColor(linkColor)
