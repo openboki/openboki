@@ -120,6 +120,12 @@ misconceptions:
     correct: 消耗品費はすぐ使い切る物の費用。何年も使う資産の、その期に使った分は減価償却費として記録する
     concepts: [depreciation, cost_allocation]
     remediation: depreciation/what-is-depreciation
+  - id: accumulated_as_annual_expense
+    name: 累計額を1年分にする
+    description: 2年目以降の決算で、その年の1年分の減価償却費ではなく、これまでの合計である減価償却累計額の金額を費用にしてしまう
+    correct: 減価償却費はその年に使った1年分だけを記帳する。減価償却累計額はその1年分を年ごとに積み上げた合計で、2年目の決算を終えると200,000のように育つが、2年目の仕訳に書く金額は1年分の100,000
+    concepts: [depreciation, contra_account]
+    remediation: depreciation/what-is-depreciation
   - id: forgot_monthly_proration
     name: 月割りを忘れる
     description: 期の途中で取得した資産や売った資産でも、1年分の減価償却費を計上してしまう
