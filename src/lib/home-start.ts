@@ -18,6 +18,7 @@ export function homeStartTarget(
   units: Record<string, HomeStartUnit>,
   progress: Progress["units"],
   tourPending: boolean,
+  recorded: string[] = [],
 ): HomeStartTarget | "all-done" | null {
   // コンテンツから消えた単元の進捗は無視する。ツアーが済んでいないチュートリアルは
   // 開くとステップ0から始まり直す(#44)ので、「続きから」を約束しない(Issue #317)
@@ -27,7 +28,11 @@ export function homeStartTarget(
   const started = latest.find(([, u]) => u.status === "started");
   if (started) return { label: "続きから", unitId: started[0] };
   const completedId = latest[0]?.[0];
-  if (!completedId) return null;
+  if (!completedId) {
+    // 未完了に戻した単元はprogressから外れるが、記録のある学習者なので初めての人として扱わない(Issue #656)
+    const resetId = recorded.find((id) => units[id] && id !== TUTORIAL_UNIT_ID);
+    return resetId ? { label: "続きから", unitId: resetId } : null;
+  }
   const done = (id: string) => progress[id]?.status === "completed";
   const nextId = completedId === TUTORIAL_UNIT_ID ? FIRST_UNIT_AFTER_TUTORIAL : units[completedId].nextId;
   if (nextId && !done(nextId)) return { label: "次の単元へ", unitId: nextId };
