@@ -106,6 +106,9 @@ wrong_patterns:
   - match: { swapped: true }
     misconception: return_as_new_transaction
     feedback: それは新しく仕入れたときの仕訳です。返品は取り消しなので、左右を逆にします。
+  - match: { debit: [{ account: accounts_payable }, { account: cash }], credit: [{ account: purchases }] }
+    misconception: return_reverses_whole_entry
+    feedback: 運賃2,000は運送会社に払い終えていて、豆を返しても戻ってきません。取り消すのは返した豆の代金10,000の分だけなので、現金の行は書かず、左に買掛金10,000、右に仕入10,000です。
   - match: { debit: [{ account: accounts_payable }], credit: [{ account: cash }] }
     misconception: credit_purchase_paid_in_cash
     feedback: 左の買掛金は合っています。豆を返したので、現金は動きません。元の仕入を取り消すので、右に仕入を書きます。
@@ -211,6 +214,9 @@ wrong_patterns:
   - match: { swapped: true }
     misconception: return_as_new_transaction
     feedback: それは新しく売ったときの仕訳です。返品は取り消しなので、左右を逆にします。
+  - match: { debit: [{ account: sales }, { account: cash }], credit: [{ account: accounts_receivable }, { account: shipping_expense }] }
+    misconception: return_reverses_whole_entry
+    feedback: 運賃1,500は運送会社に払い終えていて、菓子が返されても戻ってきません。取り消すのは返された菓子の代金5,000の分だけなので、発送費と現金の行は書かず、左に売上5,000、右に売掛金5,000です。
   - match: { debit: [{ account: purchases }] }
     misconception: return_as_new_transaction
     feedback: お客さんから戻ってきた菓子を「仕入れた」わけではありません。元の売上を取り消すので、左に売上を書きます。
