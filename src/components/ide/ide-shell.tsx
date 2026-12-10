@@ -1551,7 +1551,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
               <TabsTrigger value="ledger">総勘定元帳(T勘定)</TabsTrigger>
             </TabsList>
             <TabsContent value="ledger" className="pt-2">
-              <LedgerTab opening={unit.opening} posted={visiblePosted} accounts={accountMap} />
+              <LedgerTab opening={unit.opening} posted={visiblePosted} accounts={accountMap} showElements={unit.kind !== "history"} />
             </TabsContent>
             <TabsContent value="journal" className="pt-2">
             {visiblePosted.length === 0 ? (
@@ -1624,7 +1624,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
               </section>
               <section aria-label="元帳">
                 <h3 className="font-semibold mb-1">元帳(T勘定)</h3>
-                <LedgerTab opening={unit.opening} posted={shownPosted} accounts={accountMap} />
+                <LedgerTab opening={unit.opening} posted={shownPosted} accounts={accountMap} showElements={unit.kind !== "history"} />
               </section>
             </div>
           )}

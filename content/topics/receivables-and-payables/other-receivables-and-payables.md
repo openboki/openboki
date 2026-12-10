@@ -169,6 +169,9 @@ wrong_patterns:
   - match: { debit: [{ account: cash }], credit: [{ account: accounts_receivable_other }] }
     misconception: advance_payment_as_receivable
     feedback: 向きと科目の2つが違います。払って減る現金は右、増える科目は左です。未収入金は商品以外の物を売った代金を受け取る権利で、今回は何も売っていません。お金を先に払って「豆を受け取る権利」を持ったので、前払金です。
+  - match: { debit: [{ account: advance_payment, amount: 40000 }], credit: [{ account: cash, amount: 40000 }] }
+    misconception: order_amount_as_deposit
+    feedback: 40,000円は予約した豆の代金の全額です。今日払ったのは、そのうち手付金の10,000円だけなので、前払金も現金も10,000です。40,000は豆が届いたときに仕入になる金額です。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも10,000にしましょう。
 hint: 左に前払金10,000、右に現金10,000です。

@@ -690,6 +690,12 @@ misconceptions:
     correct: 前払金は先に払って商品を受け取る権利なので資産、前受金は先に受け取って商品を渡す義務なので負債。手付金を払った側か受け取った側かで決まる
     concepts: [advance_payment_receipt, asset, liability]
     remediation: receivables-and-payables/other-receivables-and-payables
+  - id: order_amount_as_deposit
+    name: 予約額を手付金にする
+    description: 商品を予約して手付金を払ったとき、実際に払った手付金ではなく予約した商品の代金の全額を前払金にしてしまう
+    correct: 前払金にするのは今日払った手付金の金額だけ。予約額は商品が届いたときに仕入になる金額で、手付金はその一部にすぎない
+    concepts: [advance_payment_receipt]
+    remediation: receivables-and-payables/other-receivables-and-payables
   - id: net_pay_is_salary
     name: 手取りが給料
     description: 従業員に実際に振り込んだ手取り額を給料(費用)として記録してしまう

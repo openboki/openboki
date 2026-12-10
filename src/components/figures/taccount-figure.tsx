@@ -9,13 +9,17 @@ interface Line {
   amount: number;
 }
 
-/** nameはIDEの結果ペインで科目名を用語のトリガーに差し替えるときに渡す */
-export function TAccountFigure({ account, name, debit, credit }: { account: AccountInfo; name?: ReactNode; debit: Line[]; credit: Line[] }) {
+/**
+ * nameはIDEの結果ペインで科目名を用語のトリガーに差し替えるときに渡す。
+ * showElementsをfalseにすると、全科目で要素の記号・色と「増える側」を出さない(歴史の単元。Issue #674)
+ */
+export function TAccountFigure({ account, name, debit, credit, showElements = true }: { account: AccountInfo; name?: ReactNode; debit: Line[]; credit: Line[]; showElements?: boolean }) {
   const s = ELEMENT_STYLE[account.element];
   // 仮勘定はどの要素でもないので、要素の色と記号も増える側も示さない(ElementBadgeと同じ扱い)
   const temporary = account.temporary === true;
-  // 口別の勘定は左がかかった額、右が売った額で、どちらかが増える側ではない(Issue #420)
-  const plain = temporary || account.mixed === true;
+  // 口別の勘定は左がかかった額、右が売った額で、どちらかが増える側ではない(Issue #420)。
+  // 歴史の単元は左右をページの意味で教え、5要素を出さないので、同じ扱いにする(Issue #300、#525、#674)
+  const plain = !showElements || temporary || account.mixed === true;
   const inc = plain ? null : accountIncreaseSide(account);
   const sum = (lines: Line[]) => lines.reduce((t, l) => t + l.amount, 0);
   const balance = sum(debit) - sum(credit);
