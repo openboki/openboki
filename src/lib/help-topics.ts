@@ -49,6 +49,9 @@ const isReadOnly = (c: HelpContext) => c.taskType === "observe" && !isSandbox(c)
 /** 「自由に試す」の記帳は保存しない(永続化はroadmapのサンドボックス機能で決める。Issue #160)。見出しの下にも出す */
 export const SANDBOX_NOT_SAVED = "ここで記帳した仕訳はこのページを開いている間だけ残り、再読み込みすると消えます。";
 
+// 仕訳帳・元帳・さかのぼりはview: noneの単元に無い(Issue #677)
+const BOOK_VIEWS: HelpContext["view"][] = ["ledger", "statements"];
+
 // 「自由に試す」で記帳の結果が出る場所。view: ledgerの単元には財務諸表が無い
 const sandboxResult = (c: HelpContext) => (c.view === "ledger" ? "結果の試算と元帳" : "財務諸表");
 
@@ -63,7 +66,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     body: (c) =>
       isReadOnly(c)
         ? "ガイドに、物語と「やること」が出ます。このステップは読むだけで、答える課題はありません。読み終えたら下の「次へ →」で進みます。"
-        : "ガイドに、物語と「やること」が出ます。ステップごとに短い説明を読んだら、すぐ手を動かします。問題文の金額を押すと、仕訳帳の金額欄に入ります。",
+        : `ガイドに、物語と「やること」が出ます。ステップごとに短い説明を読んだら、すぐ手を動かします。${c.view === "none" ? "" : "問題文の金額を押すと、仕訳帳の金額欄に入ります。"}`,
   },
   {
     id: "hint",
@@ -82,6 +85,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     id: "journal",
     category: "work",
     title: "仕訳帳に書く",
+    views: BOOK_VIEWS,
     target: "journal",
     pane: "work",
     short: "科目と金額を入れて「記帳する」を押します。科目は途中まで打つと候補が出ます。",
@@ -96,6 +100,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     id: "impact",
     category: "work",
     title: "影響の表示",
+    views: BOOK_VIEWS,
     target: "impact",
     pane: "work",
     // view: ledger(歴史の単元)の仕訳エディタは5要素のチップを出さず、借方と貸方の合計だけを出す
@@ -113,6 +118,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     id: "posted",
     category: "work",
     title: "記帳済みの一覧",
+    views: BOOK_VIEWS,
     short: "記帳した仕訳が下に積まれていきます。いちばん新しいものに枠が付きます。",
     body: "記帳した仕訳が「仕訳帳(記帳済み)」タブに積まれていきます。この単元で記帳したものに枠が付きます。科目名に触れると意味と要素が出ます。",
   },
@@ -120,6 +126,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     id: "ledger",
     category: "work",
     title: "総勘定元帳(T勘定)",
+    views: BOOK_VIEWS,
     target: "ledger",
     pane: "work",
     short: "科目ごとの増減を左右に分けて見られます。ワークスペースのタブで切り替えます。",
@@ -160,6 +167,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     id: "rewind",
     category: "result",
     title: "帳簿をさかのぼる",
+    views: BOOK_VIEWS,
     target: "rewind",
     pane: "result",
     short: "結果の上のスライダーで、記帳を1件ずつ巻き戻せます。動かすと、その時点の会社の姿になります。",

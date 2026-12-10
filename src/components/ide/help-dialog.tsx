@@ -100,7 +100,12 @@ export function HelpDialog({ open, onOpenChange, focusTopic, returnToRef, ctx, s
                     </span>
                   </summary>
                   <div className="border-t px-3 py-2">
-                    <TopicList topics={topics} idPrefix="help" ctx={ctx} onShowTarget={onShowTarget} />
+                    {topics.length > 0 ? (
+                      <TopicList topics={topics} idPrefix="help" ctx={ctx} onShowTarget={onShowTarget} />
+                    ) : (
+                      // 記帳の場が無い単元(view: none)では書く・見る機能が無い。0項目の空の枠にしない(Issue #677)
+                      <p className="text-sm text-muted-foreground">この単元にはまだ仕訳帳も結果の表もありません。</p>
+                    )}
                   </div>
                 </details>
               );
