@@ -21,7 +21,7 @@ describe("groupAccountCandidates(Issue #425)", () => {
   });
 
   it("前方一致が無い要素どうしは要素順のまま", () => {
-    expect(groupAccountCandidates(accounts, "").map((g) => g.element)).toEqual(["asset", "liability", "equity", "revenue", "expense"]);
+    expect(groupAccountCandidates(accounts, "").map((g) => g.element)).toEqual(["asset", "liability", "equity", "revenue", "expense", "temporary"]);
     expect(names("売").slice(0, 2)).toEqual(["売掛金", "売上"]);
   });
 });
