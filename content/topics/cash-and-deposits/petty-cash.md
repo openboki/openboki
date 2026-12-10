@@ -260,6 +260,16 @@ accounts: [petty_cash, travel_expense, communication_expense, checking_account]
 misconceptions:
   petty_cash:
     expense: petty_cash_is_expense
+  checking_account:
+    liability: checking_account_is_debt
+  travel_expense:
+    asset: expense_as_asset
+    liability: expense_as_liability
+    equity: payment_reduces_capital
+  communication_expense:
+    asset: expense_as_asset
+    liability: expense_as_liability
+    equity: payment_reduces_capital
 hint: 小口現金と当座預金は資産、旅費交通費と通信費は費用です。
 success: 小口現金は資産。使った分の報告を受けて初めて、通信費や旅費交通費という費用になります。
 ```
