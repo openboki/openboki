@@ -149,13 +149,17 @@ export function matchesAccountQuery(account: AccountInfo, query: string): boolea
  * 「借」で当座借越が借入金より先に指され、Enterで入っていた(Issue #425)。
  * 前方一致の要素グループを要素順に並べ、そのあとに部分一致の要素グループを並べるので、同じ要素が2度出ることがある。
  * グループ単位で前に出すと、資産の部分一致(貸倒引当金など)がほかの要素の前方一致(仕入)より先に来た(Issue #549)
+ * 仮勘定(現金過不足)はどの要素でもないので、要素のグループのあとに"temporary"のグループで並べる(Issue #663)
  */
-export function groupAccountCandidates(accounts: AccountInfo[], query: string): { element: Element; items: AccountInfo[] }[] {
+export function groupAccountCandidates(accounts: AccountInfo[], query: string): { element: Element | "temporary"; items: AccountInfo[] }[] {
   const q = normalizeSearchText(query);
   const prefix = (a: AccountInfo) => searchTexts(a).some((t) => normalizeSearchText(t).startsWith(q));
   const matched = accounts.filter((a) => matchesAccountQuery(a, query));
   const byElement = (items: AccountInfo[]) =>
-    ELEMENTS.map((element) => ({ element, items: items.filter((a) => a.element === element) })).filter((g) => g.items.length > 0);
+    [
+      ...ELEMENTS.map((element) => ({ element, items: items.filter((a) => !a.temporary && a.element === element) })),
+      { element: "temporary" as const, items: items.filter((a) => a.temporary) },
+    ].filter((g) => g.items.length > 0);
   return [...byElement(matched.filter(prefix)), ...byElement(matched.filter((a) => !prefix(a)))];
 }
 
