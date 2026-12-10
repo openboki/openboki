@@ -12,8 +12,10 @@ const task = venture.steps[5].task as TaskOf<"debug">;
 const swapped = { debit: task.answer.entry.credit, credit: task.answer.entry.debit };
 
 describe("貸借だけ逆の誤答", () => {
-  it("debugで正しい行の貸借を逆にすると、貸借逆の文を返す", () => {
-    const r = gradeDebug(task, { index: task.answer.index, entry: swapped }, accounts);
+  it("swappedパターンの無いdebugで正しい行の貸借を逆にすると、貸借逆の文を返す", () => {
+    // このステップはIssue #712でswappedパターンを持ったので、外して汎用文の経路を確かめる
+    const bare = { ...task, wrong_patterns: task.wrong_patterns.filter((p) => !("swapped" in p.match)) };
+    const r = gradeDebug(bare, { index: task.answer.index, entry: swapped }, accounts);
     expect(r.correct).toBe(false);
     expect(r.feedback).toBe(SWAPPED);
     expect(r.feedback).not.toBe(SAME_IMPACT);
