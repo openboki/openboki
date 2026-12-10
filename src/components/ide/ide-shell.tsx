@@ -261,6 +261,8 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
   const [resumeWrong, setResumeWrong] = useState(0);
   // 再開地点より前の、達成済みのステップとその保存済みの答え。「続きから」でansweredに渡す(Issue #175)
   const resumeAnswered = useRef(new Map<number, unknown>());
+  // sessionStorageから戻したタブで、DBにある達成済みのステップとその答え。別のタブで解いた分を取り込む(Issue #701)
+  const [solvedElsewhere, setSolvedElsewhere] = useState<ReadonlyMap<number, unknown> | null>(null);
   // 保存済みの進捗をanswered・postedに取り込んだか。案内は「続きから」を押すまで残すので、取り込みは1回だけにする
   const resumeAdopted = useRef(false);
   // 再開するステップが未正解なら、その最後の誤答。着いた時点でgradedAnswerに入れ、同じ誤答を2回目に数えない(Issue #367)
@@ -422,6 +424,15 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
           setResumeAnswer(answer);
           setResumeWrong(p.wrong[unit.id]?.[savedAt] ?? 0);
           setResumeSolved((p.solved[unit.id]?.includes(savedAt) ?? false) || (unit.steps[savedAt].task.type === "predict" && answer !== undefined));
+        }
+        if (p && restoredSession.current) {
+          setSolvedElsewhere(
+            new Map(
+              Object.entries(p.answers[unit.id] ?? {})
+                .map(([i, a]) => [Number(i), a] as const)
+                .filter(([i]) => i < unit.steps.length && (p.solved[unit.id]?.includes(i) || unit.steps[i].task.type === "predict")),
+            ),
+          );
         }
       })
       .catch((e: Error) => {
@@ -778,6 +789,21 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
     // resumeStepが届いたときに1回だけ行う
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resumeStep]);
+
+  // 控えから戻したタブでも、別のタブで達成したステップは達成状態で開く。このタブの答えがあればそちらを残す(Issue #701)
+  useEffect(() => {
+    if (!solvedElsewhere || staleTab.current) return;
+    const added = [...solvedElsewhere].filter(([i]) => !answered.current.has(i));
+    if (added.length === 0) return;
+    added.forEach(([i, a]) => answered.current.set(i, a));
+    const steps = new Set(added.map(([i]) => i));
+    const replayed = replayEntries(unit.steps, unit.steps.length).filter((p) => steps.has(p.step));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- DBの進捗が届いてから取り込む
+    setPosted((prev) => [...prev, ...replayed.filter((r) => !prev.some((p) => p.step === r.step))].sort((a, b) => a.step - b.step));
+    if (steps.has(stepIndex) && answeredStep.current !== stepIndex) restoreStep(stepIndex, answered.current.get(stepIndex));
+    // DBの進捗が届いたときに1回だけ行う
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [solvedElsewhere]);
 
   // サーバー描画はステップ1なので、復元はマウント後に行う。チュートリアルはツアーがステップ1からの台本なので戻さない
   /* eslint-disable react-hooks/set-state-in-effect -- sessionStorageはマウント後にしか読めない */
