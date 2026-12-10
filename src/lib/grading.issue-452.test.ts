@@ -49,10 +49,11 @@ describe("航海の儲けと複式の発見 ステップ6で、写し忘れの�
     expect(r.feedback).toContain("ワイン");
   });
 
-  it("右を現金にすると、まだ受け取っていないと説明する", () => {
+  // 右の現金は現金が出ていく向きなので、受け取り前提の文ではなく出ていったことになると説明する(Issue #690)
+  it("右を現金にすると、現金が出ていったことになると説明する", () => {
     const r = gradeDebug(debug, fix("cash"), accounts, "history");
     expect(r.correct).toBe(false);
-    expect(r.feedback).toContain("まだ受け取っていません");
+    expect(r.feedback).toContain("出ていった");
   });
 
   it("answerは正解のまま", () => {
