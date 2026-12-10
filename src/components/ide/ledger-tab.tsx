@@ -13,7 +13,8 @@ interface Posted {
   entry: JournalEntry;
 }
 
-export function LedgerTab({ opening, posted, accounts }: { opening: OpeningLine[]; posted: Posted[]; accounts: ReadonlyMap<string, GlossaryAccount> }) {
+/** showElementsはT勘定の要素の記号と「増える側」を出すか(歴史の単元ではfalse。Issue #674) */
+export function LedgerTab({ opening, posted, accounts, showElements = true }: { opening: OpeningLine[]; posted: Posted[]; accounts: ReadonlyMap<string, GlossaryAccount>; showElements?: boolean }) {
   const lines = new Map<string, { debit: { label: string; amount: number }[]; credit: { label: string; amount: number }[] }>();
   const of = (id: string) => {
     if (!lines.has(id)) lines.set(id, { debit: [], credit: [] });
@@ -37,7 +38,7 @@ export function LedgerTab({ opening, posted, accounts }: { opening: OpeningLine[
         {ids.map((id) => {
           const t = lines.get(id)!;
           const account = accounts.get(id)!;
-          return <TAccountFigure key={id} account={account} name={<AccountName account={account} />} debit={t.debit} credit={t.credit} />;
+          return <TAccountFigure key={id} account={account} name={<AccountName account={account} />} debit={t.debit} credit={t.credit} showElements={showElements} />;
         })}
       </div>
     </div>
