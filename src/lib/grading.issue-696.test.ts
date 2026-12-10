@@ -33,4 +33,22 @@ describe.each([{ step: 5 }, { step: 8 }])("ステップ$step", ({ step }) => {
     expect(result.misconception).toBe("accumulated_depreciation_any_asset");
     expect(result.feedback).toContain("備品減価償却累計額に積");
   });
+
+  // 新しいパターンが右側を見ずに後ろのパターンを覆い隠さないこと(レビュー指摘)
+  it("左が総称で右が現金なら、従来どおり現金は動かないの誤解になる", () => {
+    const result = gradePost(task(step), entry("accumulated_depreciation", "cash"));
+    expect(result.misconception).toBe("depreciation_as_cash_outflow");
+  });
+
+  it("左が総称で右が備品なら、従来どおり直接法の誤解になる", () => {
+    const result = gradePost(task(step), entry("accumulated_depreciation", "equipment"));
+    expect(result.misconception).toBe("direct_writeoff_vs_contra");
+  });
+
+  it("左右とも総称なら、従来どおり右を備品減価償却累計額にする説明になる", () => {
+    const result = gradePost(task(step), entry("accumulated_depreciation", "accumulated_depreciation"));
+    expect(result.misconception).toBe("accumulated_depreciation_any_asset");
+    expect(result.feedback).toContain("備品減価償却累計額に積");
+    expect(result.feedback).not.toContain("右の備品減価償却累計額はそのまま");
+  });
 });

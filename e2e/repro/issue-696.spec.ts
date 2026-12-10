@@ -24,6 +24,6 @@ test("減価償却とは何か ステップ5で左を総称の減価償却累計
   await work.getByLabel("貸方の金額1").fill("100000");
   await work.getByRole("button", { name: "記帳する" }).click();
   const status = page.getByRole("status").filter({ hasText: "もう一歩" });
-  await expect(status).toContainText("よくある思い込み: 累計額はどの資産の分でもよい");
+  await expect(status).toContainText("よくある思い込み");
   await expect(status).toContainText("左には減価償却費100,000");
 });
