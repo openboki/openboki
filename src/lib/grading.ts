@@ -56,7 +56,8 @@ export function gradePost(task: TaskOf<"post">, entry: JournalEntry, accounts?: 
   if (answers.some((e) => sameEntry(e, entry))) return ok(task);
   const sum = (lines: { amount: number }[]) => lines.reduce((t, l) => t + l.amount, 0);
   const sides = ["debit", "credit"] as const;
-  const pattern = task.wrong_patterns.find((p) => {
+  const inAnswers = (side: (typeof sides)[number], account: string) => answers.some((e) => e[side].some((c) => c.account === account));
+  const matches = (p: (typeof task.wrong_patterns)[number], explains: (side: (typeof sides)[number], account: string) => boolean) => {
     const m = p.match;
     // 金額も違う貸借逆を、後ろの金額や科目のパターンに渡さない
     if (m.swapped && !sameAccounts(entry, { debit: task.answer.credit, credit: task.answer.debit })) return false;
@@ -66,14 +67,20 @@ export function gradePost(task: TaskOf<"post">, entry: JournalEntry, accounts?: 
       if (!wanted) return true;
       const named = wanted.every((w) => entry[side].some((l) => (w.account === undefined || l.account === w.account) && (w.amount === undefined || l.amount === w.amount)));
       // 正解にもパターンにも無い行があるなら、このパターンは学習者の誤りを説明していない
-      const explained = entry[side].every((l) => wanted.some((w) => w.account === l.account) || answers.some((e) => e[side].some((c) => c.account === l.account)));
+      const explained = entry[side].every((l) => wanted.some((w) => w.account === l.account) || explains(side, l.account));
       return named && explained;
     });
-  });
+  };
+  const pattern = task.wrong_patterns.find((p) => matches(p, inAnswers));
   if (pattern) return ng(pattern.feedback, pattern.misconception);
   if (answers.some((e) => sameEntry({ debit: e.credit, credit: e.debit }, entry))) return ng(SWAPPED);
   const hasAllLines = (e: JournalEntry) => sides.every((side) => e[side].every((c) => entry[side].some((l) => l.account === c.account && l.amount === c.amount)));
   if (answers.some(hasAllLines)) return ng(EXTRA_LINES);
+  // 誤りの行が2本以上あると、どのパターンも相手の行を説明できない。ほかのパターンが名指しする行も説明済みとみなし、
+  // 誤解の付くパターンを返す(Issue #702)
+  const inPatterns = (side: (typeof sides)[number], account: string) => inAnswers(side, account) || task.wrong_patterns.some((p) => p.match[side]?.some((w) => w.account === account));
+  const combined = task.wrong_patterns.find((p) => p.misconception && matches(p, inPatterns));
+  if (combined) return ng(combined.feedback, combined.misconception);
   if (answers.some((e) => sameAccounts(e, entry))) return ng(AMOUNT_WRONG);
   if (accounts) {
     // 比較表と同じくtask.answerとだけ比べる
