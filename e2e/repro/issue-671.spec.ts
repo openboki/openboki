@@ -8,8 +8,8 @@ test("覚え書きと人名勘定 ステップ2で85・100と答えると引き�
   const work = page.getByRole("region", { name: "ワークスペース" });
   await page.getByRole("button", { name: "次へ →" }).first().click();
   for (const [value, day] of [
-    ["100", "14日"],
-    ["85", "5日"],
+    ["100", "5日"],
+    ["85", "14日"],
   ]) {
     await work.getByPlaceholder(/金額/).fill(value);
     await work.getByRole("button", { name: "確認する" }).click();
