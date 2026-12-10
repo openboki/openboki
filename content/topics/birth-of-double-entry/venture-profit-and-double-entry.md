@@ -120,6 +120,12 @@ wrong_patterns:
   - match: { debit: [{ account: cash }] }
     misconception: credit_sale_as_cash_receipt
     feedback: 代金はまだ受け取っていません。いま増えたのは、ジョヴァンニがこちらに負う分です。
+  - match: { debit: [{ account: matteo }] }
+    misconception: personal_account_wrong_party
+    feedback: 胡椒を売った相手はジョヴァンニです。マッテオのページは彼との貸し借りだけを書く場所なので、左はジョヴァンニのページにします。
+  - match: { credit: [{ account: wine_voyage }] }
+    misconception: venture_account_mixed
+    feedback: 売ったのは胡椒で、アレクサンドリア航海の口です。売った額はその商品の口の右に書くので、右はワインではなく胡椒(アレクサンドリア航海)のページです。ワインのページには、クレタ航海の分だけを書きます。
   - match: { unbalanced: true }
     feedback: 2つのページには同じ額を書きます。どちらも60にしましょう。
 hint: 人名勘定の左は「彼がこちらに負う」、商品のページの右は「売った」です。
