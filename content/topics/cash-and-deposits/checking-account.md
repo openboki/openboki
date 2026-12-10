@@ -58,6 +58,7 @@ wrong_patterns:
     misconception: outflow_on_debit
     feedback: 増えるのは当座預金なので左、減るのは普通預金なので右です。
   - match: { credit: [{ account: cash }] }
+    misconception: deposit_is_cash
     feedback: 今回は普通預金から移しました。手元の現金は動いていません。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも200,000にしましょう。
@@ -90,7 +91,8 @@ wrong_patterns:
     misconception: payable_payment_is_purchase
     feedback: 仕入は商品を受け取ったときに記録済みです。今回は「払う義務」を果たしただけなので、費用は増えません。
   - match: { liability: none }
-    feedback: 買掛金という「払う義務」が無くなります。負債が減ります。
+    misconception: issued_check_leaves_payable
+    feedback: 小切手を渡した時点で支払いは済み、買掛金という「払う義務」が無くなります。負債が減ります。
   - match: { liability: increase }
     misconception: issued_check_leaves_payable
     feedback: 小切手を渡した時点で、支払いは済んでいます。買掛金は「払う義務」なので、払えば増えるのではなく減ります。
@@ -120,6 +122,7 @@ wrong_patterns:
     misconception: check_is_cash
     feedback: 自分が振り出した小切手は当座預金から引き落とされます。手元の現金は動きません。
   - match: { credit: [{ account: bank_deposit }] }
+    misconception: deposit_kinds_confused
     feedback: 小切手が落ちるのは当座預金です。普通預金からは引き落とされません。
   - match: { credit: [{ account: accounts_payable }] }
     misconception: issued_check_leaves_payable
@@ -155,7 +158,8 @@ wrong_patterns:
     misconception: received_check_is_checking_account
     feedback: 小切手を受け取っただけで、まだ銀行には入れていません。受け取った小切手は現金として記録します。
   - match: { debit: [{ account: accounts_receivable }] }
-    feedback: 代金はもう小切手で受け取っています。「後で受け取る権利」ではありません。
+    misconception: received_check_is_receivable
+    feedback: 代金はもう小切手で受け取っています。すぐ換金できるので「後で受け取る権利」ではなく、現金です。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも30,000にしましょう。
 hint: 左に現金30,000、右に売上30,000です。
@@ -174,9 +178,14 @@ wrong_patterns:
     misconception: received_check_is_checking_account
     feedback: 受け取った小切手30,000円は現金に入れました。当座預金には足しません。
   - match: 140000
+    no_misconception: 仕入25,000の小切手払いの引き忘れで、考え方の誤解ではない
     feedback: 買掛金60,000円のあとに、仕入25,000円も小切手で払いました。
+  - match: 175000
+    no_misconception: 予想して記帳したステップの買掛金60,000の支払いの引き忘れで、考え方の誤解ではない
+    feedback: 仕入25,000円の前に、買掛金60,000円も小切手で払いました。予想して記帳した分も当座預金から減っています。200,000 − 60,000 − 25,000です。
   - match: 85000
-    feedback: 受け取った小切手は当座預金から引きません。200,000 − 60,000 − 25,000です。
+    misconception: received_check_is_checking_account
+    feedback: 受け取った小切手30,000円は現金に入れたので、当座預金からは引きません。当座預金が減るのは自分が小切手を振り出したときだけです。200,000 − 60,000 − 25,000です。
 hint: 200,000 − 60,000 − 25,000。
 success: 当座預金は115,000円。振り出した小切手の分だけ減っています。
 ```
@@ -220,6 +229,8 @@ accounts: [checking_account, bank_overdraft, cash, accounts_payable]
 misconceptions:
   bank_overdraft:
     asset: overdraft_is_deposit
+  checking_account:
+    liability: checking_account_is_debt
 hint: 当座預金と現金は資産、当座借越と買掛金は負債です。
 success: 当座預金は資産、当座借越は負債。当座預金のマイナスは銀行からの借金なので、決算で当座借越へ移すと負債の箱に入ります。
 ```
