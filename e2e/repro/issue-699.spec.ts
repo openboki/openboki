@@ -33,6 +33,8 @@ test("390pxの概念マップで、点の当たりは指の太さ(24px角)程度
   await page.goto("/map");
   await expect(graph(page)).toBeVisible({ timeout: 30000 });
   const box = (await graph(page).boundingBox())!;
+  // force-graphは当たりの判定に使う裏のcanvasを800msおきにしか描き直さないので、zoomToFit後の倍率で描かれるまで待つ
+  await page.waitForTimeout(2000);
   const before = await detail(page).getByRole("heading", { level: 2 }).textContent();
 
   // 点の位置は力学モデルが決めるので、格子状にポインタを動かして当たりを探す
