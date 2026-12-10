@@ -71,6 +71,9 @@ wrong_patterns:
   - match: { credit: [{ account: cash }] }
     misconception: credit_purchase_paid_in_cash
     feedback: 代金はまだ払っていないので、現金は減りません。「後で払う義務」を右に書きます。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: credit_purchase_paid_in_cash
+    feedback: 代金はまだ払っていないので、口座からもお金は出ていきません。「後で払う義務」を右に書きます。
   - match: { credit: [{ account: loans_payable }] }
     misconception: payable_as_loan
     feedback: 借入金は銀行から借りたお金です。商品の代金を後で払う義務は買掛金を使います。
