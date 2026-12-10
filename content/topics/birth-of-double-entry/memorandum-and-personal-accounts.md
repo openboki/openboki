@@ -75,6 +75,12 @@ wrong_patterns:
   - match: 115
     misconception: claim_ignores_receipts
     feedback: 売った60、25、30を足しただけになっています。3月5日と14日に受け取った分は、もう貸しではありません。
+  - match: 100
+    misconception: claim_ignores_receipts
+    feedback: 3月5日に受け取った30が引かれていません。受け取りは5日の30と14日の15の2回あり、どちらも受け取った時点で貸しではなくなります。売った115から45を引きます。
+  - match: 85
+    misconception: claim_ignores_receipts
+    feedback: 3月14日に受け取った15を引き忘れていないか確かめましょう。受け取りは5日の30と14日の15の2回あり、売った60、25、30の合計115から45を引いて出します。
   - match: 80
     misconception: purchase_from_counterparty_adds_claim
     feedback: 3月18日の布は、こちらがジョヴァンニから買ったものです。これは貸しではなく、こちらが払う側でした(22日に払っています)。
