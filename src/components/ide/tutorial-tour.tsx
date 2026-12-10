@@ -63,6 +63,7 @@ export function TutorialTour({
   onExit,
   onPane,
   onLeaveUnit,
+  returnTo,
 }: {
   ctx: TourContext;
   pane: TourPane;
@@ -70,6 +71,8 @@ export function TutorialTour({
   onExit: () => void;
   onPane: (pane: TourPane) => void;
   onLeaveUnit: () => void;
+  // 単元の初回バナーから寄り道してきたときの戻り先。最後のカードを3級パスの最初の単元ではなくここへ向ける(Issue #651)
+  returnTo?: { href: string; title: string };
 }) {
   const [index, setIndex] = useState(0);
   const step = STEPS[index];
@@ -192,7 +195,7 @@ export function TutorialTour({
           </button>
         </div>
         <p id="tutorial-tour-title" className="font-semibold">{step.title}</p>
-        <p id="tutorial-tour-body">{step.body}</p>
+        <p id="tutorial-tour-body">{last && returnTo ? `使い方は以上です。「${returnTo.title}」に戻って、続きを学びましょう。` : step.body}</p>
         {/* 入力の段は自動で進まないので、済んだことと、画面下の「次へ →」ではなくカードの「次へ」を押すことを示す(Issue #166) */}
         {step.waiting && (
           <p className="text-xs text-primary" aria-live="polite">
@@ -222,7 +225,7 @@ export function TutorialTour({
                   finish();
                 }}
               >
-                <Link href={`/units/${FIRST_UNIT_AFTER_TUTORIAL}`}>3級パスの最初の単元へ</Link>
+                {returnTo ? <Link href={returnTo.href}>「{returnTo.title}」へ戻る</Link> : <Link href={`/units/${FIRST_UNIT_AFTER_TUTORIAL}`}>3級パスの最初の単元へ</Link>}
               </Button>
             </>
           ) : (
