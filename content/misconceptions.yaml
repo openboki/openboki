@@ -464,15 +464,27 @@ misconceptions:
     remediation: cash-and-deposits/checking-account
   - id: received_check_is_checking_account
     name: 受け取った小切手は預金
-    description: 他人が振り出した小切手を受け取ると、自分の当座預金や普通預金が増えると思っている
+    description: 他人が振り出した小切手を受け取ると、自分の当座預金や普通預金が動くと思っている(増やす、または振り出したときと同じように減らす)
     correct: 他人が振り出した小切手は、銀行に持っていけばすぐお金に換えられるので現金として扱う。受け取っただけではまだ銀行に入れていない。当座預金を使うのは、自分が小切手を振り出すとき
     concepts: [check, checking_account]
+    remediation: cash-and-deposits/checking-account
+  - id: received_check_is_receivable
+    name: 受け取った小切手は後で受け取る権利
+    description: 他人が振り出した小切手を受け取っても、銀行で換金するまでは代金を受け取っていないと考えて、売掛金(後で代金を受け取る権利)として記録する
+    correct: 他人が振り出した小切手は、銀行に持っていけばすぐお金に換えられるので、受け取った日に現金として記録する。代金はもう受け取っているので、売掛金は使わない
+    concepts: [check, accounts_receivable]
     remediation: cash-and-deposits/checking-account
   - id: overdraft_is_deposit
     name: 当座借越も預金の仲間
     description: 当座借越に「当座」と付いているので、預金(資産)の一種だと考えている
     correct: 当座借越は、残高を超えて振り出した小切手を銀行が立て替えた金額。返す義務なので負債
     concepts: [bank_overdraft, liability]
+    remediation: cash-and-deposits/checking-account
+  - id: checking_account_is_debt
+    name: 当座預金も借金の仲間
+    description: 当座預金に「当座」と付いているので、当座借越と同じ借金(負債)の一種だと考えている
+    correct: 当座預金は銀行に預けてある自分のお金で資産。当座借越は残高を超えた分を銀行が立て替えた借金で負債。名前ではなく、預けているか借りているかで決める
+    concepts: [checking_account, asset]
     remediation: cash-and-deposits/checking-account
   - id: deposit_kinds_confused
     name: 預金はどれも同じ科目
