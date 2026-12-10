@@ -26,6 +26,8 @@ export interface Progress {
   wrong: Record<string, Record<number, number>>;
   // 誤解IDごとの発生回数(立ち止まりの判断に使う)
   misconceptions: Record<string, number>;
+  // 進捗か回答の記録がある単元。unitsとanswersが外す、未完了に戻した単元と戻す前の回答も含める(Issue #656)
+  recorded: string[];
 }
 
 const supabase = createClient();
@@ -244,7 +246,9 @@ export async function fetchProgress(): Promise<Progress | null> {
   if (attemptsRes.error) throw new Error(attemptsRes.error.message);
   const units: Progress["units"] = {};
   const resetAt: Record<string, number> = {};
+  const recorded = new Set<string>();
   for (const row of unitsRes.data) {
+    recorded.add(row.unit_id);
     if (row.reset_at) resetAt[row.unit_id] = Date.parse(row.reset_at);
     // 未完了に戻した単元は、次のステップへ進むまで未着手として扱う(Issue #492)
     if (row.reset_at && row.status === "started" && row.step === 0) continue;
@@ -259,6 +263,7 @@ export async function fetchProgress(): Promise<Progress | null> {
     if (id) misconceptions[id] = (misconceptions[id] ?? 0) + 1;
     const index = Number((row.exercise_id as string).split("#")[1]);
     const unitId = row.unit_id as string;
+    recorded.add(unitId);
     if (!Number.isInteger(index)) continue;
     // 未完了に戻す前の回答は、解いた状態の復元に使わない(誤解の回数には数える)
     if (Date.parse(row.created_at as string) <= (resetAt[unitId] ?? -Infinity)) continue;
@@ -266,5 +271,5 @@ export async function fetchProgress(): Promise<Progress | null> {
     if (row.correct && !solved[unitId]?.includes(index)) (solved[unitId] ??= []).push(index);
     if (!row.correct) (wrong[unitId] ??= {})[index] = (wrong[unitId][index] ?? 0) + 1;
   }
-  return { userId: session.user.id, isAnonymous: session.user.is_anonymous ?? false, units, misconceptions, solved, answers, wrong };
+  return { userId: session.user.id, isAnonymous: session.user.is_anonymous ?? false, units, misconceptions, solved, answers, wrong, recorded: [...recorded] };
 }
