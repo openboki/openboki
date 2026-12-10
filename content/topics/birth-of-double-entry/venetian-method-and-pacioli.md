@@ -166,6 +166,9 @@ wrong_patterns:
   - match: { credit: [{ account: cash }] }
     misconception: profit_is_cash
     feedback: もうけは現金のページには書きません。利益と損失のページに集めます。
+  - match: { debit: [{ account: cash }] }
+    misconception: profit_is_cash
+    feedback: もうけで現金が増えたのではありません。絹の代金130はジョヴァンニがこちらに負う分のままで、現金は動いていません。左に書くのは、右に30が残っている絹(フランドル航海)のページです。
   - match: { debit: [{ account: pepper_voyage }] }
     misconception: venture_account_mixed
     feedback: 移すのは絹の口のもうけです。右に30が残っているのは絹(フランドル航海)のページなので、左に30を書くのは胡椒ではなく絹のページです。胡椒の口は次に、損として別に移します。
@@ -218,6 +221,9 @@ wrong_patterns:
   - match: { credit: [{ account: cash }] }
     misconception: profit_is_cash
     feedback: もうけを元手に移しても、現金は動きません。この帳簿で現金は一度も動いておらず、絹の代金130はジョヴァンニがこちらに負う分のままです。もうけは現金が増えたことではなく、元手が増えたことです。
+  - match: { debit: [{ account: cash }] }
+    misconception: profit_is_cash
+    feedback: もうけで現金が増えたのではありません。この帳簿で現金は一度も動いておらず、絹の代金130はジョヴァンニがこちらに負う分のままです。もうけは現金が増えたことではなく、元手が増えたことです。左に書くのは、右に20が残っている利益と損失のページです。
   - match: { unbalanced: true }
     feedback: 借方と貸方には同じ額を書きます。どちらも20にしましょう。
 hint: 右に残った20を左に書いて消し、同じ20を元手の右に書きます。

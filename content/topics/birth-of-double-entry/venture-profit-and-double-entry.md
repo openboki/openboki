@@ -209,6 +209,9 @@ wrong_patterns:
   - match: { credit: [{ account: cash }] }
     misconception: profit_is_cash
     feedback: もうけは現金のページには書きません。胡椒の代金180はジョヴァンニとマッテオがこちらに負う分のままで、現金はまだ受け取っていません。もうけは現金が増えたことではなく、元手が増えたことなので、積み上がるのは元手です。
+  - match: { debit: [{ account: cash }] }
+    misconception: profit_is_cash
+    feedback: もうけで現金が増えたのではありません。胡椒の代金180はジョヴァンニとマッテオがこちらに負う分のままで、現金はまだ受け取っていません。もうけは現金が増えたことではなく、元手が増えたことです。左に書くのは、右に30が残っている胡椒(アレクサンドリア航海)のページです。
   - match: { debit: [{ amount: 180 }] }
     misconception: venture_sales_as_profit
     feedback: 180は売った額です。もうけは、かかった150を引いた30です。
