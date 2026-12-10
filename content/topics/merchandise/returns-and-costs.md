@@ -57,6 +57,12 @@ wrong_patterns:
   - match: { debit: [{ account: shipping_expense }] }
     misconception: incidental_cost_separate
     feedback: この取引の運賃はお店が負担するので、豆の値段の一部です。発送費ではなく、仕入に含めて52,000にしましょう。
+  - match: { debit: [{ account: merchandise_inventory }] }
+    misconception: purchase_is_asset
+    feedback: 掛けで買っても、運賃を含めても、豆を買ったときは資産にしません。「仕入」という費用を左に書き、運賃込みの52,000にします。
+  - match: { credit: [{ account: accounts_receivable }] }
+    misconception: receivable_payable_confused
+    feedback: 売掛金はお客さんから受け取る権利です。問屋に豆の代金50,000を後で払う義務ができたので、右は買掛金です。
   - match: { debit: [{ account: purchases, amount: 50000 }] }
     no_misconception: 運賃を書かなかった書き漏れ。別の費用には書いていないので、仕入の運賃を別の費用にする誤解は当てない(Issue #80)
     feedback: この取引の運賃2,000はお店が負担するので、豆の値段の一部として仕入に含めます。仕入は52,000です。
@@ -100,6 +106,9 @@ wrong_patterns:
   - match: { swapped: true }
     misconception: return_as_new_transaction
     feedback: それは新しく仕入れたときの仕訳です。返品は取り消しなので、左右を逆にします。
+  - match: { debit: [{ account: accounts_payable }, { account: cash }], credit: [{ account: purchases }] }
+    misconception: return_reverses_whole_entry
+    feedback: 運賃2,000は運送会社に払い終えていて、豆を返しても戻ってきません。取り消すのは返した豆の代金10,000の分だけなので、現金の行は書かず、左に買掛金10,000、右に仕入10,000です。
   - match: { debit: [{ account: accounts_payable }], credit: [{ account: cash }] }
     misconception: credit_purchase_paid_in_cash
     feedback: 左の買掛金は合っています。豆を返したので、現金は動きません。元の仕入を取り消すので、右に仕入を書きます。
@@ -151,6 +160,9 @@ wrong_patterns:
   - match: { debit: [{ account: cash, amount: 30000 }] }
     misconception: receivable_is_cash
     feedback: 代金はまだ受け取っていません。左は売掛金30,000です。
+  - match: { debit: [{ account: accounts_payable }] }
+    misconception: receivable_payable_confused
+    feedback: 買掛金は問屋に払う義務です。焼き菓子を売ってお客さんから代金30,000を受け取る権利ができたので、左は売掛金です。
   - match: { swapped: true }
     misconception: debit_means_increase
     feedback: 売掛金と発送費は左、売上と減った現金は右です。
@@ -202,6 +214,9 @@ wrong_patterns:
   - match: { swapped: true }
     misconception: return_as_new_transaction
     feedback: それは新しく売ったときの仕訳です。返品は取り消しなので、左右を逆にします。
+  - match: { debit: [{ account: sales }, { account: cash }], credit: [{ account: accounts_receivable }, { account: shipping_expense }] }
+    misconception: return_reverses_whole_entry
+    feedback: 運賃1,500は運送会社に払い終えていて、菓子が返されても戻ってきません。取り消すのは返された菓子の代金5,000の分だけなので、発送費と現金の行は書かず、左に売上5,000、右に売掛金5,000です。
   - match: { debit: [{ account: purchases }] }
     misconception: return_as_new_transaction
     feedback: お客さんから戻ってきた菓子を「仕入れた」わけではありません。元の売上を取り消すので、左に売上を書きます。
