@@ -14,8 +14,9 @@ test("口別の勘定は、ポップオーバーに要素のバッジを出さ�
   await expect(page.getByRole("status").filter({ hasText: "できました" })).toBeVisible();
   await next.click();
 
-  // T勘定。胡椒のページは見出しに要素の記号が無く、左に「増える側」が付かない。現金(資産)には残る
-  await expect(result).toContainText("◆現金借方(増える側)");
+  // T勘定。胡椒のページは見出しに要素の記号が無く、左に「増える側」が付かない
+  // (歴史の単元では現金にも付かなくなった。Issue #674)
+  await expect(result).toContainText("現金借方開始残高");
   await expect(result).toContainText("胡椒(アレクサンドリア航海)借方胡椒50袋");
   await expect(result).not.toContainText("◆胡椒");
 
