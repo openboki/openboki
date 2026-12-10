@@ -111,6 +111,9 @@ wrong_patterns:
   - match: { revenue: none }
     misconception: revenue_only_when_cash
     feedback: 豆はもう渡しているので、売上はこの日に記録します。お金を受け取る日まで待ちません。
+  - match: { revenue: decrease }
+    misconception: debit_means_increase
+    feedback: 売上は右(貸方)に書きますが、右に書いたから減るのではありません。左で増えるのは資産と費用で、収益は右で増えます。売上60,000が増え、そのぶん純資産も増えます。
   - match: { asset: none }
     misconception: receivable_is_cash
     feedback: 現金は増えませんが、「後で代金を受け取る権利」が増えます。この権利は資産です。
