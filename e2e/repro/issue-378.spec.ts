@@ -49,11 +49,11 @@ function focusRingContrast(page: Page, source: "outline" | "ring") {
     if (src === "outline") {
       color = getComputedStyle(el).outlineColor;
     } else {
-      // box-shadowは複数の層を持つので、広がりがあり透明でない層を輪とみなす
+      // box-shadowは複数の層を持つので、広がりがあり透明でない層のうち最も外側を輪とみなす(内側はring-offsetの隙間)
       const layers = getComputedStyle(el).boxShadow.split(/,(?![^(]*\))/);
       color = layers
         .map((l) => l.trim())
-        .find((l) => /\s[1-9][\d.]*px\s*$/.test(l) && parse(l.replace(/\s-?[\d.]+px.*$/, ""))[3] > 0)
+        .findLast((l) => /\s[1-9][\d.]*px\s*$/.test(l) && parse(l.replace(/\s-?[\d.]+px.*$/, ""))[3] > 0)
         ?.replace(/\s-?[\d.]+px.*$/, "");
     }
     if (!color) return 0;
