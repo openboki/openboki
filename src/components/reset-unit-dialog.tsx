@@ -14,11 +14,13 @@ interface Props {
   onOpenChange: (open: boolean) => void;
   /** 戻し終えたときに呼ぶ */
   onReset: () => void;
+  /** 別のタブですでに戻っていて、完了でなかったときに呼ぶ(Issue #713) */
+  onAlreadyReset: () => void;
   /** 戻したあとは開いたボタンが消えるので、代わりにフォーカスを置く先 */
   focusAfterReset: () => void;
 }
 
-export function ResetUnitDialog({ unitId, unitTitle, open, onOpenChange, onReset, focusAfterReset }: Props) {
+export function ResetUnitDialog({ unitId, unitTitle, open, onOpenChange, onReset, onAlreadyReset, focusAfterReset }: Props) {
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
   const done = useRef(false);
@@ -28,9 +30,10 @@ export function ResetUnitDialog({ unitId, unitTitle, open, onOpenChange, onReset
     setPending(true);
     setFailed(false);
     try {
-      await resetUnitProgress(unitId);
+      const reset = await resetUnitProgress(unitId);
       done.current = true;
-      onReset();
+      if (reset) onReset();
+      else onAlreadyReset();
       onOpenChange(false);
     } catch (e) {
       console.error(e);

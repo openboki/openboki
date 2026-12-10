@@ -194,8 +194,15 @@ export function onUnitResetElsewhere(listener: (unitId: string) => void): () => 
   return () => channel.removeEventListener("message", onMessage);
 }
 
-/** 完了した単元を未完了に戻す(Issue #492)。回答は消さず、fetchProgressが戻した時刻より前の回答を復元に使わなくなる */
-export async function resetUnitProgress(unitId: string): Promise<void> {
+/**
+ * 完了した単元を未完了に戻す(Issue #492)。回答は消さず、fetchProgressが戻した時刻より前の回答を復元に使わなくなる。
+ * 別のタブですでに戻っていて完了でなければ何もせずfalseを返す
+ */
+export async function resetUnitProgress(unitId: string): Promise<boolean> {
+  // RPCは完了の行しか更新せず件数も返さない。戻していないのに通知すると、学習中のタブが保存を止める(Issue #713)
+  const current = await supabase.from("unit_progress").select("status").eq("unit_id", unitId).maybeSingle();
+  if (current.error) throw new Error(`未完了に戻せませんでした: ${current.error.message}`);
+  if (current.data?.status !== "completed") return false;
   const { error } = await supabase.rpc("reset_unit_progress", { p_unit_id: unitId });
   if (error) throw new Error(`未完了に戻せませんでした: ${error.message}`);
   unitResetChannel()?.postMessage(unitId);
@@ -205,6 +212,7 @@ export async function resetUnitProgress(unitId: string): Promise<void> {
   } catch {
     // sessionStorageを使えないブラウザには控えも無い
   }
+  return true;
 }
 
 // PostgRESTのmax_rows(既定1000)を超えた行はエラーなしで切られる

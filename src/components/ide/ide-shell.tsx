@@ -745,19 +745,24 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
   };
   const [resetOpen, setResetOpen] = useState(false);
 
+  const stopSaving = (message: string) => {
+    staleTab.current = true;
+    failedProgress.current = null;
+    try {
+      window.sessionStorage.removeItem(unitSessionKey(unit.id));
+    } catch {
+      // sessionStorageを使えないブラウザには控えも無い
+    }
+    setSaveError(message);
+  };
+
   useEffect(
     () =>
       onUnitResetElsewhere((id) => {
         if (id !== unit.id) return;
-        staleTab.current = true;
-        failedProgress.current = null;
-        try {
-          window.sessionStorage.removeItem(unitSessionKey(unit.id));
-        } catch {
-          // sessionStorageを使えないブラウザには控えも無い
-        }
-        setSaveError("別のタブでこの単元を未完了に戻したため、このタブの進捗は保存しません。ページを再読み込みすると、ステップ1から始まります。");
+        stopSaving("別のタブでこの単元を未完了に戻したため、このタブの進捗は保存しません。ページを再読み込みすると、ステップ1から始まります。");
       }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- stopSavingはrefとsetStateだけを使う
     [unit.id],
   );
 
@@ -1205,6 +1210,8 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
           open={resetOpen}
           onOpenChange={setResetOpen}
           onReset={() => flushSync(restart)}
+          // このタブは完了の位置を持っていて、保存を続けると学習中の進捗を完了で上書きする
+          onAlreadyReset={() => stopSaving("この単元は別のタブですでに未完了に戻っています。このタブの進捗は保存しません。ページを再読み込みすると、続きから始まります。")}
           focusAfterReset={() => stepHeading.current?.focus()}
         />
         <HelpDialog
