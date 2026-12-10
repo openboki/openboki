@@ -175,6 +175,9 @@ wrong_patterns:
   - match: { index: 0 }
     no_misconception: 両側そろった行を選んだ行の選び間違いで、考え方の誤解ではない
     feedback: この行はワインの左と現金の右に同じ80があり、両側そろっています。
+  - match: { swapped: true }
+    misconception: personal_account_by_cash_direction
+    feedback: ワインがジョヴァンニの手に渡ったからといって、彼のページが右にはなりません。売ったので彼がこちらに負い、彼のページは左です。写し忘れたのは、売った側の右に書くワイン(クレタ航海)の50です。
   - match: { credit: [{ account: pepper_voyage }] }
     misconception: venture_account_mixed
     feedback: 売ったのはワインです。売った額はその商品の口の右に書くので、右は胡椒ではなくワイン(クレタ航海)のページです。

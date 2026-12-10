@@ -27,5 +27,6 @@ test("debugの貸借逆に科目違いの説明を出さない", async ({ page }
   const status = page.getByRole("status").filter({ hasText: "もう一歩" });
   await expect(status).toBeVisible();
   await expect(status).not.toContainText("使っている科目を見直しましょう");
-  await expect(status).toContainText("借方と貸方が逆です");
+  // Issue #712でこの貸借逆にはswappedパターンが付いたので、汎用文ではなく左右の向きを説く文が出る
+  await expect(status).toContainText("彼のページは左");
 });
