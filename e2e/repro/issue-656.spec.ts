@@ -55,6 +55,8 @@ test("未完了に戻した後も、回答のある学習者に「初めてで�
   await page.goto(unit);
   await guide().getByRole("button", { name: "未完了に戻してやり直す" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "未完了に戻す" }).click();
+  // 戻し終える前に読み込み直すと、通信が途中で切れて戻らない
+  await expect(page.getByRole("dialog")).toBeHidden();
   await page.reload();
   await expect(guide().getByText("小切手で払ってほしい")).toBeVisible();
   await page.waitForTimeout(2000);

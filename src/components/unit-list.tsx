@@ -81,6 +81,7 @@ export function UnitList({ units }: { units: UnitListItem[] }) {
           open={resetOpen}
           onOpenChange={setResetOpen}
           onReset={() => setStatus((prev) => Object.fromEntries(Object.entries(prev).filter(([id]) => id !== resetTarget.id)))}
+          onAlreadyReset={() => setStatus((prev) => ({ ...prev, [resetTarget.id]: "started" }))}
           focusAfterReset={() => links.current.get(resetTarget.id)?.focus()}
         />
       )}
