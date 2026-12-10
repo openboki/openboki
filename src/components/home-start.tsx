@@ -20,7 +20,7 @@ export function HomeStart({ units }: { units: Record<string, HomeStartUnit> }) {
     fetchProgress()
       .then((p) => {
         if (cancelled) return;
-        setTarget(p ? homeStartTarget(units, p.units, tourPending) : null);
+        setTarget(p ? homeStartTarget(units, p.units, tourPending, p.recorded) : null);
       })
       .catch((e: Error) => {
         console.error(e);

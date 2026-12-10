@@ -393,7 +393,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
   useEffect(() => {
     fetchProgress()
       .then((p) => {
-        const recorded = p ? [...Object.keys(p.units), ...Object.keys(p.answers)] : [];
+        const recorded = p?.recorded ?? [];
         setRecordScope(recorded.length === 0 ? "none" : recorded.every((id) => id === TUTORIAL_UNIT_ID) ? "tutorial" : "other");
         if (p) progressUser.current ??= p.userId;
         const saved = p?.units[unit.id];
