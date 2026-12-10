@@ -179,8 +179,8 @@ wrong_patterns:
     misconception: venture_account_mixed
     feedback: 売ったのはワインです。売った額はその商品の口の右に書くので、右は胡椒ではなくワイン(クレタ航海)のページです。
   - match: { credit: [{ account: cash }] }
-    misconception: credit_sale_as_cash_receipt
-    feedback: 代金はまだ受け取っていません。ジョヴァンニの左の50は、彼がこちらに負う分です。右に書くのは、売ったワインのページです。
+    misconception: cash_fills_missing_side
+    feedback: 右に現金を書くと、現金のページから50が出ていったことになります。この取引で現金は動いていません。ジョヴァンニの左の50は彼がこちらに負う分で、右に書くのは売ったワインのページです。
 hint: 左右の差はいくつでしょう。その額が片側にしか無い行を探します。
 success: 見つけました。ジョヴァンニの左に50を書いたのに、ワインのページの右が空でした。右に50を足すと、試算の左右がそろいます。
 ```

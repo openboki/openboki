@@ -888,6 +888,12 @@ misconceptions:
     correct: 口別計算では航海ごとにページを分ける。売った額はその商品の口の右に書き、もうけもその口に残る。別の航海の口には書かない
     concepts: [venture_accounting]
     remediation: birth-of-double-entry/venture-profit-and-double-entry
+  - id: cash_fills_missing_side
+    name: 空いた側を現金で埋める
+    description: 片方のページにしか写していない行の空いた側を、その取引で現金が動いていないのに現金のページで埋めている。右に現金を書けば、現金が出ていった記録になる
+    correct: 空いた側に書くのは、その取引で実際に動いたもう1つのページ。後払いで売ったなら現金は動かず、売った商品の口の右に書く。現金のページに書くのは、受け取った日か払った日だけ
+    concepts: [double_entry, venture_accounting]
+    remediation: birth-of-double-entry/venture-profit-and-double-entry
   - id: venture_closed_before_end
     name: 終わっていない口を閉じる
     description: 商品が売れ残っていて航海が終わっていない口のページを、終わった口と一緒に閉じ、途中の残高をもうけや損として元手へ移している
