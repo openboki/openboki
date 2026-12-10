@@ -57,6 +57,12 @@ wrong_patterns:
   - match: { debit: [{ account: shipping_expense }] }
     misconception: incidental_cost_separate
     feedback: この取引の運賃はお店が負担するので、豆の値段の一部です。発送費ではなく、仕入に含めて52,000にしましょう。
+  - match: { debit: [{ account: merchandise_inventory }] }
+    misconception: purchase_is_asset
+    feedback: 掛けで買っても、運賃を含めても、豆を買ったときは資産にしません。「仕入」という費用を左に書き、運賃込みの52,000にします。
+  - match: { credit: [{ account: accounts_receivable }] }
+    misconception: receivable_payable_confused
+    feedback: 売掛金はお客さんから受け取る権利です。問屋に豆の代金50,000を後で払う義務ができたので、右は買掛金です。
   - match: { debit: [{ account: purchases, amount: 50000 }] }
     no_misconception: 運賃を書かなかった書き漏れ。別の費用には書いていないので、仕入の運賃を別の費用にする誤解は当てない(Issue #80)
     feedback: この取引の運賃2,000はお店が負担するので、豆の値段の一部として仕入に含めます。仕入は52,000です。
@@ -151,6 +157,9 @@ wrong_patterns:
   - match: { debit: [{ account: cash, amount: 30000 }] }
     misconception: receivable_is_cash
     feedback: 代金はまだ受け取っていません。左は売掛金30,000です。
+  - match: { debit: [{ account: accounts_payable }] }
+    misconception: receivable_payable_confused
+    feedback: 買掛金は問屋に払う義務です。焼き菓子を売ってお客さんから代金30,000を受け取る権利ができたので、左は売掛金です。
   - match: { swapped: true }
     misconception: debit_means_increase
     feedback: 売掛金と発送費は左、売上と減った現金は右です。
