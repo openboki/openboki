@@ -1156,7 +1156,9 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
 
   return (
     <HelpControlsContext value={{ openTopic: openHelpTopic, hidden: tourActive, ctx: helpCtx }}>
-    <div className="flex flex-col lg:h-[calc(100dvh-49px)]">
+    {/* lg未満は列を画面の高さ以上にして、中身の短いタブでも下部バーを画面の下端に付ける。
+        ヘッダーの分だけ長くなっても、stickyがバーを下端へ押し上げる(Issue #657) */}
+    <div className="flex min-h-dvh flex-col lg:h-[calc(100dvh-49px)] lg:min-h-0">
       <div className="flex items-center gap-3 border-b px-4 py-2 text-sm">
         <h1 className="min-w-0 font-semibold truncate">{unit.title}</h1>
         {/* 点は縮まないので、スマホ幅ではタイトルを潰し行も溢れさせる。進み具合は隣の「ステップn / N」で分かる(Issue #89) */}
@@ -1641,6 +1643,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
           onExit={exitTour}
           onPane={setPane}
           onLeaveUnit={() => saveProgress(unit.steps.length - 1)}
+          returnTo={returnFrom && returnTitle ? { href: `/units/${returnFrom}`, title: returnTitle } : undefined}
         />
       )}
       {/* 横向きのスマホのように低い画面では、50dvhだとタブ列と合わせて結果の表が150px前後しか残らないので上限を詰める(Issue #409) */}
