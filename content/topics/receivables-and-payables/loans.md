@@ -230,6 +230,9 @@ wrong_patterns:
   - match: { credit: [{ account: loans_payable }] }
     misconception: lender_borrower_confused
     feedback: 返してもらった側なので、消すのは借入金ではなく貸付金です。借入金は自分が借りたお金の科目です。
+  - match: { debit: [{ account: loans_payable }] }
+    misconception: lender_borrower_confused
+    feedback: 借入金を左に書くと、自分が銀行に返したことになります。今回は貸したお金が返ってきた側なので、借入金は動きません。入ってきたのは普通預金なので、左は普通預金です。
   - match: { debit: [{ account: cash }] }
     misconception: deposit_is_cash
     feedback: 取引文は普通預金への振り込みです。現金は動いていないので、左は普通預金です。
@@ -290,6 +293,9 @@ misconceptions:
   loans_payable:
     expense: repayment_is_expense
     asset: lender_borrower_confused
+  interest_expense:
+    liability: expense_as_liability
+    asset: expense_as_asset
 hint: 貸付金は資産、借入金は負債、受取利息は収益、支払利息は費用です。
 success: 元本は資産か負債、利息は収益か費用。お金の貸し借りは、この2組で記録します。
 ```
