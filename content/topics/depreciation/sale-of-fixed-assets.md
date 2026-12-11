@@ -139,9 +139,15 @@ wrong_patterns:
   - match: { debit: [{ account: depreciation_expense }] }
     misconception: sale_difference_as_depreciation
     feedback: 減価償却費は、使った期間の分として決算で計上する費用です。帳簿価額と売った金額の差50,000は、固定資産売却損という別の費用で記録します。
+  - match: { debit: [{ account: miscellaneous_loss }] }
+    misconception: sale_difference_as_miscellaneous
+    feedback: 雑損は、原因が分からないまま決算を迎えた現金の不足などに使う科目です。ここでは帳簿価額900,000の軽バンを850,000で売ったという差の原因がはっきりしているので、固定資産売却損を左に書きます。
   - match: { debit: [{ account: bank_deposit }] }
     misconception: deposit_is_cash
     feedback: 取引文では代金を現金で受け取っています。普通預金は動いていないので、左は現金です。
+  - match: { debit: [{ account: accounts_receivable_other }] }
+    no_misconception: 代金を受け取った日の読み落としで、考え方の誤解ではない。「マシンを売る」の現金の行と対(Issue #777)
+    feedback: 代金はきょう現金で受け取っています。後で受け取る権利は残らないので、左は未収入金ではなく現金850,000です。
   - match: { debit: [{ account: accumulated_depreciation }] }
     misconception: accumulated_depreciation_any_asset
     feedback: 減価償却累計額は、資産ごとの累計額をまとめて呼ぶ総称です。帳簿では科目名ごとに別の勘定になるので、総称で消しても車両運搬具減価償却累計額の300,000は残ります。積んであるのと同じ車両運搬具減価償却累計額を左に書きましょう。
@@ -254,6 +260,9 @@ wrong_patterns:
   - match: { credit: [{ account: loss_on_sale_of_fixed_assets }] }
     misconception: sale_gain_loss_confused
     feedback: 差を右に書くところは合っています。帳簿価額450,000のマシンが480,000で売れたので、この差は損ではなくもうけです。右に書く科目は固定資産売却損ではなく固定資産売却益にしましょう。
+  - match: { credit: [{ account: miscellaneous_gain }] }
+    misconception: sale_difference_as_miscellaneous
+    feedback: 雑益は、原因が分からないまま決算を迎えた現金の余りなどに使う科目です。ここでは帳簿価額450,000のマシンを480,000で売ったという差の原因がはっきりしているので、固定資産売却益を右に書きます。
   - match: { debit: [{ account: accumulated_depreciation_vehicle }] }
     misconception: accumulated_depreciation_any_asset
     feedback: 車両運搬具減価償却累計額は、軽バンの価値の減りを積んでいた科目です。マシンを売るときに消すのは備品減価償却累計額です。
