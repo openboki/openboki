@@ -58,8 +58,10 @@ function Chip({ item, long, inBin, selected, wrong, pressed, disabled, onPress }
       disabled={disabled}
       onClick={onPress}
       aria-pressed={pressed}
-      className={`${long ? LONG_CHIP_CLASS : inBin ? BIN_CHIP_CLASS : CHIP_CLASS} ${disabled ? "" : "cursor-grab"} ${isDragging ? "opacity-40" : ""} ${selected ? "border-primary bg-primary text-primary-foreground" : wrong ? "border-error-fg text-error-fg bg-background forced-colors:border-dashed" : "bg-background"}`}
+      className={`${long ? LONG_CHIP_CLASS : inBin ? BIN_CHIP_CLASS : CHIP_CLASS} ${disabled ? "" : "cursor-grab"} ${isDragging ? "opacity-40" : ""} ${selected ? "border-primary bg-primary text-primary-foreground" : wrong ? "border-error-fg border-dashed text-error-fg bg-background" : "bg-background"}`}
     >
+      {/* 色を見分けにくくても誤りの札が分かるよう、破線と「×」でも示す(Issue #778) */}
+      {wrong && <span aria-hidden>× </span>}
       {item.label}
       {wrong && <span className="sr-only">(間違い)</span>}
     </motion.button>
