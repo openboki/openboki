@@ -6,6 +6,9 @@ import { pageMetadata } from "@/lib/site";
 import { SpotIllustration } from "@/components/illustrations/spot-illustration";
 import { UnitList } from "@/components/unit-list";
 
+// 一覧に無いテーマはnot-found.tsxの404に流し、描画前からテーマを反映する(#726)
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return topics.map((t) => ({ topic: t.id }));
 }
