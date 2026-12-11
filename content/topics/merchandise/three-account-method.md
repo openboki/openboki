@@ -193,6 +193,8 @@ misconceptions:
   purchases:
     asset: purchase_is_asset
     liability: expense_as_liability
+  sales:
+    liability: sale_proceeds_as_capital_or_loan
   equipment:
     expense: expense_at_payment
 hint: 仕入は費用、売上は収益、備品と現金は資産です。
