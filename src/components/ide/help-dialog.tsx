@@ -135,10 +135,15 @@ export function HelpDialog({ open, onOpenChange, focusTopic, returnToRef, ctx, s
                   <Link href={`/units/${TUTORIAL_UNIT_ID}?tour=1&from=${encodeURIComponent(unitId)}`}>チュートリアルを最初から</Link>
                 </Button>
               )}
-              <label className="flex items-center gap-2 text-xs text-muted-foreground">
-                <input type="checkbox" checked={state.enabled} onChange={(e) => updateTutorial({ enabled: e.target.checked, optedIn: e.target.checked })} />
-                初めて単元を開いたときにチュートリアルを案内する
-              </label>
+              {state.status === "done" ? (
+                // 完了後は初回バナーを出さないので、効かないチェック欄を見せない(Issue #814)
+                <p className="text-xs text-muted-foreground">チュートリアルは完了しています。</p>
+              ) : (
+                <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <input type="checkbox" checked={state.enabled} onChange={(e) => updateTutorial({ enabled: e.target.checked, optedIn: e.target.checked })} />
+                  初めて単元を開いたときにチュートリアルを案内する
+                </label>
+              )}
             </div>
           </section>
         </div>
