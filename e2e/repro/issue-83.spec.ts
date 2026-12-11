@@ -44,7 +44,7 @@ test("入力途中でreloadしても、ステップと下書きが残る", async
   await page.reload();
   await expect(page.getByText("ステップ2 / 10")).toBeVisible();
   await expect(page.getByLabel("借方の科目1")).toHaveValue("現金");
-  await expect(page.getByLabel("借方の金額1")).toHaveValue("12345");
+  await expect(page.getByLabel("借方の金額1")).toHaveValue("12,345");
 });
 
 test("DBの進捗がある状態でタブを開き直し、「続きから」を押す前に用語集へ行って戻っても、reloadしても「続きから」が残る", async ({ page }) => {
