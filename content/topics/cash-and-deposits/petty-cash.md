@@ -60,6 +60,9 @@ wrong_patterns:
   - match: { credit: [{ account: cash }] }
     misconception: check_is_cash
     feedback: 小切手で渡したので、減るのは当座預金です。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: deposit_kinds_confused
+    feedback: 小切手で渡したので、落ちるのは当座預金です。普通預金は別の口座で科目も別なので、右は当座預金です。
   - match: { debit: [{ account: cash }] }
     misconception: petty_cash_is_cash
     feedback: 担当者に渡したお金は、店の金庫の現金とは分けて小口現金という科目で管理します。増えるのは現金ではなく小口現金です。
@@ -104,6 +107,9 @@ wrong_patterns:
   - match: { credit: [{ account: checking_account }] }
     misconception: petty_report_as_replenishment
     feedback: 支払ったのは担当者の手元の小口現金です。まず小口現金を減らします。補給は次のステップです。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: petty_report_as_replenishment
+    feedback: 支払ったのは担当者の手元の小口現金で、預金はまだ動いていません。まず小口現金を減らします。補給は次のステップで、小切手なので当座預金から出ます。
   - match: { credit: [{ account: cash }] }
     misconception: petty_cash_is_cash
     feedback: 担当者の手元のお金は、店の金庫の現金とは分けて小口現金という科目で管理しています。支払いに使ったので、減るのは小口現金です。
