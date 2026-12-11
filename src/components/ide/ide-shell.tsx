@@ -459,6 +459,8 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
 
   // scenario.view: ledgerの結果ペイン(試算と元帳)も、さかのぼり中はその時点までの記帳で出す
   const shownPosted = viewUpto === null ? visiblePosted : visiblePosted.slice(0, viewUpto);
+  // 画面のラベルとaria-valuetextで同じ言い方にする
+  const rewindLabel = viewUpto === null || viewUpto >= visiblePosted.length ? "最新" : viewUpto === 0 ? "記帳前" : `${viewUpto}件目まで`;
 
   // 失敗の詳細(RLSの英文など)はconsoleに出し、学習者には取るべき行動だけ見せる
   const trySave = async (fn: () => Promise<void>, isAttempt: boolean) => {
@@ -1614,7 +1616,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
               <label className="flex flex-1 items-center justify-between gap-2">
                 <span className="font-medium">帳簿をさかのぼる</span>
                 <span className="text-muted-foreground font-mono tabular-nums">
-                  {viewUpto === null || viewUpto >= visiblePosted.length ? "最新" : viewUpto === 0 ? "記帳前" : `${viewUpto}件目まで`}
+                  {rewindLabel}
                 </span>
                 <input
                   ref={rewindSlider}
@@ -1624,7 +1626,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
                   value={viewUpto ?? visiblePosted.length}
                   onChange={(e) => setViewUpto(Number(e.target.value) >= visiblePosted.length ? null : Number(e.target.value))}
                   className="flex-1 accent-primary"
-                  aria-valuetext={viewUpto === null || viewUpto >= visiblePosted.length ? "最新" : `${viewUpto}件目まで`}
+                  aria-valuetext={rewindLabel}
                 />
               </label>
               <HelpIcon topic="rewind" />
