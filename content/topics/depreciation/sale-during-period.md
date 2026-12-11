@@ -135,6 +135,18 @@ wrong_patterns:
   - match: { debit: [{ account: loss_on_sale_of_fixed_assets, amount: 80000 }] }
     misconception: sale_ignores_current_depreciation
     feedback: 400,000を期首の帳簿価額480,000と比べています。4月から9月までに使った60,000は、売却損ではなく減価償却費として左に書きます。売却損は残りの20,000です。
+  - match: { unbalanced: true, debit: [{ account: cash, amount: 400000 }, { account: accumulated_depreciation_equipment, amount: 300000 }, { account: depreciation_expense, amount: 60000 }], credit: [{ account: equipment, amount: 720000 }, { account: accumulated_depreciation_equipment, amount: 60000 }] }
+    no_misconception: 合算形の行はそろっていて、売却損の行だけを書いていない。下の合算形のパターンは貸借を見ないので、先に置かないと「合わせると、この形になります」と事実と違うことを言う(Issue #769)
+    feedback: 今年の分60,000を累計額に積んでから消す考え方は合っています。ただ、左の合計760,000と右の合計780,000がそろっていません。帳簿価額420,000より安く売れた分の20,000が抜けているので、固定資産売却損として左に足しましょう。なお、この単元では累計額には積まず、消す累計額は期首の240,000、60,000は減価償却費として左に書く4行の形で記帳します。
+  - match: { unbalanced: true, debit: [{ account: cash, amount: 400000 }, { account: accumulated_depreciation, amount: 300000 }, { account: depreciation_expense, amount: 60000 }], credit: [{ account: equipment, amount: 720000 }, { account: accumulated_depreciation, amount: 60000 }] }
+    no_misconception: 総称の累計額で書いた合算形で、売却損の行だけを書いていない(Issue #769)
+    feedback: 今年の分60,000を累計額に積んでから消す考え方は合っています。ただ、左の合計760,000と右の合計780,000がそろっていません。帳簿価額420,000より安く売れた分の20,000が抜けているので、固定資産売却損として左に足しましょう。なお、この単元では累計額には積まず、消す累計額は期首の240,000、60,000は減価償却費として左に書く4行の形で記帳します。
+  - match: { unbalanced: true, debit: [{ account: cash, amount: 400000 }, { account: accumulated_depreciation_equipment, amount: 300000 }, { account: depreciation_expense, amount: 60000 }], credit: [{ account: equipment, amount: 720000 }, { account: accumulated_depreciation, amount: 60000 }] }
+    no_misconception: 左右で累計額の科目名を混ぜた合算形で、売却損の行だけを書いていない(Issue #769)
+    feedback: 今年の分60,000を累計額に積んでから消す考え方は合っています。ただ、左の合計760,000と右の合計780,000がそろっていません。帳簿価額420,000より安く売れた分の20,000が抜けているので、固定資産売却損として左に足しましょう。なお、この単元では累計額には積まず、消す累計額は期首の240,000、60,000は減価償却費として左に書く4行の形で記帳します。左右で累計額の科目名が違うと帳簿では別の科目として扱われるので、使うときは同じ科目にそろえましょう。
+  - match: { unbalanced: true, debit: [{ account: cash, amount: 400000 }, { account: accumulated_depreciation, amount: 300000 }, { account: depreciation_expense, amount: 60000 }], credit: [{ account: equipment, amount: 720000 }, { account: accumulated_depreciation_equipment, amount: 60000 }] }
+    no_misconception: 左右で累計額の科目名を混ぜた合算形で、売却損の行だけを書いていない(Issue #769)
+    feedback: 今年の分60,000を累計額に積んでから消す考え方は合っています。ただ、左の合計760,000と右の合計780,000がそろっていません。帳簿価額420,000より安く売れた分の20,000が抜けているので、固定資産売却損として左に足しましょう。なお、この単元では累計額には積まず、消す累計額は期首の240,000、60,000は減価償却費として左に書く4行の形で記帳します。左右で累計額の科目名が違うと帳簿では別の科目として扱われるので、使うときは同じ科目にそろえましょう。
   - match: { debit: [{ account: accumulated_depreciation_equipment, amount: 300000 }, { account: depreciation_expense, amount: 60000 }], credit: [{ account: accumulated_depreciation_equipment, amount: 60000 }] }
     no_misconception: 当期分を累計額に積んでから消す2つの仕訳をまとめた形で、考え方の誤解ではない。右の累計額60,000を見ずに下の300,000だけのパターンに当てると、積んでいないと逆のことを言う(Issue #444)
     feedback: 考え方は合っています。今年の分60,000を累計額に積んでから消す2つの仕訳を合わせると、この形になります。ただ、積んでもすぐに消すので、この単元では累計額には積まず、消す累計額は期首の240,000、60,000は減価償却費として左に書く4行の形で記帳します。
@@ -329,6 +341,18 @@ wrong_patterns:
   - match: { debit: [{ account: depreciation_expense, amount: 18000 }] }
     misconception: proration_counts_remaining_months
     feedback: 18,000は、売った後の1月から3月の3か月分です。費用にするのは、期首の4月から売った12月までの9か月分の54,000です。
+  - match: { unbalanced: true, debit: [{ account: accounts_receivable_other, amount: 210000 }, { account: accumulated_depreciation_vehicle, amount: 162000 }, { account: depreciation_expense, amount: 54000 }], credit: [{ account: vehicle, amount: 360000 }, { account: accumulated_depreciation_vehicle, amount: 54000 }] }
+    no_misconception: 合算形の行はそろっていて、売却益の行だけを書いていない。下の合算形のパターンは貸借を見ないので、先に置かないと「合わせると、この形になります」と事実と違うことを言う(Issue #769)
+    feedback: 今年の分54,000を累計額に積んでから消す考え方は合っています。ただ、左の合計426,000と右の合計414,000がそろっていません。帳簿価額198,000より高く売れた分の12,000が抜けているので、固定資産売却益として右に足しましょう。なお、この単元では累計額には積まず、消す累計額は期首の108,000、54,000は減価償却費として左に書く形で記帳します。
+  - match: { unbalanced: true, debit: [{ account: accounts_receivable_other, amount: 210000 }, { account: accumulated_depreciation, amount: 162000 }, { account: depreciation_expense, amount: 54000 }], credit: [{ account: vehicle, amount: 360000 }, { account: accumulated_depreciation, amount: 54000 }] }
+    no_misconception: 総称の累計額で書いた合算形で、売却益の行だけを書いていない(Issue #769)
+    feedback: 今年の分54,000を累計額に積んでから消す考え方は合っています。ただ、左の合計426,000と右の合計414,000がそろっていません。帳簿価額198,000より高く売れた分の12,000が抜けているので、固定資産売却益として右に足しましょう。なお、この単元では累計額には積まず、消す累計額は期首の108,000、54,000は減価償却費として左に書く形で記帳します。
+  - match: { unbalanced: true, debit: [{ account: accounts_receivable_other, amount: 210000 }, { account: accumulated_depreciation_vehicle, amount: 162000 }, { account: depreciation_expense, amount: 54000 }], credit: [{ account: vehicle, amount: 360000 }, { account: accumulated_depreciation, amount: 54000 }] }
+    no_misconception: 左右で累計額の科目名を混ぜた合算形で、売却益の行だけを書いていない(Issue #769)
+    feedback: 今年の分54,000を累計額に積んでから消す考え方は合っています。ただ、左の合計426,000と右の合計414,000がそろっていません。帳簿価額198,000より高く売れた分の12,000が抜けているので、固定資産売却益として右に足しましょう。なお、この単元では累計額には積まず、消す累計額は期首の108,000、54,000は減価償却費として左に書く形で記帳します。左右で累計額の科目名が違うと帳簿では別の科目として扱われるので、使うときは同じ科目にそろえましょう。
+  - match: { unbalanced: true, debit: [{ account: accounts_receivable_other, amount: 210000 }, { account: accumulated_depreciation, amount: 162000 }, { account: depreciation_expense, amount: 54000 }], credit: [{ account: vehicle, amount: 360000 }, { account: accumulated_depreciation_vehicle, amount: 54000 }] }
+    no_misconception: 左右で累計額の科目名を混ぜた合算形で、売却益の行だけを書いていない(Issue #769)
+    feedback: 今年の分54,000を累計額に積んでから消す考え方は合っています。ただ、左の合計426,000と右の合計414,000がそろっていません。帳簿価額198,000より高く売れた分の12,000が抜けているので、固定資産売却益として右に足しましょう。なお、この単元では累計額には積まず、消す累計額は期首の108,000、54,000は減価償却費として左に書く形で記帳します。左右で累計額の科目名が違うと帳簿では別の科目として扱われるので、使うときは同じ科目にそろえましょう。
   - match: { debit: [{ account: accumulated_depreciation_vehicle, amount: 162000 }, { account: depreciation_expense, amount: 54000 }], credit: [{ account: accumulated_depreciation_vehicle, amount: 54000 }] }
     no_misconception: 当期分を累計額に積んでから消す2つの仕訳をまとめた形で、考え方の誤解ではない。右の累計額54,000を見ずに下の162,000だけのパターンに当てると、積んでいないと逆のことを言う(Issue #444)
     feedback: 考え方は合っています。今年の分54,000を累計額に積んでから消す2つの仕訳を合わせると、この形になります。ただ、積んでもすぐに消すので、この単元では累計額には積まず、消す累計額は期首の108,000、54,000は減価償却費として左に書く形で記帳します。
