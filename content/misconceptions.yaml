@@ -786,6 +786,12 @@ misconceptions:
     correct: 立替金は他人の代わりに払って本人から返してもらうお金、仮払金は使い道や金額がまだ決まっていないお金、前払金は商品を受け取る前に払う手付金
     concepts: [advances_and_deposits, suspense_accounts, advance_payment_receipt]
     remediation: receivables-and-payables/temporary-and-deposits
+  - id: advance_for_others_is_loan
+    name: 立て替えたお金も貸付金
+    description: 他人の代わりに払って後で返してもらうお金を、お金を貸したことと同じと考えて、立替金ではなく貸付金で記録してしまう
+    correct: 貸付金はお金そのものを貸して後で返してもらう権利、立替金は本人が払うはずの代金を代わりに払って後で返してもらう権利。どちらも資産だが「お金を貸したのか、代わりに払ったのか」で見分ける
+    concepts: [advances_and_deposits, loan, asset]
+    remediation: receivables-and-payables/temporary-and-deposits
   - id: suspense_receipt_moved_to_liability
     name: 仮受金を別の負債へ移すだけ
     description: 入金の正体が権利の回収だと分かったのに、仮受金を前受金など別の負債へ移してしまう

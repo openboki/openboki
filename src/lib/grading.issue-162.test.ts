@@ -51,7 +51,8 @@ describe("定額法の決算(定額法 ステップ7)", () => {
     });
     expect(result.correct).toBe(false);
     expect(result.misconception).not.toBe("forgot_monthly_proration");
-    expect(result.feedback).toContain("左右を入れ替え");
+    // Issue #796で、総称の貸借逆は科目(備品減価償却累計額)と向きの両方に触れる文になった
+    expect(result.feedback).toContain("向きも逆");
   });
 
   it("月割りを忘れただけの仕訳はforgot_monthly_prorationのまま", () => {
