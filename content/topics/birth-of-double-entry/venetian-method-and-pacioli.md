@@ -160,7 +160,7 @@ wrong_patterns:
   - match: { swapped: true }
     misconception: closing_side_confused
     feedback: 絹のページは右に30残っています。消すには反対の左に30を書き、利益と損失の右へ移します。
-  - match: { credit: [{ account: owner_capital }] }
+  - match: { debit: [{ account: cloth_venture, amount: 30 }], credit: [{ account: owner_capital, amount: 30 }] }
     misconception: profit_skips_profit_and_loss
     feedback: 先祖のやり方ならそれで合っています。『スンマ』の手順では、いったん利益と損失のページに集めてから元手へ移します。
   - match: { credit: [{ account: cash }] }
