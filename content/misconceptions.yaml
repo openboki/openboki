@@ -192,6 +192,12 @@ misconceptions:
     correct: 減価償却費は使った期間に配分する費用で、決算で計上する。売った金額と帳簿価額の差は、固定資産売却損という別の費用で記録する
     concepts: [gain_or_loss_on_sale, depreciation]
     remediation: depreciation/sale-of-fixed-assets
+  - id: sale_difference_as_miscellaneous
+    name: 売却の差額を雑損・雑益にする
+    description: 固定資産を売った金額と帳簿価額の差を、雑損や雑益として記録してしまう
+    correct: 雑損・雑益は、原因が分からないまま決算を迎えた現金の過不足などに使う。売った金額と帳簿価額の差は原因がはっきりしているので、固定資産売却損・固定資産売却益を使う
+    concepts: [gain_or_loss_on_sale, miscellaneous_loss_gain]
+    remediation: depreciation/sale-of-fixed-assets
   - id: sale_ignores_current_depreciation
     name: 期中に売っても今年の分を計上しない
     description: 会計期間の途中で固定資産を売るとき、期首から売った日までの減価償却費を計上せず、売った金額を期首の帳簿価額と比べてしまう
