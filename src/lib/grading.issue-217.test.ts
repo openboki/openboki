@@ -22,8 +22,9 @@ const CREDIT = "merchandise/credit-transactions";
 
 describe("5要素の動きが正解と同じ誤答", () => {
   it.each([
-    ["普通預金で受けた元入れ", entry([["bank_deposit", 1000000]], [["capital_stock", 1000000]])],
-    ["現金と普通預金に分けた元入れ", entry([["cash", 500000], ["bank_deposit", 500000]], [["capital_stock", 1000000]])],
+    // 普通預金にはdeposit_is_cashの専用パターンがある(#798)ので、パターンの無い備品で同じ影響の誤答を作る
+    ["備品で受けた元入れ", entry([["equipment", 1000000]], [["capital_stock", 1000000]])],
+    ["現金と備品に分けた元入れ", entry([["cash", 500000], ["equipment", 500000]], [["capital_stock", 1000000]])],
   ])("%sには科目を見直させる文を出す", (_name, wrong) => {
     const result = gradePost(postTask(FIVE, 1), wrong, accountMap);
     expect(result.correct).toBe(false);

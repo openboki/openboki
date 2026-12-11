@@ -59,6 +59,9 @@ wrong_patterns:
   - match: { credit: [{ account: loans_payable }] }
     misconception: capital_loan_confused
     feedback: 借入金は、いつか返す義務があるお金です。このお金はあなたが出した元手で、返す義務はありません。右は資本金にしてみましょう。
+  - match: { debit: [{ account: bank_deposit }] }
+    misconception: deposit_is_cash
+    feedback: 元手は貯金から下ろして、お店の現金として入れています。お店の口座に振り込んだわけではないので、左は現金にしてみましょう。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも1,000,000にしましょう。
 hint: 増えた現金を左に、その元手である資本金を右に書きます。
@@ -169,6 +172,9 @@ wrong_patterns:
   - match: { credit: [{ account: capital_stock }] }
     misconception: sale_proceeds_as_capital_or_loan
     feedback: 資本金はあなたが出した元手です。お客さんから受け取った代金は売上です。
+  - match: { debit: [{ account: bank_deposit }] }
+    misconception: deposit_is_cash
+    feedback: コーヒーの代金は、お客さんから現金で受け取っています。口座に振り込まれたわけではないので、左は現金にしてみましょう。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも80,000にしましょう。
 hint: 左に現金80,000、右に売上80,000です。
@@ -215,6 +221,9 @@ wrong_patterns:
   - match: { credit: [{ account: accounts_payable }] }
     misconception: expense_as_liability
     feedback: 買掛金は、商品を仕入れて代金を後で払う義務を表す科目です。家賃は商品の代金ではなく、現金で払い終えています。減ったのは現金です。右は現金にしてみましょう。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: deposit_is_cash
+    feedback: 家賃は手元の現金で払っています。口座から引き落とされたわけではないので、減ったのは現金です。右は現金にしてみましょう。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも50,000にしましょう。
 hint: 左に支払家賃50,000、右に現金50,000です。

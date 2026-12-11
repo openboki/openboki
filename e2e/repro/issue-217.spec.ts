@@ -12,7 +12,8 @@ const status = (page: Page) => page.getByRole("status").filter({ hasText: "も�
 // 資産どうしの取り違えは5要素の動きが正解と同じになり、全行「同じ」の表と汎用文が矛盾していた
 test("5要素の動きが正解と同じ誤答に、科目を見直させる文を出す", async ({ page }) => {
   const work = await openPostStep(page);
-  await work.getByLabel("借方の科目1").fill("普通預金");
+  // 普通預金にはdeposit_is_cashの専用パターンがある(#798)ので、パターンの無い備品で同じ影響の誤答を作る
+  await work.getByLabel("借方の科目1").fill("備品");
   await work.getByLabel("借方の金額1").fill("1000000");
   await work.getByLabel("貸方の科目1").fill("資本金");
   await work.getByLabel("貸方の金額1").fill("1000000");
