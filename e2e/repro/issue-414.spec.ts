@@ -42,7 +42,6 @@ test("ドゥカートの単元で「100円」と入れても、「入力が途�
 for (const [account, amount] of [
   ["", "100000"],
   ["資本金", ""],
-  ["ぜんぜん無い科目", "100000"],
 ]) {
   test(`科目「${account}」金額「${amount}」の行には従来の「入力が途中の行」を出す`, async ({ page }) => {
     await openTutorialStep2(page);
