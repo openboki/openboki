@@ -54,13 +54,18 @@ function visibleRect(el: HTMLElement) {
 
 // 固定バーの裏や画面外にある対象だけを動かす。固定バー自身の中の対象まで中央へ寄せると、ページだけが無駄に動く。
 // 画面より高いペインは中央へ寄せると先頭が切れるので動かさない
-function revealIfCovered(el: HTMLElement) {
+function revealIfCovered(el: HTMLElement, centered = false) {
   const r = el.getBoundingClientRect();
   if (r.height >= window.innerHeight) return;
   // 前の段の位置に残っているカードは、これから動くので隠れとして数えない
   const hitAt = (y: number) => document.elementsFromPoint(r.left + r.width / 2, y).find((e) => !e.closest("[data-tour-card]"));
   const center = hitAt(r.top + r.height / 2);
-  if (!center || !el.contains(center)) return el.scrollIntoView({ block: "center" });
+  // スマホ幅で誤答の説明が出ると下のバーが画面の下半分を占め、中央へ寄せても下半分がバーの裏に入る(#732)。
+  // 寄せた後の位置で、下のバーから持ち上げる処理まで続ける
+  if (!centered && (!center || !el.contains(center))) {
+    el.scrollIntoView({ block: "center" });
+    return revealIfCovered(el, true);
+  }
   // 誤答の説明で下のバーが伸びるとペインが縮み、仕訳エディタの貸方や「記帳する」がペインの下に切れる(#456)。
   // ペインに収まらない対象でも、操作のある下端側を見せる
   const pane = scrollPane(el);
