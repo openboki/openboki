@@ -33,12 +33,16 @@ test("仕入の純額に売上の返品を使うと、取り違えを説明す�
   }
   const work = page.getByRole("region", { name: "ワークスペース" });
   const status = page.getByRole("status").filter({ hasText: "もう一歩" });
-  for (const v of ["47000", "37000"]) {
+  // 値ごとに異なる語を待ち、1周目の描画が残ったまま2周目が通らないようにする
+  for (const [v, lead] of [
+    ["47000", "引いた5,000は"],
+    ["37000", "10,000のほかに引いた5,000は"],
+  ] as const) {
     await work.getByRole("textbox").first().fill(v);
     await work.getByRole("button", { name: "確認する" }).click();
-    await expect(status).toBeVisible();
+    await expect(status).toContainText(lead);
     await expect(status).not.toContainText("まだ合っていません");
-    await expect(status).toContainText("売上の返品");
+    await expect(status).toContainText("焼き菓子の売上の返品");
     await expect(status).toContainText("よくある思い込み");
     await expect(status).toContainText("仕入の返品と売上の返品の取り違え");
   }
