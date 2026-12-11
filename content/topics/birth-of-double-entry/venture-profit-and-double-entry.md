@@ -128,6 +128,9 @@ wrong_patterns:
   - match: { credit: [{ account: wine_voyage }] }
     misconception: venture_account_mixed
     feedback: 売ったのは胡椒で、アレクサンドリア航海の口です。売った額はその商品の口の右に書くので、右はワインではなく胡椒(アレクサンドリア航海)のページです。ワインのページには、クレタ航海の分だけを書きます。
+  - match: { credit: [{ account: owner_capital }] }
+    misconception: venture_sales_as_profit
+    feedback: 売った60はそのままもうけではないので、元手には書きません。売った額はまず胡椒(アレクサンドリア航海)のページの右に書きます。もうけは航海が終わってから、売った額からかかった額を引いた残りを元手へ移します。
   - match: { unbalanced: true }
     feedback: 2つのページには同じ額を書きます。どちらも60にしましょう。
 hint: 人名勘定の左は「彼がこちらに負う」、商品のページの右は「売った」です。
@@ -184,6 +187,9 @@ wrong_patterns:
   - match: { credit: [{ account: cash }] }
     misconception: cash_fills_missing_side
     feedback: 右に現金を書くと、現金のページから50が出ていったことになります。この取引で現金は動いていません。ジョヴァンニの左の50は彼がこちらに負う分で、右に書くのは売ったワインのページです。
+  - match: { credit: [{ account: owner_capital }] }
+    misconception: venture_sales_as_profit
+    feedback: 売った50はそのままもうけではないので、元手には書きません。写し忘れたのは、売った側の右に書くワイン(クレタ航海)の50です。もうけは航海が終わってから、売った額からかかった額を引いた残りを元手へ移します。
 hint: 左右の差はいくつでしょう。その額が片側にしか無い行を探します。
 success: 見つけました。ジョヴァンニの左に50を書いたのに、ワインのページの右が空でした。右に50を足すと、試算の左右がそろいます。
 ```
