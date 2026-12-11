@@ -58,10 +58,10 @@ function Chip({ item, long, inBin, selected, wrong, pressed, disabled, onPress }
       disabled={disabled}
       onClick={onPress}
       aria-pressed={pressed}
-      className={`${long ? LONG_CHIP_CLASS : inBin ? BIN_CHIP_CLASS : CHIP_CLASS} ${disabled ? "" : "cursor-grab"} ${isDragging ? "opacity-40" : ""} ${selected ? "border-primary bg-primary text-primary-foreground" : wrong ? "border-error-fg border-dashed text-error-fg bg-background" : "bg-background"}`}
+      className={`${long ? LONG_CHIP_CLASS : inBin ? BIN_CHIP_CLASS : CHIP_CLASS} ${disabled ? "" : "cursor-grab"} ${isDragging ? "opacity-40" : ""} ${selected ? "border-primary bg-primary text-primary-foreground" : wrong ? "border-error-fg relative border-dashed text-error-fg bg-background" : "bg-background"}`}
     >
-      {/* 色を見分けにくくても誤りの札が分かるよう、破線と「×」でも示す(Issue #778) */}
-      {wrong && <span aria-hidden>× </span>}
+      {/* 色を見分けにくくても誤りの札が分かるよう、破線と角の「!」でも示す(Issue #778)。角に置くのは、科目名の幅を増やして狭い箱で折らないため(#358) */}
+      {wrong && <span aria-hidden className="absolute -top-1.5 -left-1 grid place-items-center size-4 rounded-full bg-error-fg text-background text-[10px] font-bold leading-none">!</span>}
       {item.label}
       {wrong && <span className="sr-only">(間違い)</span>}
     </motion.button>

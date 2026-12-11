@@ -1,6 +1,19 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
+import fs from "node:fs";
 
 // 仕分けボードで誤答を確認したあと、誤りの札が文字と枠の色だけで示され、色を見分けにくいと見分けられなかった(Issue #778)
+
+// 色を除いた見た目: 線の種類と、画面に見える文字(sr-onlyを除く)
+const look = (chip: Locator) =>
+  chip.evaluate((b) => {
+    const visible = [...b.childNodes]
+      .filter((n) => !(n instanceof HTMLElement && n.classList.contains("sr-only")))
+      .map((n) => n.textContent)
+      .join("")
+      .trim();
+    return { border: getComputedStyle(b).borderStyle, visible };
+  });
+
 test("仕分けボードの誤りの札は色以外でも見分けられる", async ({ page }) => {
   await page.goto("/units/depreciation/what-is-depreciation");
   const next = page.getByRole("button", { name: "次へ →" });
@@ -35,19 +48,69 @@ test("仕分けボードの誤りの札は色以外でも見分けられる", as
 
   // 読み上げ名は「(間違い)」のまま変わらない
   const wrongChip = board.getByRole("button", { name: "備品減価償却累計額 (間違い)", exact: true });
-  const rightChip = board.getByRole("button", { name: "借入金", exact: true });
   await expect(wrongChip).toBeVisible();
+  expect(await look(wrongChip)).toEqual({ border: "dashed", visible: "!備品減価償却累計額" });
+  expect(await look(board.getByRole("button", { name: "借入金", exact: true }))).toEqual({ border: "solid", visible: "借入金" });
+});
 
-  // 色を除いた見た目(線の種類・画面に見える文字)が正しい札と違う
-  const look = (chip: typeof wrongChip) =>
-    chip.evaluate((b) => {
-      const visible = [...b.childNodes]
-        .filter((n) => !(n instanceof HTMLElement && n.classList.contains("sr-only")))
-        .map((n) => n.textContent)
-        .join("")
-        .trim();
-      return { border: getComputedStyle(b).borderStyle, visible };
-    });
-  expect(await look(wrongChip)).toEqual({ border: "dashed", visible: "× 備品減価償却累計額" });
-  expect(await look(rightChip)).toEqual({ border: "solid", visible: "借入金" });
+// 印を科目名の前に足すと、1280幅の5要素の箱で4文字の科目名が途中で折れた(#358の再発)
+test("誤りの札でも4文字の科目名は1行で読め、箱からはみ出さない(1280幅)", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/units/receivables-and-payables/loans");
+  const banner = page.getByRole("button", { name: "今はしない" });
+  if (await banner.isVisible()) await banner.click();
+  const work = page.getByRole("region", { name: "ワークスペース" });
+  const next = async () => page.getByRole("button", { name: "次へ →" }).click();
+  const post = async (d: string, c: string, amount: string) => {
+    await work.getByLabel("借方の科目1").fill(d);
+    await work.getByLabel("借方の金額1").fill(amount);
+    await work.getByLabel("貸方の科目1").fill(c);
+    await work.getByLabel("貸方の金額1").fill(amount);
+    await work.getByRole("button", { name: "記帳する" }).click();
+    await expect(page.getByText("できました", { exact: true }).first()).toBeVisible();
+  };
+  // ステップ2〜7は単元の答えに合わせて進める
+  const unit = JSON.parse(fs.readFileSync(".velite/units.json", "utf8")).find((u: { id: string }) => u.id === "receivables-and-payables/loans");
+  const accounts: { id: string; name: string }[] = JSON.parse(fs.readFileSync(".velite/accounts.json", "utf8")).accounts;
+  const nameOf = (id: string) => accounts.find((a) => a.id === id)!.name;
+  const ELEMENT_LABELS: Record<string, string> = { asset: "資産", liability: "負債", equity: "純資産", revenue: "収益", expense: "費用" };
+  await next();
+  for (let i = 1; i < 7; i++) {
+    const t = unit.steps[i].task;
+    if (t.type === "post") await post(nameOf(t.answer.debit[0].account), nameOf(t.answer.credit[0].account), String(t.answer.debit[0].amount));
+    else if (t.type === "calc") {
+      await work.getByPlaceholder(/^金額\(/).fill(String(t.answer));
+      await work.getByRole("button", { name: "確認する" }).click();
+    } else if (t.type === "predict") {
+      for (const [el, v] of Object.entries(t.answer)) await work.getByLabel(`${ELEMENT_LABELS[el]}の予想`, { exact: true }).selectOption(v as string);
+      await work.getByRole("button", { name: "予想して記帳する" }).click();
+    }
+    await expect(page.getByText("できました", { exact: true }).first()).toBeVisible();
+    await next();
+  }
+  const board = work.getByRole("group", { name: "仕分けボード" });
+  for (const [chip, box] of [["貸付金", "資産"], ["借入金", "負債"], ["受取利息", "費用"], ["支払利息", "収益"]]) {
+    await board.getByRole("button", { name: chip, exact: true }).click();
+    await board.getByRole("button", { name: `${box} ← ここに入れる`, exact: true }).click();
+  }
+  await work.getByRole("button", { name: "確認する" }).click();
+  for (const theme of ["town-shop", "ai-shu", "ledger-paper", "workbench"]) {
+    await page.evaluate((t) => {
+      document.documentElement.dataset.theme = t;
+    }, theme);
+    for (const chip of ["受取利息", "支払利息"]) {
+      const wrongChip = board.getByRole("button", { name: `${chip} (間違い)`, exact: true });
+      expect((await look(wrongChip)).border).toBe("dashed");
+      const { lines, overflow } = await wrongChip.evaluate((el) => {
+        // 科目名の文字だけを数える(角の印は別の位置に描かれる)
+        const r = document.createRange();
+        r.selectNodeContents([...el.childNodes].find((n) => n.nodeType === Node.TEXT_NODE)!);
+        const bin = el.closest("[data-drop]")!.getBoundingClientRect();
+        const rects = [el, ...el.querySelectorAll("[aria-hidden]")].map((x) => x.getBoundingClientRect());
+        return { lines: new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size, overflow: rects.some((x) => x.left < bin.left - 0.5 || x.right > bin.right + 0.5) };
+      });
+      expect(lines, `${theme} ${chip}`).toBe(1);
+      expect(overflow, `${theme} ${chip}がはみ出す`).toBe(false);
+    }
+  }
 });
