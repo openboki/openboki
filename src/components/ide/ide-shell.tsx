@@ -5,7 +5,7 @@ import { Fragment, type FocusEvent, type MouseEvent, type ReactNode, useEffect, 
 import { flushSync } from "react-dom";
 import type { Unit } from "#content";
 import type { GlossaryAccount, GlossaryEntry } from "@/lib/content";
-import { type AccountInfo, type Change, type Element, type JournalEntry, type Side, ELEMENT_LABELS, ELEMENTS, computeImpact, findAccountByName, formatAmount, toChange } from "@/lib/accounting";
+import { type AccountInfo, type Change, type Element, type JournalEntry, type Side, ELEMENT_LABELS, ELEMENTS, computeImpact, findAccountByName, formatAmount, matchesAccountQuery, toChange } from "@/lib/accounting";
 import { splitAmounts } from "@/lib/task-text";
 import { ElementBadge } from "@/components/element-badge";
 import { AccountName } from "@/components/account-name";
@@ -927,7 +927,13 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
   const incompleteLines = [...draft.debit, ...draft.credit].filter((l) => isIncompleteLine(l, accounts, unit.currency));
   const draftIncomplete = incompleteLines.length > 0;
   // 科目も金額も埋まっていて金額の書き方だけが違う行に「途中の行」「行を削除」と言うと、空いた欄を探させてしまう(Issue #414)
-  const onlyAmountFormat = incompleteLines.every((l) => l.amount.trim() && findAccountByName(l.accountName, accounts));
+  // 科目名が一覧のどれにも当たらない行も同じで、直すのは科目欄だと伝える(Issue #757)。
+  // 「当座」のように候補が出る途中の名前は欄が「科目を選んでください」と言うので、従来の「入力が途中」の文のまま(Issue #97)
+  const allFilled = incompleteLines.every(
+    (l) => l.amount.trim() && (findAccountByName(l.accountName, accounts) || (l.accountName.trim() && !accounts.some((a) => matchesAccountQuery(a, l.accountName)))),
+  );
+  const accountsOk = incompleteLines.every((l) => findAccountByName(l.accountName, accounts));
+  const amountsOk = incompleteLines.every((l) => !("reason" in parseAmount(l.amount, false, unit.currency)));
   const draftReady = draftHasBothSides && !draftIncomplete;
   // 何か入れたのに記帳できないとき、足りない側か途中の行を伝える(ボタンが無言で無効のままにならないように。Issue #43, #71)
   const missingSides = [entryDraft.debit.length === 0 && "借方", entryDraft.credit.length === 0 && "貸方"].filter(Boolean);
@@ -938,9 +944,13 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
     draftReady || !touched
       ? null
       : draftIncomplete
-        ? onlyAmountFormat
+        ? allFilled && accountsOk
           ? `金額欄の案内に沿って金額を直すと${submitVerb}できます。`
-          : `入力が途中の行があります。科目と金額をそろえるか、その行を削除すると${submitVerb}できます。`
+          : allFilled && amountsOk
+            ? `科目欄の案内に沿って科目を選び直すと${submitVerb}できます。`
+            : allFilled
+              ? `科目欄と金額欄の案内に沿って直すと${submitVerb}できます。`
+              : `入力が途中の行があります。科目と金額をそろえるか、その行を削除すると${submitVerb}できます。`
         : `${missingSides.join("と")}にも科目と金額を入れると${submitVerb}できます。`;
   const askedElements = task.type === "predict" ? predictElements(task) : ELEMENTS;
   const predictReady = askedElements.every((el) => effect[el]);
