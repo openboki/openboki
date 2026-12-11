@@ -68,6 +68,9 @@ wrong_patterns:
   - match: { credit: [{ account: bank_deposit }] }
     misconception: deposit_is_cash
     feedback: 数えて足りなかったのは金庫の現金です。普通預金の残高は変わっていないので、右で減らすのは現金のほうです。
+  - match: { credit: [{ account: miscellaneous_gain }] }
+    misconception: shortage_is_gain
+    feedback: 数えたら現金は帳簿より少なかったので、得(収益)の雑益ではありません。帳簿の現金を右で減らし、理由が分かるまで差額は現金過不足の左に預けます。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも3,000にしましょう。
 hint: 左に現金過不足3,000、右に現金3,000です。
