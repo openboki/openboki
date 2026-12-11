@@ -238,6 +238,9 @@ wrong_patterns:
   - match: { debit: [{ account: miscellaneous_loss }] }
     misconception: return_as_new_transaction
     feedback: 割れた菓子が返ってきても、損を新しく記録するのではありません。返品は元の売上を取り消す逆仕訳なので、左に売上を書きます。
+  - match: { debit: [{ account: bad_debt_loss }] }
+    misconception: return_as_bad_debt
+    feedback: 貸倒損失は、売ったままお客さんから代金を回収できなくなったときの損です。菓子が返されたのは売ったこと自体の取り消しなので、損ではなく元の売上を逆に書いて消します。左は売上5,000です。
   - match: { credit: [{ account: cash }] }
     misconception: receivable_is_cash
     feedback: 掛けで売った菓子なので、代金はまだ受け取っておらず、返されても現金は動きません。減るのは売掛金(受け取る権利)です。
