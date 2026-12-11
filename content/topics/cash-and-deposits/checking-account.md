@@ -65,6 +65,12 @@ wrong_patterns:
   - match: { debit: [{ account: bank_deposit }], credit: [{ account: bank_deposit }] }
     misconception: deposit_kinds_confused
     feedback: 左も右も普通預金になっています。「預金」とだけ書くと、普通預金として読まれます。左は新しく作った当座預金です。
+  - match: { debit: [{ account: checking_account }], credit: [{ account: checking_account }] }
+    misconception: deposit_kinds_confused
+    feedback: 左も右も当座預金になっています。出たのは普通預金、入ったのは当座預金で、口座が違えば科目も分けます。右は普通預金です。
+  - match: { debit: [{ account: bank_overdraft }] }
+    misconception: overdraft_is_deposit
+    feedback: 当座借越は預金ではありません。当座預金の残高を超えて払ったときに銀行が立て替える借金で、この単元の後半で出てきます。普通預金から移して増えたのは当座預金です。
 hint: 左に当座預金200,000、右に普通預金200,000です。
 success: 貸借対照表に当座預金が現れ、普通預金が同じだけ減りました。資産の合計は変わっていません。
 ```
@@ -127,6 +133,9 @@ wrong_patterns:
   - match: { credit: [{ account: accounts_payable }] }
     misconception: issued_check_leaves_payable
     feedback: 小切手を渡した時点で、支払いは済んでいます。引き落としが後でも、代金を後で払う約束(買掛金)は残りません。右は当座預金です。
+  - match: { credit: [{ account: bank_overdraft }] }
+    misconception: overdraft_is_deposit
+    feedback: 小切手が落ちるのは当座預金です。当座借越は名前に「当座」と付いていても預金ではなく、残高を超えて払ったときに銀行が立て替える借金です。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも25,000にしましょう。
 hint: 左に仕入25,000、右に当座預金25,000です。
