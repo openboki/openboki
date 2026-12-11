@@ -992,6 +992,8 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
     const bar = bottomBar.current;
     // Portalで出したポップオーバーの中身もReactのツリーではバブルしてくるが、位置決め前で画面外にあるので測らない
     if (e.target === e.currentTarget || !e.currentTarget.contains(e.target) || !tabs?.offsetParent || !bar) return;
+    // タップで押したボタンのフォーカスでも動かすと、mousedownとmouseupの間にページがずれてクリックが届かない(Issue #763)
+    if (!e.target.matches(":focus-visible")) return;
     const r = e.target.getBoundingClientRect();
     const below = r.bottom - bar.getBoundingClientRect().top;
     const above = tabs.getBoundingClientRect().bottom - r.top;
