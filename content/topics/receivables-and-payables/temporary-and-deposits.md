@@ -139,7 +139,7 @@ parcel
 ```
 スタッフが私物を実家に送るのに、店の宅配便の集荷に一緒に出し、送料2,000円を店の現金で払いました。後で本人から返してもらいます。
 
-店が使ったお金ではないので費用ではありません。「本人から返してもらう権利」なので、[[advances_paid|立替金]]という資産です。
+店が使ったお金ではないので費用ではありません。「本人から返してもらう権利」なので、[[advances_paid|立替金]]という資産です。[[loans_receivable|貸付金]]も返してもらう権利ですが、あれはお金そのものを貸したときの科目です。今回はお金を貸したのではなく、本人が払うはずの送料を代わりに払っています。
 
 ```task
 type: post
@@ -172,6 +172,9 @@ wrong_patterns:
   - match: { debit: [{ account: suspense_payment }] }
     misconception: prepaid_asset_accounts_confused
     feedback: 仮払金は、使い道や金額がまだ決まっていないお金を置く科目です。今回は送料2,000円と決まっていて、スタッフの代わりに払ったお金なので立替金です。
+  - match: { debit: [{ account: loans_receivable }] }
+    misconception: advance_for_others_is_loan
+    feedback: 貸付金は、お金そのものを貸して後で返してもらう権利です。今回はスタッフにお金を貸したのではなく、本人が払うはずの送料を代わりに払いました。返してもらう権利は同じでも、代わりに払ったお金は立替金です。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも2,000にしましょう。
 hint: 左に立替金2,000、右に現金2,000です。
