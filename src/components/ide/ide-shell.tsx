@@ -1562,7 +1562,10 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
             >
               <h3 className="text-sm font-semibold">自由に試す</h3>
               <p className="text-xs text-muted-foreground">好きな取引を記帳して、{unit.view === "ledger" ? "結果の試算と元帳" : "結果の財務諸表"}がどう動くか確かめてみましょう。{SANDBOX_NOT_SAVED}</p>
-              <JournalEditor accounts={accounts} value={draft} onChange={setDraft} showElements={unit.kind !== "history"} currency={unit.currency} />
+              {/* 「仕訳帳に書く」の場所を示すの行き先。formはtask-sandboxが使っているので、エディタを包んで付ける(Issue #739) */}
+              <div data-tour="journal">
+                <JournalEditor accounts={accounts} value={draft} onChange={setDraft} showElements={unit.kind !== "history"} currency={unit.currency} />
+              </div>
               <Button type="submit" variant="outline" disabled={!canPostFreely} aria-describedby={sideHint ? "free-side-hint" : draftReady && !freeBalanced ? "free-post-hint" : undefined}>
                 記帳する
               </Button>
