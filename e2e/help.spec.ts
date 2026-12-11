@@ -19,7 +19,7 @@ test("「使い方」はいまの画面の機能を先に出し、残りは分�
   await expect(result.locator("dt").filter({ hasText: "帳簿をさかのぼる" })).toBeVisible();
   // 設定は末尾に残る
   await expect(help.getByRole("button", { name: "チュートリアルを最初から" })).toBeVisible();
-  await expect(help.getByRole("checkbox")).toBeChecked();
+  await expect(help.getByText("チュートリアルは完了しています。")).toBeVisible();
 });
 
 test("見出し横の「?」でその機能だけの説明が読め、「もっと詳しく」でその話題が開く", async ({ page }) => {
