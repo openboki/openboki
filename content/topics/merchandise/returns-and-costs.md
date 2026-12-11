@@ -124,6 +124,12 @@ wrong_patterns:
   - match: { credit: [{ account: sales }] }
     misconception: return_as_new_transaction
     feedback: 問屋に返すのは「売る」ことではないので、売上は動きません。元の仕入を取り消すので、右に仕入を書きます。
+  - match: { credit: [{ account: miscellaneous_gain }] }
+    misconception: return_as_new_transaction
+    feedback: 傷んだ豆を返しても、得を新しく記録するのではありません。返品は元の仕入を取り消す逆仕訳なので、右に仕入を書きます。
+  - match: { debit: [{ account: miscellaneous_loss }] }
+    misconception: return_as_new_transaction
+    feedback: 傷んだ豆を返しても、損を新しく記録するのではありません。返品は元の仕入を取り消す逆仕訳で、問屋に払う義務が減るので、左は買掛金です。
   - match: { credit: [{ account: merchandise_inventory }] }
     misconception: purchase_is_asset
     feedback: 返品は、元の仕訳の取り消しです。豆を買ったときに左に書いたのは仕入なので、取り消すときは右に仕入を書きます。
@@ -282,6 +288,8 @@ success: 今月の仕入は42,000円。運賃は足して、返品は引く。�
 type: classify
 accounts: [shipping_expense, purchases, accounts_payable, accounts_receivable]
 misconceptions:
+  shipping_expense:
+    liability: expense_as_liability
   purchases:
     asset: purchase_is_asset
     liability: expense_as_liability
