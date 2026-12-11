@@ -366,6 +366,12 @@ misconceptions:
     correct: 運賃は運送会社に払い終えていて、商品を返しても戻ってこない。逆仕訳で取り消すのは返した商品の代金の分だけで、運賃と現金の行は動かさない
     concepts: [returns, reverse_entry, incidental_costs]
     remediation: merchandise/returns-and-costs
+  - id: purchase_sales_return_confused
+    name: 仕入の返品と売上の返品の取り違え
+    description: 問屋に返した仕入の返品と、お客から戻ってきた売上の返品を区別せず、売上の返品の金額を仕入から引いたり、仕入の返品を売上から引いたりする
+    correct: 返品は元の取引を取り消すので、減らすのは元の取引と同じ科目。問屋に返した分は仕入を、お客から戻ってきた分は売上を減らす。仕入の純額から引くのは仕入の返品だけで、売上の返品は仕入に関係しない
+    concepts: [returns, purchase, revenue]
+    remediation: merchandise/returns-and-costs
   - id: incidental_cost_separate
     name: 仕入の運賃を別の費用にする
     description: 商品を仕入れるときにかかった運賃を、仕入とは別の費用として記録してしまう
