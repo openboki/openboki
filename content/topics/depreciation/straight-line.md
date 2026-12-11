@@ -207,8 +207,14 @@ wrong_patterns:
     misconception: debit_means_increase
     feedback: 減価償却費は費用なので左で増えます。左右を入れ替えてみましょう。
   - match: { debit: [{ account: accumulated_depreciation }], credit: [{ account: depreciation_expense }] }
-    misconception: debit_means_increase
-    feedback: 減価償却費は費用なので左で増えます。左右を入れ替えてみましょう。
+    misconception: accumulated_depreciation_any_asset
+    feedback: 減価償却累計額は資産ごとの累計額をまとめて呼ぶ総称で、帳簿では別の勘定です。マシンの減りは備品減価償却累計額に積みましょう。向きも逆で、減価償却費は費用なので左に書きます。
+  - match: { debit: [{ account: accumulated_depreciation_vehicle }], credit: [{ account: depreciation_expense }] }
+    misconception: accumulated_depreciation_any_asset
+    feedback: 車両運搬具減価償却累計額は軽バンの価値の減りを積む科目で、累計額は資産ごとに分けて積みます。マシンの減りは備品減価償却累計額に積みましょう。向きも逆で、減価償却費は費用なので左に書きます。
+  - match: { debit: [{ account: accumulated_depreciation_building }], credit: [{ account: depreciation_expense }] }
+    misconception: accumulated_depreciation_any_asset
+    feedback: 建物減価償却累計額は建物の価値の減りを積む科目で、累計額は資産ごとに分けて積みます。マシンの減りは備品減価償却累計額に積みましょう。向きも逆で、減価償却費は費用なので左に書きます。
   - match: { credit: [{ account: accumulated_depreciation_vehicle }] }
     misconception: accumulated_depreciation_any_asset
     feedback: 車両運搬具減価償却累計額は、軽バンの価値の減りを積む科目です。累計額は資産ごとに分けて積み、その資産の取得原価から引いて帳簿価額を出します。マシンの減りは備品減価償却累計額に積みましょう。
