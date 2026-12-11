@@ -5,12 +5,12 @@ import { Fragment, type FocusEvent, type MouseEvent, type ReactNode, useEffect, 
 import { flushSync } from "react-dom";
 import type { Unit } from "#content";
 import type { GlossaryAccount, GlossaryEntry } from "@/lib/content";
-import { type AccountInfo, type Change, type Element, type JournalEntry, type Side, ELEMENT_LABELS, ELEMENTS, computeImpact, findAccountByName, toChange } from "@/lib/accounting";
+import { type AccountInfo, type Change, type Element, type JournalEntry, type Side, ELEMENT_LABELS, ELEMENTS, computeImpact, findAccountByName, formatAmount, toChange } from "@/lib/accounting";
 import { splitAmounts } from "@/lib/task-text";
 import { ElementBadge } from "@/components/element-badge";
 import { AccountName } from "@/components/account-name";
 import { CheckCircle2, CircleAlert } from "lucide-react";
-import { type EditableEntry, emptyEntry, fromJournalEntry, isIncompleteLine, parseAmount, toJournalEntry } from "@/lib/journal-editable";
+import { type EditableEntry, type EditableLine, emptyEntry, fromJournalEntry, isIncompleteLine, parseAmount, toJournalEntry } from "@/lib/journal-editable";
 import { type ClassifyResult, type DebugAnswer, type EffectAnswer, type GradeResult, type PredictResult, type Task, canRevealAnswer, classifyBoard, gradeCalc, gradeClassify, gradeDebug, gradePost, gradePredict, gradeTweak, predictElements, tweakRestoreValues } from "@/lib/grading";
 import { evaluateFormula } from "@/lib/formulas";
 import { type OpeningLine, computeBalances, diffBalances } from "@/lib/ledger";
@@ -831,7 +831,13 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
         const t = unit.steps[s.stepIndex].task;
         // 選択肢に無い予想や箱に無い配置は、画面に出ないまま採点されるので未選択・未配置に戻す(Issue #335)
         const boxIds = t.type === "classify" ? classifyBoard(t, accountMap).boxes.map((b) => b.id) : [];
-        setDraft(s.draft);
+        // 再読み込みでは入力中の欄にblurが起きず、カンマ整形前の値が保存されている(Issue #735)
+        const format = (lines: EditableLine[]) =>
+          lines.map((l) => {
+            const p = parseAmount(l.amount, false, unit.currency);
+            return "value" in p ? { ...l, amount: formatAmount(p.value) } : l;
+          });
+        setDraft({ debit: format(s.draft.debit), credit: format(s.draft.credit) });
         setEffect(Object.fromEntries(Object.entries(s.effect).filter(([, v]) => typeof v === "string" && Object.hasOwn(CHANGE_LABELS, v))));
         setPlaced(Object.fromEntries(Object.entries(s.placed).filter(([, v]) => typeof v === "string" && boxIds.includes(v))));
         setCalcValue(s.calcValue);
