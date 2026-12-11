@@ -150,14 +150,16 @@ export function matchesAccountQuery(account: AccountInfo, query: string): boolea
  * 前方一致の要素グループを要素順に並べ、そのあとに部分一致の要素グループを並べるので、同じ要素が2度出ることがある。
  * グループ単位で前に出すと、資産の部分一致(貸倒引当金など)がほかの要素の前方一致(仕入)より先に来た(Issue #549)
  * 仮勘定(現金過不足)はどの要素でもないので、要素のグループのあとに"temporary"のグループで並べる(Issue #663)
+ * 口別の勘定も5要素に収まらないので(Issue #420)、同じく要素のグループのあとに"mixed"のグループで並べる(Issue #779)
  */
-export function groupAccountCandidates(accounts: AccountInfo[], query: string): { element: Element | "temporary"; items: AccountInfo[] }[] {
+export function groupAccountCandidates(accounts: AccountInfo[], query: string): { element: Element | "temporary" | "mixed"; items: AccountInfo[] }[] {
   const q = normalizeSearchText(query);
   const prefix = (a: AccountInfo) => searchTexts(a).some((t) => normalizeSearchText(t).startsWith(q));
   const matched = accounts.filter((a) => matchesAccountQuery(a, query));
   const byElement = (items: AccountInfo[]) =>
     [
-      ...ELEMENTS.map((element) => ({ element, items: items.filter((a) => !a.temporary && a.element === element) })),
+      ...ELEMENTS.map((element) => ({ element, items: items.filter((a) => !a.temporary && !a.mixed && a.element === element) })),
+      { element: "mixed" as const, items: items.filter((a) => a.mixed && !a.temporary) },
       { element: "temporary" as const, items: items.filter((a) => a.temporary) },
     ].filter((g) => g.items.length > 0);
   return [...byElement(matched.filter(prefix)), ...byElement(matched.filter((a) => !prefix(a)))];

@@ -140,8 +140,11 @@ export function AccountCombobox({ accounts, value, onChange, onCompositionChange
         <div role="listbox" id={listId} aria-label="科目の候補">
           {/* 前方一致と部分一致で同じ要素の見出しが2度出るので、keyとidは並び順で付ける */}
           {groups.map(({ element, items }, index) => {
-            // 仮勘定はどの要素でもないので、ElementBadgeと同じく要素の色と記号を使わない
-            const s = element === "temporary" ? { bg: "bg-popover", text: "text-muted-foreground", border: "border-border", symbol: null, label: "仮勘定" } : ELEMENT_STYLE[element];
+            // 仮勘定と口別の勘定はどの要素でもないので、ElementBadgeと同じく要素の色と記号を使わない
+            const s =
+              element === "temporary" || element === "mixed"
+                ? { bg: "bg-popover", text: "text-muted-foreground", border: "border-border", symbol: null, label: element === "temporary" ? "仮勘定" : "口別の勘定" }
+                : ELEMENT_STYLE[element];
             const groupId = `${id}-group-${index}`;
             return (
               <div key={index} role="group" aria-labelledby={groupId}>
