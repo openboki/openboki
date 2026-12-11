@@ -63,6 +63,9 @@ wrong_patterns:
   - match: { credit: [{ account: accounts_receivable }] }
     misconception: receivable_payable_confused
     feedback: 売掛金はお客さんから受け取る権利です。問屋に豆の代金50,000を後で払う義務ができたので、右は買掛金です。
+  - match: { credit: [{ account: accounts_payable_other }] }
+    misconception: trade_as_nontrade
+    feedback: 未払金は商品以外の物を買ったときの義務です。豆は売り物の商品なので、後で払う代金50,000は買掛金です。
   - match: { debit: [{ account: purchases, amount: 50000 }] }
     no_misconception: 運賃を書かなかった書き漏れ。別の費用には書いていないので、仕入の運賃を別の費用にする誤解は当てない(Issue #80)
     feedback: この取引の運賃2,000はお店が負担するので、豆の値段の一部として仕入に含めます。仕入は52,000です。
@@ -136,6 +139,9 @@ wrong_patterns:
   - match: { debit: [{ account: accounts_receivable }] }
     misconception: receivable_payable_confused
     feedback: 売掛金はお客さんから受け取る権利です。問屋に払う義務が減るので、左は買掛金です。
+  - match: { debit: [{ account: accounts_payable_other }] }
+    misconception: trade_as_nontrade
+    feedback: 未払金は商品以外の物を買ったときの義務です。返品は元の掛け仕入の取り消しなので、減らすのは元の仕訳に書いた買掛金です。左は買掛金10,000です。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも10,000にしましょう。
 hint: 左に買掛金10,000、右に仕入10,000です。
@@ -169,6 +175,9 @@ wrong_patterns:
   - match: { debit: [{ account: accounts_payable }] }
     misconception: receivable_payable_confused
     feedback: 買掛金は問屋に払う義務です。焼き菓子を売ってお客さんから代金30,000を受け取る権利ができたので、左は売掛金です。
+  - match: { debit: [{ account: accounts_receivable_other }] }
+    misconception: trade_as_nontrade
+    feedback: 未収入金は商品以外の物を売ったときの権利です。焼き菓子は売り物の商品なので、後で受け取る代金30,000は売掛金です。
   - match: { swapped: true }
     misconception: debit_means_increase
     feedback: 売掛金と発送費は左、売上と減った現金は右です。
@@ -235,6 +244,9 @@ wrong_patterns:
   - match: { credit: [{ account: accounts_payable }] }
     misconception: receivable_payable_confused
     feedback: 買掛金は問屋に払う義務です。お客さんから受け取る権利が減るので、右は売掛金です。
+  - match: { credit: [{ account: accounts_receivable_other }] }
+    misconception: trade_as_nontrade
+    feedback: 未収入金は商品以外の物を売ったときの権利です。返品は元の掛け売上の取り消しなので、減らすのは元の仕訳に書いた売掛金です。右は売掛金5,000です。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも5,000にしましょう。
 hint: 左に売上5,000、右に売掛金5,000です。
