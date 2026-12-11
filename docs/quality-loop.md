@@ -86,7 +86,7 @@ scripts/issue-verify.sh <n>               ④ 再検証: 閉じたIssueの再現
 
 - 起動: `claude -p`で`monkey-test`スキルを1人格ぶん。`--allowedTools "Bash,Read,Write,Edit,Skill,mcp__playwright"`、`--permission-mode acceptEdits`。
 - 操作: 原則 **Playwrightスクリプトを書いて実行**(`node scripts/monkey/run.mjs`のような薄いランナーに、人格の判断で書いた操作を渡す)。スクリーンショットとtraceを`logs/monkey/<session>/`に残す。MCPの`browser_snapshot`は「いま何が見えているか」を読むために使う。
-- 人格(初期7本。学習者として自然で、かつ壊し方が異なるもの。いまの9本は8章):
+- 人格(初期7本。学習者として自然で、かつ壊し方が異なるもの。いまの10本は8章):
 
 | 人格 | 狙い |
 | --- | --- |
@@ -208,7 +208,7 @@ Monkeyの人格は「前回起票した領域を避ける」ような賢さは�
 | 段 | 実装 | 起動 |
 | --- | --- | --- |
 | 環境 | `scripts/services.sh`(Supabase + `pnpm dev`)、`scripts/labels.sh`(ラベル作成、初回のみ) | `scripts/services.sh up` |
-| ① 探索A(人格型) | `.claude/skills/monkey-test/`(SKILL、人格9本、`issue-template.md`、`known.md`)、`scripts/monkey/session.mjs`(オラクル・スクリーンショット・DB参照・仕訳入力)、`scripts/monkey-loop.sh` | `MONKEY_UNTIL=23:00 scripts/monkey-loop.sh`。対話なら`/monkey-test <人格> [step]` |
+| ① 探索A(人格型) | `.claude/skills/monkey-test/`(SKILL、人格10本、`issue-template.md`、`known.md`)、`scripts/monkey/session.mjs`(オラクル・スクリーンショット・DB参照・仕訳入力)、`scripts/monkey-loop.sh` | `MONKEY_UNTIL=23:00 scripts/monkey-loop.sh`。対話なら`/monkey-test <人格> [step]` |
 | ① 探索B(seed付き) | `e2e/monkey.spec.ts`(状態に応じた22 action、seedで再現)、`scripts/monkey-scripted.sh`(複数seed → 所見があればClaudeが`/monkey-test scripted <seed>`で再現・起票) | `scripts/monkey-scripted.sh` / `MONKEY=1 MONKEY_SEED=7 pnpm exec playwright test e2e/monkey.spec.ts` |
 | ② トリアージ | `scripts/triage-agent.sh` + `scripts/issue-agent/triage.md`(読み取り専用。`main`で再現 → Agent Brief → `ready-for-agent` / `ready-for-human` / `needs-info` / `duplicate` / `wontfix`) | `scripts/triage-agent.sh <n>` / `loop` |
 | ③ 修正 | `scripts/issue-agent.sh`、`scripts/issue-loop.sh`、`scripts/issue-agent/{work,gate,review,recheck,fix}.md` + スキーマ、`scripts/issue-agent/guard.sh`(PreToolUseでBashの文字列を検査)、`scripts/check.sh`(関門。E2Eは3100番で本番ビルド、範囲は`scripts/e2e-scope.sh`が差分から決める)、`scripts/full-check.sh`(ループの終了時にmainを全件で確認) | `scripts/issue-agent.sh <n>` / `ISSUE_UNTIL=06:00 scripts/issue-loop.sh` |
@@ -236,6 +236,9 @@ make issue-status                                  # 処理中のIssueと残っ�
   impatient-learner(30件)とtab-and-data-fiddler(33件)は直近41セッションで新規が1件と0件だった。そこで既定の抽選に重みを付けた(コンテンツを見る2本が3、path-learnerが2、残りが1。`MONKEY_PERSONAS`に同じ名前を複数回書くと重みになる)。
   人格の後に足した画面(概念マップ、未完了に戻す、スポットイラスト、当事者の図、`/about`)を担当の人格の癖に割り振り、単元の選び方をSKILL.mdに共通化し、error-prone-learnerには単元ごとの誤解の台帳を持たせた。
   単元をまたいで学べるかを見る`path-learner`(通しで学ぶ学習者)を試験導入した。数セッションの起票を見て、残すか、支援技術を使う人格を足すかを決める。
+- 設計を見る人格(2026-12-11): Monkey起票594件のうち、単元全体の作り(約束と到達点、課題の並び、負荷)への指摘は数件だった。人格がどれも1セッションで異常を探す作りで、指摘がステップ単位に寄るためである。
+  そこで、単元1つを通しで進めて設計だけを評価する`unit-reviewer`(単元設計の査読者)を足した。不具合は探さず、1単元につき3件まで、提案つきで起票する。
+  判断の要る起票が増えるので既定の抽選には入れていない。`make monkey MONKEY_UNTIL=… MONKEY_PERSONAS=unit-reviewer`か`/monkey-test unit-reviewer`で1単元ずつ試し、起票の粒度を見てから重みを決める。
 - 状況の確認は`scripts/issue-agent.sh status`。止めるのは`scripts/monkey-loop.sh stop` / `scripts/issue-loop.sh stop`。
 - 学習者からの質問・報告・提案はGitHub Discussionsに届く。対応が要るものは「Create issue from discussion」で起票して`needs-triage`を付け、トリアージ以降の流れに乗せる。質問への回答だけで済むものはDiscussionsで閉じる。
 - 人が見るもの: 新しいDiscussions、`ready-for-human`と`agent:needs-human`のIssue(`gh issue list --label ready-for-human,agent:needs-human`)、
