@@ -14,6 +14,7 @@
    無ければ「再現手順」からPlaywrightスクリプトを書く。雛形は`scripts/monkey/session.mjs`(`MONKEY_SESSION_DIR=$TRIAGE_DIR`)。
    開発サーバーはhttp://localhost:3000(`scripts/services.sh status`で確認。downならupする)。
    2回実行して再現率を見る。
+   単元の設計への指摘(人格`unit-reviewer`の起票)は、引用された本文と課題がそのステップにあり、書かれた経過(読んだ文、入れた答え、結果)が画面と合えば再現とみなす。
 4. 再現したら、原因の当たりをつける(どのファイルのどの処理か。深追いはしない)。
 5. 判定:
    - `ready_for_agent`: 再現し、修正の方針が実装者に任せられる(仕様が明確、設計判断が不要)。
