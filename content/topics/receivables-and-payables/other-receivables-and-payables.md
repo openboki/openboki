@@ -267,6 +267,9 @@ wrong_patterns:
   - match: 285000
     no_misconception: 買掛金30,000の足し忘れで、負債でないと考えたかはこの回答だけでは決められない
     feedback: 豆の残額の買掛金30,000も負債です。
+  - match: 115000
+    no_misconception: この単元で増えた負債だけを足し、開店時からある借入金200,000を落とした足し忘れで、負債の考え方の誤りではない
+    feedback: 115,000はこの単元で増えた負債だけの合計です。開店のときからある借入金200,000も、いまの負債です。
   - match: 365000
     misconception: nontrade_receivable_payable_confused
     feedback: 365,000は未収入金50,000まで足した額です。未収入金は「後で受け取る権利」なので資産で、負債には入りません。
