@@ -61,7 +61,7 @@ concepts:
     reading: [かんせつほう]
     short: 減価償却を、資産を直接減らさずに減価償却累計額で記録する方法
     summary: 減価償却費の相手科目を減価償却累計額(評価勘定)にする記録方法。固定資産の勘定科目は取得原価のまま残るので、取得原価と減価の累計の両方を読み取れる。
-    example: 減価償却費20万円を計上するとき、借方に減価償却費、貸方に減価償却累計額を書く。
+    example: コーヒーマシン(備品)の減価償却費10万円を計上するとき、借方に減価償却費、貸方に備品減価償却累計額を書く。
     requires: [depreciation, contra_account]
     related: [book_value]
     contrasts: [direct_method]
