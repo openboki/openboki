@@ -238,7 +238,7 @@ make issue-status                                  # 処理中のIssueと残っ�
   単元をまたいで学べるかを見る`path-learner`(通しで学ぶ学習者)を試験導入した。数セッションの起票を見て、残すか、支援技術を使う人格を足すかを決める。
 - 設計を見る人格(2026-12-11): Monkey起票594件のうち、単元全体の作り(約束と到達点、課題の並び、負荷)への指摘は数件だった。人格がどれも1セッションで異常を探す作りで、指摘がステップ単位に寄るためである。
   そこで、単元1つを通しで進めて設計だけを評価する`unit-reviewer`(単元設計の査読者)を足した。不具合は探さず、1単元につき3件まで、提案つきで起票する。
-  判断の要る起票が増えるので既定の抽選には入れていない。`make monkey MONKEY_UNTIL=… MONKEY_PERSONAS=unit-reviewer`か`/monkey-test unit-reviewer`で1単元ずつ試し、起票の粒度を見てから重みを決める。
+  2単元で試すと、不具合の起票は0件、設計の指摘が3件(#844〜#846)、既存Issueへのコメントが2件で、1セッションは5〜8分だった。判断の要る起票が増えすぎないよう、既定の抽選には重み1で入れた。
 - 状況の確認は`scripts/issue-agent.sh status`。止めるのは`scripts/monkey-loop.sh stop` / `scripts/issue-loop.sh stop`。
 - 学習者からの質問・報告・提案はGitHub Discussionsに届く。対応が要るものは「Create issue from discussion」で起票して`needs-triage`を付け、トリアージ以降の流れに乗せる。質問への回答だけで済むものはDiscussionsで閉じる。
 - 人が見るもの: 新しいDiscussions、`ready-for-human`と`agent:needs-human`のIssue(`gh issue list --label ready-for-human,agent:needs-human`)、
