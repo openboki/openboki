@@ -30,7 +30,8 @@ describe("歴史の単元で5要素の動きが同じ誤答", () => {
   it("lessonの単元では従来の5要素の文のまま", () => {
     const five = unitMap.get("bookkeeping-basics/five-elements")!;
     const task = five.steps[1].task as TaskOf<"post">;
-    const entry = { debit: [{ account: "bank_deposit", amount: 1000000 }], credit: task.answer.credit };
+    // 普通預金にはdeposit_is_cashの専用パターンがある(#798)ので、パターンの無い備品で同じ影響の誤答を作る
+    const entry = { debit: [{ account: "equipment", amount: 1000000 }], credit: task.answer.credit };
     expect(gradePost(task, entry, accountMap, five.kind).feedback).toBe(SAME_IMPACT);
   });
 });
