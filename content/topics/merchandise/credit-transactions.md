@@ -128,7 +128,7 @@ wrong_patterns:
     feedback: 売上が増えると当期純利益が増え、そのぶん純資産も増えます。
   - match: { asset: decrease }
     misconception: purchase_is_asset
-    feedback: 豆は受け取った日に、仕入という費用で記録済みです。資産として持っていたわけではないので、渡しても資産は減りません。増えるのは「後で代金を受け取る権利」です。
+    feedback: 豆は受け取った日に、仕入という費用で記録済みです。三分法では帳簿の資産に載せていないので、渡しても帳簿の資産は減りません。増えるのは「後で代金を受け取る権利」です。
   - match: { expense: increase }
     misconception: purchase_is_asset
     feedback: 豆の代金は、受け取った日に仕入として記録済みです。売るときに費用をもう一度記録しないので、費用は動きません。

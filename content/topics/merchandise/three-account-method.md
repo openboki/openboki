@@ -130,7 +130,7 @@ wrong_patterns:
     feedback: 売ったときに仕入を減らす必要はありません。三分法では、売上を右に書くだけです。
   - match: { credit: [{ account: merchandise_inventory }] }
     misconception: purchase_is_asset
-    feedback: 商品を資産として持っていたわけではないので、減らす資産もありません。右は売上です。
+    feedback: 三分法では、買ったときに繰越商品へ記録していません。帳簿の繰越商品は0なので、減らすものがありません。右は売上です。
   - match: { credit: [{ account: capital_stock }] }
     misconception: sale_proceeds_as_capital_or_loan
     feedback: 資本金はあなたが出した元手です。お客さんから受け取った商品の代金は売上です。
