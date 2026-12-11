@@ -203,11 +203,11 @@ wrong_patterns:
     misconception: estimate_as_bad_debt_loss
     feedback: 貸倒損失は、貸倒れが実際に起きたときに使う科目です。決算で見積もった分は、貸倒引当金繰入という費用で記録します。
   - match: { credit: [{ account: cash }] }
-    misconception: bad_debt_is_cash_outflow
-    feedback: 見積もりを記帳するだけなので、お金は動きません。右は貸倒引当金です。
+    misconception: allowance_estimate_as_cash_outflow
+    feedback: 見積もりを記帳するだけなので、お金は動きません。売掛金もそのままです。右は貸倒引当金です。
   - match: { credit: [{ account: bank_deposit }] }
-    misconception: bad_debt_is_cash_outflow
-    feedback: 見積もりを記帳するだけなので、お金は動きません。右は貸倒引当金です。
+    misconception: allowance_estimate_as_cash_outflow
+    feedback: 見積もりを記帳するだけなので、お金は動きません。売掛金もそのままです。右は貸倒引当金です。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも2,000にしましょう。
 hint: 左に貸倒引当金繰入2,000、右に貸倒引当金2,000です。
