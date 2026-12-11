@@ -8,6 +8,10 @@ import { Markdown } from "@/components/markdown";
 import { pageMetadata } from "@/lib/site";
 import { IdeShell, type MisconceptionInfo } from "@/components/ide/ide-shell";
 
+// 一覧に無いパラメータはnot-found.tsxの404に流す。ページでnotFound()を呼ぶと応答が__next_error__になり、
+// テーマ初期化スクリプトを含まないHTMLで白い画面が出る(#726)
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return units.map((u) => {
     const [topic, unit] = u.id.split("/");
