@@ -166,7 +166,7 @@ function ShapeBars({ st }: { st: ReturnType<typeof buildStatements> }) {
           {legend("equity")}
         </div>
       </div>
-      <p className="text-[11px] text-muted-foreground">左の資産は、右の「返すお金(負債)」と「自分のもの(純資産)」でまかなわれています。</p>
+      <p className="text-[11px] text-muted-foreground">左の資産は、右の「後で払う・渡す義務(負債)」と「自分のもの(純資産)」でまかなわれています。</p>
     </section>
   );
 }
