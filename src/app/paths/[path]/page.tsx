@@ -5,6 +5,9 @@ import { LEVEL_LABELS, unitMap } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
 import { UnitList } from "@/components/unit-list";
 
+// 一覧に無いパスはnot-found.tsxの404に流し、描画前からテーマを反映する(#726)
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return paths.map((p) => ({ path: p.id }));
 }
