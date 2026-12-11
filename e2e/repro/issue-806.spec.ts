@@ -8,8 +8,8 @@ test("航海の儲けと複式の発見 ステップ2で40・50と答えると�
   const work = page.getByRole("region", { name: "ワークスペース" });
   await page.getByRole("button", { name: "次へ →" }).first().click();
   for (const [value, missed] of [
-    ["40", "運賃20"],
-    ["50", "関税10"],
+    ["40", "関税10"],
+    ["50", "運賃20"],
   ]) {
     await work.locator("input").first().fill(value);
     await work.getByRole("button", { name: "確認する" }).click();
