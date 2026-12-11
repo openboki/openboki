@@ -172,6 +172,9 @@ wrong_patterns:
   - match: { debit: [{ account: pepper_voyage }] }
     misconception: venture_account_mixed
     feedback: 移すのは絹の口のもうけです。右に30が残っているのは絹(フランドル航海)のページなので、左に30を書くのは胡椒ではなく絹のページです。胡椒の口は次に、損として別に移します。
+  - match: { credit: [{ account: pepper_voyage }] }
+    misconception: venture_account_mixed
+    feedback: 絹の口のもうけを、胡椒の口へ移すのではありません。口はそれぞれ別のページで、絹のもうけは絹の口のものです。もうけを集める先は利益と損失のページで、右に30と書きます。胡椒の口は次に、損として別に移します。
   - match: { debit: [{ amount: 130 }] }
     misconception: venture_sales_as_profit
     feedback: 130は売れた額です。絹にかかった100を引いた30が、この口のもうけです。
