@@ -120,12 +120,17 @@ export function toChange(delta: number): Change {
   return "none";
 }
 
-/** 科目名・別名から勘定科目を引く。前後の空白は無視する */
+/**
+ * 科目名・別名から勘定科目を引く。前後の空白は無視する。
+ * 候補は評価勘定を「貸倒引当金(控除)」と見せるので、評価勘定に限り末尾の「(控除)」(全角括弧も)を外して引く(Issue #809)
+ */
 export function findAccountByName(name: string, accounts: Iterable<AccountInfo>): AccountInfo | undefined {
   const needle = name.trim();
   if (!needle) return undefined;
+  const contraNeedle = needle.replace(/[(（]控除[)）]$/, "").trim();
   for (const account of accounts) {
     if (account.name === needle || account.aliases.includes(needle)) return account;
+    if (account.contra && contraNeedle !== needle && (account.name === contraNeedle || account.aliases.includes(contraNeedle))) return account;
   }
   return undefined;
 }

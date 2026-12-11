@@ -70,6 +70,12 @@ wrong_patterns:
   - match: 60
     misconception: venture_costs_only_price
     feedback: 胡椒の代金120だけを引いています。運賃20と関税10も、この航海の胡椒を売るためにかかった額なので、左に入れて引きます。
+  - match: 50
+    misconception: venture_costs_only_price
+    feedback: 運賃20を引いていません。運賃も、この航海の胡椒を売るためにかかった額なので、代金120と関税10と一緒に左に入れて引きます。
+  - match: 40
+    misconception: venture_costs_only_price
+    feedback: 関税10を引いていません。関税も、この航海の胡椒を売るためにかかった額なので、代金120と運賃20と一緒に左に入れて引きます。
   - match: 150
     misconception: venture_cost_as_profit
     feedback: 150はかかった額の合計です。売った額180から引きましょう。
