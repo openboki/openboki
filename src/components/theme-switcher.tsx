@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Palette } from "lucide-react";
+import { Check, Palette } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { DEFAULT_THEME, MODE_LABELS, MODE_STORAGE_KEY, MODES, type Mode, THEME_STORAGE_KEY, THEMES, isMode, isThemeId, restoreSavedTheme } from "@/themes";
@@ -104,7 +104,15 @@ export function ThemeSwitcher() {
           <span className="hidden sm:inline">テーマ</span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-72 gap-3">
+      {/* 既定では先頭の色見本にフォーカスが置かれ、選択中の枠と並んでどちらが今のテーマか分からなくなる(Issue #810) */}
+      <PopoverContent
+        align="end"
+        className="w-72 gap-3"
+        onOpenAutoFocus={(e) => {
+          e.preventDefault();
+          (e.currentTarget as HTMLElement).querySelector<HTMLElement>('[aria-label="テーマ"] [aria-pressed="true"]')?.focus();
+        }}
+      >
         <div role="group" aria-label="テーマ" className="grid grid-cols-4 gap-1.5">
           {THEMES.map((t) => (
             <button
@@ -113,19 +121,26 @@ export function ThemeSwitcher() {
               aria-label={t.name}
               aria-pressed={theme === t.id}
               onClick={() => applyTheme(t.id)}
-              className={`rounded-md border-2 p-1 ${theme === t.id ? "border-primary bg-primary/5 forced-colors:border-[Highlight]" : "border-transparent hover:bg-muted"}`}
+              className={`relative rounded-md border-2 p-1 ${theme === t.id ? "border-primary bg-primary/5 forced-colors:border-[Highlight]" : "border-transparent hover:bg-muted"}`}
             >
               {/* 縦3等分に塗ると国旗に見えるので、背景の上に主色の帯と差し色の点を置く */}
               <span className="flex h-9 items-center gap-1 rounded-sm border border-foreground/10 px-1.5 forced-color-adjust-none" style={{ backgroundColor: t.preview[1] }} aria-hidden>
                 <span className="h-2.5 flex-1 rounded-full" style={{ backgroundColor: t.preview[0] }} />
                 <span className="size-2.5 rounded-full" style={{ backgroundColor: t.preview[2] }} />
               </span>
+              {/* フォーカスの枠と同じ色なので、選択中は枠に加えてチェックの印で示す */}
+              {theme === t.id && (
+                <span data-slot="selected-mark" className="absolute -top-1.5 -right-1.5 flex size-4 items-center justify-center rounded-full bg-primary text-primary-foreground forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]" aria-hidden>
+                  <Check className="size-3" strokeWidth={3} />
+                </span>
+              )}
             </button>
           ))}
         </div>
         <div role="group" aria-label="明るさ" className="flex gap-1 border-t pt-2">
           {MODES.map((m) => (
             <Button key={m} type="button" size="sm" variant="ghost" aria-pressed={mode === m} className={`flex-1 ${mode === m ? "border-primary bg-primary/5 forced-colors:border-2 forced-colors:border-[Highlight]" : ""}`} onClick={() => applyMode(m)}>
+              {mode === m && <Check data-slot="selected-mark" aria-hidden />}
               {MODE_LABELS[m]}
             </Button>
           ))}
