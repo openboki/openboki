@@ -363,7 +363,7 @@ misconceptions:
   - id: allowance_reversal_reduces_expense
     name: 戻すときは費用を減らす
     description: 貸倒引当金が多すぎて戻すとき、貸倒引当金繰入(費用)を減らす取引だと考えている
-    correct: 多すぎる分は前の年までに費用にしたもの。今年の費用を減らすのではなく、貸倒引当金戻入という収益で記録する
+    correct: 多すぎる分は前の年までに費用にしたもの。帳簿では貸倒引当金繰入を減らさず、貸倒引当金戻入という収益の科目で記録する
     concepts: [replenishment_method]
     remediation: bad-debts/allowance-for-doubtful-accounts
   - id: payable_payment_is_purchase
