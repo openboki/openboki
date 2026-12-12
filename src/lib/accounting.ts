@@ -152,8 +152,9 @@ export function matchesAccountQuery(account: AccountInfo, query: string): boolea
 /**
  * 科目の候補を5要素ごとにまとめる。入力が名前・別名・読みの先頭に一致する科目を先に出す。
  * 「借」で当座借越が借入金より先に指され、Enterで入っていた(Issue #425)。
- * 前方一致の要素グループを要素順に並べ、そのあとに部分一致の要素グループを並べるので、同じ要素が2度出ることがある。
+ * 前方一致の要素グループを要素順に並べ、そのあとに部分一致の要素グループを並べるので、離れた位置で同じ要素が2度出ることがある。
  * グループ単位で前に出すと、資産の部分一致(貸倒引当金など)がほかの要素の前方一致(仕入)より先に来た(Issue #549)
+ * 2つの段の境目で同じ要素が続くときは1つのグループにまとめる。「借」で「負債」の見出しが2回続いた(Issue #891)
  * 仮勘定(現金過不足)はどの要素でもないので、要素のグループのあとに"temporary"のグループで並べる(Issue #663)
  * 口別の勘定も5要素に収まらないので(Issue #420)、同じく要素のグループのあとに"mixed"のグループで並べる(Issue #779)
  */
@@ -167,7 +168,13 @@ export function groupAccountCandidates(accounts: AccountInfo[], query: string): 
       { element: "mixed" as const, items: items.filter((a) => a.mixed && !a.temporary) },
       { element: "temporary" as const, items: items.filter((a) => a.temporary) },
     ].filter((g) => g.items.length > 0);
-  return [...byElement(matched.filter(prefix)), ...byElement(matched.filter((a) => !prefix(a)))];
+  const groups = byElement(matched.filter(prefix));
+  for (const g of byElement(matched.filter((a) => !prefix(a)))) {
+    const last = groups.at(-1);
+    if (last?.element === g.element) last.items = [...last.items, ...g.items];
+    else groups.push(g);
+  }
+  return groups;
 }
 
 /** 読みと完全に一致する科目がちょうど1つならそれを返す。「げんきん」は小口現金・現金過不足にも部分一致するので、候補の数では決まらない(Issue #292) */

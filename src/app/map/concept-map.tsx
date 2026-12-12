@@ -156,10 +156,13 @@ export function ConceptMap({ concepts, links, domains }: Props) {
       <div ref={panes} className="min-w-0 flex-1 lg:flex">
         {graphOpen && (
           <>
-            <div className="relative h-[55dvh] w-full overflow-hidden border-b bg-surface-work lg:h-auto lg:w-(--graph-width) lg:shrink-0 lg:border-b-0" style={{ "--graph-width": `${graphWidth}%` } as React.CSSProperties}>
-              <GraphCanvas nodes={nodes} links={links} selectedId={selectedId} anchorId={anchorId} matchedIds={matchedIds} onSelect={select} />
-              {/* 図の中に重ねる。図の幅を変えても説明の欄にはみ出さない */}
-              <div className="pointer-events-none absolute bottom-3 left-3 space-y-2 text-xs text-muted-foreground">
+            <div className="relative w-full overflow-hidden border-b bg-surface-work lg:w-(--graph-width) lg:shrink-0 lg:border-b-0" style={{ "--graph-width": `${graphWidth}%` } as React.CSSProperties}>
+              <div className="h-[55dvh] lg:h-full">
+                <GraphCanvas nodes={nodes} links={links} selectedId={selectedId} anchorId={anchorId} matchedIds={matchedIds} onSelect={select} />
+              </div>
+              {/* lg以上は図の中に重ね、図の幅を変えても説明の欄にはみ出さないようにする。
+                  lg未満は図が狭く、重ねると下端の点の名前が凡例の文字と混ざるので図の下に置く */}
+              <div className="pointer-events-none space-y-2 px-3 pb-3 text-xs text-muted-foreground lg:absolute lg:bottom-3 lg:left-3 lg:p-0">
                 <p className="hidden lg:block">ドラッグで移動 · ホイールで拡大 · 点を押すと説明</p>
                 <ul className="flex max-w-xs flex-wrap gap-x-3 gap-y-1" aria-label="分野の色と形">
                   {domains.map((d) => (
