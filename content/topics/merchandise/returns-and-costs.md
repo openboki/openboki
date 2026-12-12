@@ -121,12 +121,18 @@ wrong_patterns:
   - match: { debit: [{ account: cash }] }
     misconception: credit_purchase_paid_in_cash
     feedback: 掛けで買った豆なので、返してもお金は戻ってきません。月末に払う金額が減るので、左は買掛金(払う義務)です。
+  - match: { debit: [{ account: sales }], credit: [{ account: purchases }] }
+    misconception: return_as_new_transaction
+    feedback: 右の仕入は合っています。問屋に返すのは「売る」ことではないので、売上は動きません。問屋に払う義務が減るので、左は買掛金です。
   - match: { debit: [{ account: sales }] }
     misconception: return_as_new_transaction
-    feedback: 問屋に返すのは「売る」ことではありません。元の仕入を取り消すので、右に仕入を書きます。
+    feedback: 問屋に返すのは「売る」ことではないので、売上は動きません。返品は元の仕入の取り消しです。払う義務が減るので左に買掛金10,000、取り消す仕入を右に10,000と書きます。
+  - match: { debit: [{ account: accounts_payable }], credit: [{ account: sales }] }
+    misconception: return_as_new_transaction
+    feedback: 左の買掛金は合っています。問屋に返すのは「売る」ことではないので、売上は動きません。元の仕入を取り消すので、右に仕入を書きます。
   - match: { credit: [{ account: sales }] }
     misconception: return_as_new_transaction
-    feedback: 問屋に返すのは「売る」ことではないので、売上は動きません。元の仕入を取り消すので、右に仕入を書きます。
+    feedback: 問屋に返すのは「売る」ことではないので、売上は動きません。返品は元の仕入の取り消しです。払う義務が減るので左に買掛金10,000、取り消す仕入を右に10,000と書きます。
   - match: { credit: [{ account: miscellaneous_gain }] }
     misconception: return_as_new_transaction
     feedback: 傷んだ豆を返しても、得を新しく記録するのではありません。返品は元の仕入を取り消す逆仕訳なので、右に仕入を書きます。
