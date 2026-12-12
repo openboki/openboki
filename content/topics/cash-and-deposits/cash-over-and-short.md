@@ -139,7 +139,7 @@ answer:
   credit: [{ account: cash_over_and_short, amount: 1000 }]
 wrong_patterns:
   - match: { swapped: true }
-    misconception: outflow_on_debit
+    no_misconception: お金の動かない振替の向きの取り違えで、現金・預金の出入りで向きを決める誤解には当たらない(Issue #724)
     feedback: 現金過不足を消すので右、雑損(費用)が増えるので左です。
   - match: { credit: [{ account: cash }] }
     misconception: shortage_transfer_moves_money
