@@ -41,8 +41,8 @@ shelf
 
 ```figure
 type: flow
-alt: 期首の商品15,000円とこの期の仕入132,000円を合わせ、売れ残り22,000円を除いた125,000円が売上原価になる
-nodes: ["期首の商品15,000 + この期の仕入132,000", "売れ残り22,000を除く", "売上原価125,000"]
+alt: 期首の商品15,000円とこの期の仕入132,000円を合わせ、売れ残り22,000円を除いた残りが売上原価になる。金額は次のステップで計算する
+nodes: ["期首の商品15,000 + この期の仕入132,000", "売れ残り22,000を除く", "売上原価 ?"]
 highlight: 1
 ```
 
@@ -84,7 +84,7 @@ success: 売上原価は125,000円。期首の商品と仕入のうち、売れ�
 ## 期首の商品を仕入へ
 この計算を帳簿でやるのが、決算の日の2本の仕訳です。1本目で期首の商品を仕入に入れて、仕入の列に「売れる可能性があった商品」を全部集めます。
 
-繰越商品15,000を仕入へ移すので、左に仕入、右に繰越商品です。このように帳簿の中で科目の金額を別の科目へ移すことを「振り替える」と言います。帳簿の中で移すだけなので、お金は動きません。
+繰越商品(資産)を15,000減らし、仕入(費用)を15,000増やします。資産が減るのは左右のどちら側で、費用が増えるのはどちら側でしたか。このように帳簿の中で科目の金額を別の科目へ移すことを「振り替える」と言います。帳簿の中で移すだけなので、お金は動きません。
 
 ```task
 type: post
@@ -132,7 +132,7 @@ coffee-beans
 ```
 2本目で、売れ残りの22,000円分を仕入(費用)から取り出して資産に移します。決算の日に残っている商品を[[ending_inventory|期末商品]]と呼び、繰越商品という資産の科目で次の期に持ち越します。
 
-1本目は、期首の商品を資産から費用へ移しました。2本目はその逆向きです。記帳の前に、5つの箱がどう動くか予想してみましょう。費用から資産へ移すと、利益はどうなるでしょうか。
+1本目は、期首の商品を資産から費用へ移しました。2本目はその逆向きで、仕入(費用)を22,000減らし、繰越商品(資産)を22,000増やします。1本目と見比べて、どちらの科目が左に来るでしょうか。
 
 ```figure
 type: taccount
@@ -146,44 +146,57 @@ credit:
 ```
 
 ```task
-type: predict
+type: post
 transaction: 決算にあたり、売れ残っている商品22,000円分を仕入から繰越商品に振り替えた
-entry:
+answer:
   debit: [{ account: merchandise_inventory, amount: 22000 }]
   credit: [{ account: purchases, amount: 22000 }]
-answer: { asset: increase, liability: none, equity: increase, revenue: none, expense: decrease }
 wrong_patterns:
-  - match: { expense: none }
-    misconception: purchases_equal_cogs
-    feedback: 売れ残りの分は、まだ費用ではありません。仕入(費用)がその分減ります。
-  - match: { asset: none }
-    no_misconception: 資産が増えることの見落としで、売れ残りを費用のままと見た回答は費用の予想で捕まえる
-    feedback: 売れ残った商品は財産です。繰越商品という資産が増えます。
-  - match: { equity: none }
-    no_misconception: 費用と純資産のつながりの見落としで、売上原価の考え方の誤りではない
-    feedback: 費用が減ると当期純利益が増え、そのぶん純資産も増えます。
-  - match: { revenue: increase }
+  - match: { swapped: true }
+    misconception: inventory_add_subtract_confused
+    feedback: それは期首の商品を仕入に入れるときの向きです。売れ残りは仕入から取り出して繰越商品へ移すので、仕入が減る右、繰越商品が増える左です。
+  - match: { debit: [{ account: merchandise_inventory, amount: 15000 }] }
+    misconception: inventory_add_subtract_confused
+    feedback: 15,000は1年目から持ち越した期首の商品で、1本目で仕入に入れました。取り出すのは、いま棚に残っている売れ残り22,000です。
+  - match: { debit: [{ account: merchandise_inventory, amount: 125000 }] }
+    no_misconception: 売上原価と売れ残りの金額の取り違えで、振替の向きの誤りではない
+    feedback: 125,000は売れた分の仕入値(売上原価)で、費用のまま仕入に残します。繰越商品へ移すのは売れ残り22,000です。
+  - match: { credit: [{ account: sales }] }
     misconception: inventory_transfer_as_transaction
-    feedback: 売ったわけではないので、売上は動きません。費用が減るだけです。
-  - match: { expense: increase }
-    misconception: purchases_equal_cogs
-    feedback: 売れ残りの分は、まだ費用ではありません。費用から取り出すので、仕入(費用)は増えずに減ります。
-  - match: { asset: decrease }
-    misconception: purchases_equal_cogs
-    feedback: 売れ残った商品は、これから売れる財産です。費用から資産へ移すので、資産は減らずに増えます。
-  - match: { equity: decrease }
-    no_misconception: 費用と純資産のつながりの向きの取り違えで、売上原価の考え方の誤りではない
-    feedback: 費用が減ると当期純利益が増えるので、純資産は減らずに増えます。
-hint: 資産(繰越商品)が増え、費用(仕入)が減ります。費用が減れば利益も純資産も増えます。
-success: 左に繰越商品22,000、右に仕入22,000。1本目の「仕入 / 繰越商品」と左右が入れ替わった形で、決算の日にこの2本を続けて書くので、科目の頭の音を並べて「しーくり、くりしー」と呼ばれています。仕入が125,000に減り、繰越商品が22,000になりました。損益計算書の仕入が、ちょうど売上原価になっています。
+    feedback: 売ったわけではありません。売れ残りを仕入の列から取り出すだけなので、売上は動きません。
+  - match: { unbalanced: true }
+    feedback: 左の合計と右の合計がそろっていません。どちらも22,000にしましょう。
+  - match: { credit: [{ account: cash }] }
+    misconception: inventory_transfer_as_transaction
+    feedback: 売れ残りを新しく買ったわけではありません。帳簿の中で仕入から繰越商品へ移すだけなので、お金は払っていません。右に現金は書きません。
+  - match: { debit: [{ account: cash }] }
+    misconception: inventory_transfer_as_transaction
+    feedback: 仕入は減りますが、返品してお金が戻ったわけではありません。帳簿の中で移すだけなので、左に現金は書きません。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: inventory_transfer_as_transaction
+    feedback: 売れ残りを新しく買ったわけではありません。帳簿の中で仕入から繰越商品へ移すだけなので、預金は払っていません。右に普通預金は書きません。
+  - match: { debit: [{ account: bank_deposit }] }
+    misconception: inventory_transfer_as_transaction
+    feedback: 仕入は減りますが、返品して預金が戻ったわけではありません。帳簿の中で移すだけなので、左に普通預金は書きません。
+  - match: { credit: [{ account: accounts_payable }] }
+    misconception: inventory_transfer_as_transaction
+    feedback: 新しく掛けで仕入れたわけではありません。売れ残りを帳簿の中で仕入から繰越商品へ移すだけなので、買掛金は増えません。
+  - match: { debit: [{ account: accounts_payable }] }
+    misconception: inventory_transfer_as_transaction
+    feedback: 問屋に返品したわけではありません。売れ残りは手元にあり、帳簿の中で仕入から繰越商品へ移すだけなので、買掛金は減りません。
+  - match: { debit: [{ account: sales }] }
+    misconception: inventory_transfer_as_transaction
+    feedback: 売った分を取り消すわけではありません。売上は動かさず、売れ残りの金額を仕入から繰越商品へ移します。
+hint: 左に繰越商品22,000、右に仕入22,000です。
+success: 繰越商品 / 仕入。1本目の「仕入 / 繰越商品」と左右が入れ替わった形で、決算の日にこの2本を続けて書くので、科目の頭の音を並べて「しーくり、くりしー」と呼ばれています。仕入が125,000に減り、繰越商品が22,000になりました。損益計算書の仕入が、ちょうど売上原価になっています。費用が減ったぶん、当期純利益は増えています。
 ```
 
 ## 決算後のもうけ
-2本の仕訳で、損益計算書の費用が変わりました。改めて[[net_income|当期純利益]]を読んでみましょう。
+2本の仕訳で、損益計算書の費用が変わりました。仕入の行が125,000、つまり売上原価になっています。この期の[[net_income|当期純利益]]を、結果の損益計算書で確かめましょう。
 
-売上800,000から、売上原価125,000、[[shipping_expense|発送費]]5,000、[[rent_expense|支払家賃]]600,000を引きます。家賃は毎月末に50,000円を払ってきたので、この期の12か月分です。
+損益計算書の最下行が当期純利益です。売上800,000から、売上原価125,000、[[shipping_expense|発送費]]5,000、[[rent_expense|支払家賃]]600,000を引いた残りが載っています。家賃は毎月末に50,000円を払ってきたので、この期の12か月分です。
 
-1年目のもうけ40,000円(繰越利益剰余金)は前の期のもうけなので、この期の当期純利益には入れません。
+1年目のもうけ40,000円(繰越利益剰余金)は前の期のもうけなので、この期の当期純利益には入っていません。貸借対照表の純資産では、繰越利益剰余金と当期純利益が別の行に並びます。
 
 ```task
 type: calc

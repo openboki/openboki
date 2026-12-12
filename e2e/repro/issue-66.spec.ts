@@ -18,13 +18,12 @@ async function openBoard(page: Page) {
   await page.getByRole("button", { name: "記帳する" }).click();
   await ok();
   await next();
-  const pred: Record<string, string> = { 資産: "増える", 負債: "変わらない", 純資産: "増える", 収益: "変わらない", 費用: "減る" };
-  for (const [el, v] of Object.entries(pred)) {
-    const sel = page.getByLabel(`${el}の予想`, { exact: true });
-    const label = (await sel.locator("option").allTextContents()).find((t) => t.includes(v))!;
-    await sel.selectOption({ label });
-  }
-  await page.getByRole("button", { name: "予想して記帳する" }).click();
+  // ステップ4は#845で予想から記帳に変わった
+  await work.getByLabel("借方の科目1").fill("繰越商品");
+  await work.getByLabel("借方の金額1").fill("22000");
+  await work.getByLabel("貸方の科目1").fill("仕入");
+  await work.getByLabel("貸方の金額1").fill("22000");
+  await page.getByRole("button", { name: "記帳する" }).click();
   await ok();
   await next();
   await page.getByPlaceholder("金額(円)").fill("70000");
