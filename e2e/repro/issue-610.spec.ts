@@ -25,11 +25,13 @@ test("仕分けボードに売掛金が並ぶステップの本文は「繰越�
   await expect(ok).toBeVisible();
   await next.click();
 
-  // ステップ4: 売れ残りの振替を予想
-  for (const [k, v] of [["資産", "増える"], ["負債", "変わらない"], ["純資産", "増える"], ["収益", "変わらない"], ["費用", "減る"]]) {
-    await page.getByLabel(`${k}の予想`, { exact: true }).selectOption({ label: v });
-  }
-  await page.getByRole("button", { name: "予想して記帳する" }).click();
+  // ステップ4: 売れ残りを繰越商品へ(#845でpostになった)
+  await work.getByLabel("借方の科目1").fill("繰越商品");
+  await work.getByLabel("借方の金額1").fill("22000");
+  await work.getByLabel("貸方の科目1").fill("仕入");
+  await work.getByLabel("貸方の金額1").fill("22000");
+  await work.getByRole("button", { name: "記帳する" }).click();
+  await expect(ok).toBeVisible();
   await next.click();
 
   // ステップ5: 当期純利益
