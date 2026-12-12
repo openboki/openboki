@@ -34,7 +34,7 @@ scenario:
 ---
 
 ## アルバイトの給料日
-マメノキに初めてのアルバイトスタッフが入りました。今月の給料は100,000円。ただし、給料から所得税3,000円を差し引いて、店が代わりに税務署へ納めます。
+マメノキに初めてのアルバイトスタッフが入りました。今月の[[salaries_expense|給料]]は100,000円。ただし、給料から所得税3,000円を差し引いて、店が代わりに税務署へ納めます。
 
 店が払う費用は100,000円。本人に渡るのは97,000円。差し引いた3,000円は店のお金ではなく、スタッフの代わりに預かっているだけです。このようなお金を[[advances_and_deposits|立替金・預り金]]で記録します。
 
@@ -49,7 +49,7 @@ highlight: 1
 ```illustration
 pay-envelope
 ```
-給料100,000円から所得税3,000円を差し引き、手取り97,000円を[[bank_deposit|普通預金]]から振り込みました。
+[[salaries_expense|給料]]100,000円から所得税3,000円を差し引き、手取り97,000円を[[bank_deposit|普通預金]]から振り込みました。
 
 左は給料100,000。費用は差し引く前の総額です。右は2行。振り込んだ普通預金97,000と、預かった3,000の「[[deposits_received|預り金]]」です。預り金は後で納める義務なので負債です。
 
@@ -308,7 +308,7 @@ wrong_patterns:
     misconception: receivable_collection_is_sale
     feedback: ショーケースを売ったときに、未収入金として記録済みです。今回はその権利が回収されただけなので、売上ではありません。
   - match: { credit: [{ account: interest_income }] }
-    misconception: receivable_collection_is_sale
+    misconception: receivable_collection_is_revenue
     feedback: お金を貸して受け取った利息ではありません。ショーケースの代金は未収入金として記録済みで、今回はその権利が預金に変わっただけなので、収益にはなりません。右に未収入金を書いて権利を減らします。
   - match: { debit: [{ account: bank_deposit }] }
     misconception: temporary_account_not_cleared
