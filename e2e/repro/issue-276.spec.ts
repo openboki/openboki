@@ -31,7 +31,7 @@ const finishPettyCash = async (page: Page) => {
   await expect(page.getByRole("status").filter({ hasText: "できました" })).toBeVisible();
   await go(6);
   await go(7);
-  await work.getByPlaceholder("金額(円)").fill("30000");
+  await work.getByPlaceholder("金額(円)").fill("72500");
   await work.getByRole("button", { name: "確認する" }).click();
   await go(8);
   const board = work.getByRole("group", { name: "仕分けボード" });
