@@ -926,8 +926,8 @@ misconceptions:
     remediation: birth-of-double-entry/venture-profit-and-double-entry
   - id: profit_is_cash
     name: もうけは現金に書く
-    description: 口のもうけを元手や利益と損失のページへ移すときに、相手を現金にしている
-    correct: もうけは現金が増えたことではなく、元手(または利益と損失)が増えたこと。代金を現金で受け取ったかどうかとは別で、もうけを移しても現金は動かない
+    description: 口のもうけを元手などへ移すときに、相手を現金にしている
+    correct: もうけは現金が増えたことではなく、元手が増えたこと。代金を現金で受け取ったかどうかとは別で、もうけを移しても現金は動かない
     concepts: [venture_accounting, double_entry]
     remediation: birth-of-double-entry/venture-profit-and-double-entry
   - id: venture_account_mixed
@@ -950,7 +950,7 @@ misconceptions:
     remediation: birth-of-double-entry/venture-profit-and-double-entry
   - id: closing_side_confused
     name: 残高を移す側を取り違える
-    description: 口や利益と損失のページの残りを元手などへ移すとき、残っている側と同じ側に書いて、残高を消すどころか倍にしてしまう
+    description: 閉じるページの残りを別のページへ移すとき、残っている側と同じ側に書いて、残高を消すどころか倍にしてしまう
     correct: 残高を消すには、残っている側の反対側に同じ額を書く。右に残っていれば左に書いて消し、移す先のページの右に同じ額を書く
     concepts: [double_entry, venture_accounting]
     remediation: birth-of-double-entry/venture-profit-and-double-entry

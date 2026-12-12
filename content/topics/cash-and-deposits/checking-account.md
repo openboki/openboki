@@ -21,7 +21,7 @@ scenario:
     - { account: purchases, amount: 30000 }
     - { account: rent_expense, amount: 50000 }
     - { account: communication_expense, amount: 2000 }
-    - { account: miscellaneous_loss, amount: 1000 }
+    - { account: cash_over_and_short, amount: 1000 }
 ---
 
 ## 小切手で払ってほしい
@@ -29,6 +29,8 @@ scenario:
 check
 ```
 問屋から「毎月の支払いは小切手にしてもらえると助かる」と言われました。大きな金額の現金を持ち歩かなくて済むからです。
+
+まだ決算前です。金庫の不足のうち正体の分からない1,000円は、決算まで[[cash_over_and_short|現金過不足]]に預けたままなので、結果の[[balance_sheet|貸借対照表]]に「現金過不足(仮)」として残っています。
 
 [[check|小切手]]で支払うには、銀行に専用の預金口座を開きます。これが[[checking_account|当座預金]]です。[[bank_deposit|普通預金]]と違って利息は付きませんが、小切手を振り出せます。小切手を書いて相手に渡すことを「振り出す」と言います。
 
