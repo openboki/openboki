@@ -106,6 +106,9 @@ wrong_patterns:
   - match: { credit: [{ account: sales }] }
     misconception: asset_sale_is_sales
     feedback: 売上は商品を売ったときだけの科目です。軽バンは店で使っていた資産なので、右では車両運搬具そのものを消します。
+  - match: { debit: [{ account: accumulated_depreciation_vehicle }], credit: [{ account: vehicle, amount: 900000 }, { account: gain_on_sale_of_fixed_assets }] }
+    misconception: asset_carried_at_book_value
+    feedback: 帳簿価額900,000は、車両運搬具1,200,000と累計額300,000の差で、帳簿のどこにも書かれていません。右で900,000を消し、左で累計額300,000も消すと、減価償却の300,000を2回引くことになり、差が売却益250,000にふくらみます。右では取得原価の1,200,000を消しましょう。差は50,000の固定資産売却損で、左に書きます。
   - match: { credit: [{ account: gain_on_sale_of_fixed_assets, amount: 850000 }] }
     misconception: sale_proceeds_is_gain
     feedback: 受け取った850,000がまるごともうけではありません。帳簿価額900,000の軽バンを手放しているので、右では車両運搬具1,200,000を消し、左で累計額300,000を消します。
@@ -133,6 +136,9 @@ wrong_patterns:
   - match: { debit: [{ account: accumulated_depreciation_equipment }] }
     misconception: accumulated_depreciation_any_asset
     feedback: 備品減価償却累計額は、コーヒーマシンの価値の減りを積む科目です。軽バンを売るときに消すのは車両運搬具減価償却累計額です。
+  - match: { debit: [{ account: accumulated_depreciation_building }] }
+    misconception: accumulated_depreciation_any_asset
+    feedback: 建物減価償却累計額は、建物の価値の減りを積む科目です。軽バンを売るときに消すのは車両運搬具減価償却累計額です。
   - match: { credit: [{ account: equipment }] }
     misconception: vehicle_is_equipment
     feedback: 備品はコーヒーマシンのような機器の科目です。軽バンは車両運搬具なので、右では車両運搬具1,200,000を消します。
@@ -245,6 +251,9 @@ wrong_patterns:
   - match: { credit: [{ account: accumulated_depreciation }] }
     misconception: contra_always_credit
     feedback: 累計額を右に書くと、さらに積み増すことになります。売るときは積んできた150,000を消すので、反対側の左に書きます。
+  - match: { debit: [{ account: accumulated_depreciation_equipment }], credit: [{ account: equipment, amount: 450000 }] }
+    misconception: asset_carried_at_book_value
+    feedback: 帳簿価額450,000は、備品600,000と累計額150,000の差で、帳簿のどこにも書かれていません。右で450,000を消し、左で累計額150,000も消すと、減価償却の150,000を2回引くことになり、売却益が180,000にふくらみます。右では取得原価の600,000を消しましょう。売却益は差の30,000です。
   - match: { credit: [{ account: equipment, amount: 450000 }] }
     misconception: accumulated_depreciation_left_on_sale
     feedback: 備品は取得原価の600,000で帳簿に載っています。右で600,000をすべて消し、累計額150,000も左で消しましょう。450,000だけ消すと、売ったマシンの金額と累計額が帳簿に残ります。
@@ -266,6 +275,9 @@ wrong_patterns:
   - match: { debit: [{ account: accumulated_depreciation_vehicle }] }
     misconception: accumulated_depreciation_any_asset
     feedback: 車両運搬具減価償却累計額は、軽バンの価値の減りを積んでいた科目です。マシンを売るときに消すのは備品減価償却累計額です。
+  - match: { debit: [{ account: accumulated_depreciation_building }] }
+    misconception: accumulated_depreciation_any_asset
+    feedback: 建物減価償却累計額は、建物の価値の減りを積む科目です。マシンを売るときに消すのは備品減価償却累計額です。
   - match: { credit: [{ account: vehicle }] }
     no_misconception: 備品を車両運搬具と書いた科目の取り違えで、車を備品とする誤解「車も備品」とは向きが逆(Issue #642)
     feedback: 車両運搬具は軽バンの科目です。コーヒーマシンは備品なので、右では備品600,000を消します。

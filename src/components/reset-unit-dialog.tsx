@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { resetUnitProgress } from "@/lib/progress";
+import { resetUnitProgress, type UnitStatus } from "@/lib/progress";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
@@ -14,8 +14,8 @@ interface Props {
   onOpenChange: (open: boolean) => void;
   /** 戻し終えたときに呼ぶ */
   onReset: () => void;
-  /** 別のタブですでに戻っていて、完了でなかったときに呼ぶ(Issue #713) */
-  onAlreadyReset: () => void;
+  /** 別のタブですでに戻っていて、完了でなかったときに今の学習状況(未着手ならnull)で呼ぶ(Issue #713) */
+  onAlreadyReset: (status: UnitStatus | null) => void;
   /** 戻したあとは開いたボタンが消えるので、代わりにフォーカスを置く先 */
   focusAfterReset: () => void;
 }
@@ -30,10 +30,10 @@ export function ResetUnitDialog({ unitId, unitTitle, open, onOpenChange, onReset
     setPending(true);
     setFailed(false);
     try {
-      const reset = await resetUnitProgress(unitId);
+      const result = await resetUnitProgress(unitId);
       done.current = true;
-      if (reset) onReset();
-      else onAlreadyReset();
+      if (result.reset) onReset();
+      else onAlreadyReset(result.status);
       onOpenChange(false);
     } catch (e) {
       console.error(e);
