@@ -198,6 +198,9 @@ wrong_patterns:
   - match: { debit: [{ account: accumulated_depreciation_vehicle }] }
     misconception: accumulated_depreciation_any_asset
     feedback: 車両運搬具減価償却累計額は、スクーターの価値の減りを積む科目です。マシンを売るときに消すのは備品減価償却累計額です。
+  - match: { debit: [{ account: accumulated_depreciation_building }] }
+    misconception: accumulated_depreciation_any_asset
+    feedback: 建物減価償却累計額は、建物の価値の減りを積む科目です。マシンを売るときに消すのは備品減価償却累計額です。
   - match: { debit: [{ account: bank_deposit }] }
     misconception: deposit_is_cash
     feedback: 取引文では代金を現金で受け取っています。普通預金は動いていないので、左は現金です。
@@ -404,6 +407,9 @@ wrong_patterns:
   - match: { debit: [{ account: accumulated_depreciation_equipment }] }
     misconception: accumulated_depreciation_any_asset
     feedback: 備品減価償却累計額は、マシンの価値の減りを積んでいた科目です。スクーターを売るときに消すのは車両運搬具減価償却累計額です。
+  - match: { debit: [{ account: accumulated_depreciation_building }] }
+    misconception: accumulated_depreciation_any_asset
+    feedback: 建物減価償却累計額は、建物の価値の減りを積む科目です。スクーターを売るときに消すのは車両運搬具減価償却累計額です。
   - match: { credit: [{ account: equipment }] }
     misconception: vehicle_is_equipment
     feedback: 備品はマシンのような機器の科目です。スクーターは車両運搬具なので、右では車両運搬具360,000を消します。

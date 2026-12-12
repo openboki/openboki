@@ -136,6 +136,9 @@ wrong_patterns:
   - match: { debit: [{ account: accumulated_depreciation_equipment }] }
     misconception: accumulated_depreciation_any_asset
     feedback: 備品減価償却累計額は、コーヒーマシンの価値の減りを積む科目です。軽バンを売るときに消すのは車両運搬具減価償却累計額です。
+  - match: { debit: [{ account: accumulated_depreciation_building }] }
+    misconception: accumulated_depreciation_any_asset
+    feedback: 建物減価償却累計額は、建物の価値の減りを積む科目です。軽バンを売るときに消すのは車両運搬具減価償却累計額です。
   - match: { credit: [{ account: equipment }] }
     misconception: vehicle_is_equipment
     feedback: 備品はコーヒーマシンのような機器の科目です。軽バンは車両運搬具なので、右では車両運搬具1,200,000を消します。
@@ -272,6 +275,9 @@ wrong_patterns:
   - match: { debit: [{ account: accumulated_depreciation_vehicle }] }
     misconception: accumulated_depreciation_any_asset
     feedback: 車両運搬具減価償却累計額は、軽バンの価値の減りを積んでいた科目です。マシンを売るときに消すのは備品減価償却累計額です。
+  - match: { debit: [{ account: accumulated_depreciation_building }] }
+    misconception: accumulated_depreciation_any_asset
+    feedback: 建物減価償却累計額は、建物の価値の減りを積む科目です。マシンを売るときに消すのは備品減価償却累計額です。
   - match: { credit: [{ account: vehicle }] }
     no_misconception: 備品を車両運搬具と書いた科目の取り違えで、車を備品とする誤解「車も備品」とは向きが逆(Issue #642)
     feedback: 車両運搬具は軽バンの科目です。コーヒーマシンは備品なので、右では備品600,000を消します。

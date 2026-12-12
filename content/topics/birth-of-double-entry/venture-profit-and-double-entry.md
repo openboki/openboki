@@ -193,6 +193,9 @@ wrong_patterns:
   - match: { credit: [{ account: cash }] }
     misconception: cash_fills_missing_side
     feedback: 右に現金を書くと、現金のページから50が出ていったことになります。この取引で現金は動いていません。ジョヴァンニの左の50は彼がこちらに負う分で、右に書くのは売ったワインのページです。
+  - match: { debit: [{ account: cash }] }
+    misconception: credit_sale_as_cash_receipt
+    feedback: 代金はまだ受け取っていません。この行はもともとジョヴァンニの左に50があり、それが彼がこちらに負う分です。左はそのままにして、足りない右にワイン(クレタ航海)の50を書き足します。
   - match: { credit: [{ account: owner_capital }] }
     misconception: venture_sales_as_profit
     feedback: 売った50はそのままもうけではないので、元手には書きません。写し忘れたのは、売った側の右に書くワイン(クレタ航海)の50です。もうけは航海が終わってから、売った額からかかった額を引いた残りを元手へ移します。
