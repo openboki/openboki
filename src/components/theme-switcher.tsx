@@ -31,8 +31,10 @@ function writeStorage(key: string, value: string) {
 function onStorage(e: StorageEvent) {
   if (e.key !== THEME_STORAGE_KEY && e.key !== MODE_STORAGE_KEY && e.key !== null) return;
   // 保存値が消えたり不正だったりするとrestoreSavedThemeはテーマに触らないので、再読み込みと同じ既定に戻しておく
-  document.documentElement.dataset.theme = DEFAULT_THEME;
-  restoreSavedTheme();
+  withoutTransition(() => {
+    document.documentElement.dataset.theme = DEFAULT_THEME;
+    restoreSavedTheme();
+  });
   emit();
 }
 
