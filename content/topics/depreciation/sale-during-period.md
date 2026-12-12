@@ -174,6 +174,9 @@ wrong_patterns:
   - match: { credit: [{ account: accumulated_depreciation }] }
     misconception: contra_always_credit
     feedback: 累計額を右に書くと、さらに積み増すことになります。期首までの240,000は消すので左に書き、今年の分60,000は累計額に積まず減価償却費として左に書きます。
+  - match: { debit: [{ account: accumulated_depreciation_equipment }], credit: [{ account: equipment, amount: 420000 }, { account: gain_on_sale_of_fixed_assets }] }
+    misconception: asset_carried_at_book_value
+    feedback: 売る日の帳簿価額420,000は、備品720,000から累計額240,000と今年の減価償却費60,000を引いた差で、帳簿のどこにも書かれていません。右で420,000を消し、左で累計額240,000も消すと、減った分を2回引くことになり、差が売却益にふくらみます。右では取得原価の720,000を消しましょう。差は20,000の固定資産売却損で、左に書きます。
   - match: { credit: [{ account: equipment, amount: 420000 }] }
     misconception: accumulated_depreciation_left_on_sale
     feedback: 備品は取得原価の720,000で帳簿に載っています。右で720,000をすべて消し、累計額240,000は左で消しましょう。
@@ -380,6 +383,9 @@ wrong_patterns:
   - match: { credit: [{ account: gain_on_sale_of_fixed_assets, amount: 210000 }] }
     misconception: sale_proceeds_is_gain
     feedback: 210,000がまるごともうけではありません。売る日の帳簿価額198,000のスクーターを手放しているので、売却益は差の12,000です。
+  - match: { debit: [{ account: accumulated_depreciation_vehicle }], credit: [{ account: vehicle, amount: 198000 }] }
+    misconception: asset_carried_at_book_value
+    feedback: 売る日の帳簿価額198,000は、車両運搬具360,000から累計額108,000と今年の減価償却費54,000を引いた差で、帳簿のどこにも書かれていません。右で198,000を消し、左で累計額108,000も消すと、減った分を2回引くことになり、売却益がふくらみます。右では取得原価の360,000を消しましょう。売却益は差の12,000です。
   - match: { credit: [{ account: vehicle, amount: 198000 }] }
     misconception: accumulated_depreciation_left_on_sale
     feedback: 車両運搬具は取得原価の360,000で帳簿に載っています。右で360,000をすべて消し、累計額108,000は左で消しましょう。
