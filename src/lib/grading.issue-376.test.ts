@@ -21,7 +21,7 @@ describe.each([
   { step: 3, debit: "supplies_expense", credit: "cash", amount: 2000, misconception: "advance_for_others_is_expense" },
   { step: 3, debit: "salaries_expense", credit: "cash", amount: 2000, misconception: "advance_for_others_is_expense" },
   { step: 7, debit: "suspense_receipt", credit: "sales", amount: 50000, misconception: "receivable_collection_is_sale" },
-  { step: 7, debit: "suspense_receipt", credit: "interest_income", amount: 50000, misconception: "receivable_collection_is_sale" },
+  { step: 7, debit: "suspense_receipt", credit: "interest_income", amount: 50000, misconception: "receivable_collection_is_revenue" },
 ])("ステップ$step: 左$debit / 右$credit", ({ step, debit, credit, amount, misconception }) => {
   it("誤解IDと立替金・未収入金の説明を返す", () => {
     const result = gradePost(task(step), entry(debit, credit, amount));

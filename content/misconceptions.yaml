@@ -684,6 +684,12 @@ misconceptions:
     correct: 売上は商品を売ったときだけ。備品を売ったときは、備品(資産)そのものを減らす
     concepts: [non_trade_receivable_payable, revenue]
     remediation: receivables-and-payables/other-receivables-and-payables
+  - id: receivable_collection_is_revenue
+    name: 回収した代金は収益
+    description: 未収入金などの「後で代金を受け取る権利」が入金されたときに、その入金を受取利息などの収益として記録してしまう
+    correct: 代金を受け取る権利は、売ったときに記録済み。回収では権利(資産)が預金(資産)に変わるだけで、もうけは増えない。受取利息はお金を貸して受け取った利息にだけ使う
+    concepts: [non_trade_receivable_payable, revenue]
+    remediation: receivables-and-payables/other-receivables-and-payables
   - id: advance_is_expense
     name: 手付金を払ったら仕入
     description: 商品を受け取る前に払った手付金を、その時点で仕入(費用)にしてしまう

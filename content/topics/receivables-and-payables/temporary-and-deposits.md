@@ -308,7 +308,7 @@ wrong_patterns:
     misconception: receivable_collection_is_sale
     feedback: ショーケースを売ったときに、未収入金として記録済みです。今回はその権利が回収されただけなので、売上ではありません。
   - match: { credit: [{ account: interest_income }] }
-    misconception: receivable_collection_is_sale
+    misconception: receivable_collection_is_revenue
     feedback: お金を貸して受け取った利息ではありません。ショーケースの代金は未収入金として記録済みで、今回はその権利が預金に変わっただけなので、収益にはなりません。右に未収入金を書いて権利を減らします。
   - match: { debit: [{ account: bank_deposit }] }
     misconception: temporary_account_not_cleared
