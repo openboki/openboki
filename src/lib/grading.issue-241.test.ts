@@ -82,8 +82,8 @@ describe("会社に掛けで納品する(ステップ3の予想)", () => {
     expect(result.feedback).toContain("仕入");
   });
 
-  it("資産が動かないという既存の誤答はreceivable_is_cashのまま", () => {
-    expect(gradePredict(t, { ...answer, asset: "none" }).misconception).toBe("receivable_is_cash");
+  it("資産が動かないという既存の誤答はcash_is_only_asset(#879で向きを合わせた)", () => {
+    expect(gradePredict(t, { ...answer, asset: "none" }).misconception).toBe("cash_is_only_asset");
   });
 
   it("正解は正解のまま", () => {
