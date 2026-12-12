@@ -4,8 +4,8 @@ title: 期中の売却
 summary: カフェ2号店が年度の途中でコーヒーマシンとスクーターを売りながら、期首から売った日までの減価償却費を月割りで計上してから帳簿から消す流れを身につける
 level: 2
 order: 4
-introduces: [sale_during_period]
-concepts: [sale_of_fixed_assets, gain_or_loss_on_sale, monthly_proration, book_value, accrual_basis]
+introduces: [sale_during_period, accrual_basis]
+concepts: [sale_of_fixed_assets, gain_or_loss_on_sale, monthly_proration, book_value]
 requires: [depreciation/sale-of-fixed-assets]
 scenario:
   company: カフェ「マメノキ」2号店
@@ -37,7 +37,7 @@ calendar
 ```
 結果の表の[[accumulated_depreciation_equipment|備品減価償却累計額]] △240,000は、前の決算(3月31日)までの2年分です。4月から9月の分は、まだどこにも記録していません。
 
-決算を待たずに売ってしまうので、この半年分は売るときに計上します。使った期間の分はその期間の費用にする、という[[accrual_basis|発生主義]]の考え方は、売る年でも変わりません。
+決算を待たずに売ってしまうので、この半年分は売るときに計上します。マシンの代金720,000円は買ったときに払い終えていますが、4月から9月に使った分の費用は、この半年のものです。お金を払ったときではなく、使った期間の費用にする。この考え方を[[accrual_basis|発生主義]]と呼びます。売る年でも変わりません。
 
 マシンの1年分の[[depreciation_expense|減価償却費]]は120,000円です(720,000 ÷ 6年)。4月1日から9月30日までの分を、[[monthly_proration|月割り計算]]で出してみましょう。
 

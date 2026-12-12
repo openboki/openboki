@@ -160,15 +160,18 @@ wrong_patterns:
   - match: { swapped: true }
     misconception: closing_side_confused
     feedback: 絹のページは右に30残っています。消すには反対の左に30を書き、利益と損失の右へ移します。
+  - match: { debit: [{ account: owner_capital }], credit: [{ account: cloth_venture }] }
+    misconception: closing_side_confused
+    feedback: 絹のページは右に30残っています。消すには反対の左に30を書きます。移す先も元手へ直接ではなく、『スンマ』の手順ではいったん利益と損失のページに集めるので、右は利益と損失30です。
   - match: { debit: [{ account: cloth_venture, amount: 30 }], credit: [{ account: owner_capital, amount: 30 }] }
     misconception: profit_skips_profit_and_loss
     feedback: 先祖のやり方ならそれで合っています。『スンマ』の手順では、いったん利益と損失のページに集めてから元手へ移します。
   - match: { credit: [{ account: cash }] }
     misconception: profit_is_cash
-    feedback: もうけは現金のページには書きません。利益と損失のページに集めます。
+    feedback: もうけは現金のページには書きません。絹の代金130はジョヴァンニがこちらに負う分のままで、現金は動いていません。『スンマ』では、もうけは元手へ直接ではなく、いったん利益と損失のページに集めます。右に書くのは利益と損失30です。
   - match: { debit: [{ account: cash }] }
     misconception: profit_is_cash
-    feedback: もうけで現金が増えたのではありません。絹の代金130はジョヴァンニがこちらに負う分のままで、現金は動いていません。左に書くのは、右に30が残っている絹(フランドル航海)のページです。
+    feedback: もうけで現金が増えたのではありません。絹の代金130はジョヴァンニがこちらに負う分のままで、現金は動いていません。左に書くのは、右に30が残っている絹(フランドル航海)のページです。右は、もうけを集める利益と損失のページです。
   - match: { debit: [{ account: pepper_voyage }] }
     misconception: venture_account_mixed
     feedback: 移すのは絹の口のもうけです。右に30が残っているのは絹(フランドル航海)のページなので、左に30を書くのは胡椒ではなく絹のページです。胡椒の口は次に、損として別に移します。

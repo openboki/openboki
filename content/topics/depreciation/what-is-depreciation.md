@@ -4,7 +4,7 @@ title: 減価償却とは何か
 summary: カフェ1年目の決算で、コーヒーマシンの600,000円を「買った年に全部費用にしない」理由を、自分で記帳しながら確かめる
 level: 1
 order: 1
-introduces: [tangible_fixed_assets, acquisition_cost, accrual_basis, cost_allocation, depreciation, book_value, contra_account, indirect_method]
+introduces: [tangible_fixed_assets, acquisition_cost, cost_allocation, depreciation, book_value, contra_account, indirect_method]
 concepts: [expense, asset, net_income]
 requires: [bookkeeping-basics/five-elements]
 scenario:
@@ -83,9 +83,7 @@ success: 1年目だけ大赤字、2年目からはマシンの費用がゼロ。
 ```
 
 ## 使う年数に分ける
-マシンは6年くらい使えそうです。そこで、買った金額を使う年数に分けて、毎年少しずつ費用にします。この考え方を[[cost_allocation|費用配分]]と呼びます。
-
-「お金を払ったとき」ではなく「使ったとき」に費用にする。この土台になる考え方が[[accrual_basis|発生主義]]です。
+マシンは6年くらい使えそうです。そこで、買った金額を使う年数に分けて、毎年少しずつ費用にします。「お金を払ったとき」ではなく「使ったとき」に費用にする、この考え方を[[cost_allocation|費用配分]]と呼びます。
 
 買って使えるようにするまでにかかった金額を[[acquisition_cost|取得原価]]と呼び、今回は600,000円。6年で割ると、1年分は100,000円です。この手続きが[[depreciation|減価償却]]です。
 
@@ -102,11 +100,9 @@ label: コーヒーマシンの取得原価
 ```illustration
 ledger
 ```
-1年分の100,000円を、「[[depreciation_expense|減価償却費]]」という費用として左に書きます。右には「備品」ではなく、「[[accumulated_depreciation_equipment|備品減価償却累計額]]」という[[account_title|勘定科目]]を使ってみましょう。
+1年分の100,000円を、「[[depreciation_expense|減価償却費]]」という費用として左に書きます。
 
-備品の600,000円はそのまま残し、減った分を別の科目に積んでいく書き方を[[indirect_method|間接法]]と呼びます。
-
-減った分を積む科目は資産ごとに分け、備品なら備品減価償却累計額、建物なら[[accumulated_depreciation_building|建物減価償却累計額]]です。資産の種類を問わずに呼ぶときは[[accumulated_depreciation|減価償却累計額]]と言いますが、これは科目をまとめて呼ぶ総称です。帳簿では科目名ごとに別の勘定になるので、仕訳には備品減価償却累計額のように資産ごとの科目を書きます。こうした「資産のマイナス」を表す科目が[[contra_account|評価勘定]]です。
+右はどうでしょう。マシンの価値が減ったのだから備品を100,000減らす、と書きたくなります。けれど備品を直接減らすと、元がいくらだったかが表から消えてしまいます。そこで備品の600,000円はそのまま残し、減った分を「[[accumulated_depreciation_equipment|備品減価償却累計額]]」という別の[[account_title|勘定科目]]に積んでいきます。この書き方を[[indirect_method|間接法]]と呼びます。
 
 ```figure
 type: compare
@@ -183,7 +179,11 @@ success: 結果の表では、備品600,000の下に累計額 △100,000が並�
 ## 累計額はどの箱?
 備品減価償却累計額は右(貸方)に書きました。右で増えるのは負債や収益でしたね。では、累計額は負債でしょうか。
 
-支払う相手はいませんし、返す義務もありません。マシンの価値がどれだけ減ったかを示す、資産のマイナスです。4つの科目を箱に分けてみましょう。
+支払う相手はいませんし、返す義務もありません。マシンの価値がどれだけ減ったかを示す、資産のマイナスです。こうした「資産のマイナス」を表す科目を[[contra_account|評価勘定]]と呼びます。
+
+減った分を積む科目は資産ごとに分け、備品なら備品減価償却累計額、建物なら[[accumulated_depreciation_building|建物減価償却累計額]]です。資産の種類を問わずに呼ぶときは[[accumulated_depreciation|減価償却累計額]]と言いますが、これは科目をまとめて呼ぶ総称です。帳簿では科目名ごとに別の勘定になるので、仕訳には備品減価償却累計額のように資産ごとの科目を書きます。
+
+4つの科目を箱に分けてみましょう。
 
 ```task
 type: classify
