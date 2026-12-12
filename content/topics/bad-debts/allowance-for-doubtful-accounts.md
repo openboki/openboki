@@ -254,7 +254,7 @@ wrong_patterns:
     feedback: 貸倒引当金は負債ではなく、資産のマイナスです。負債は動きません。
   - match: { expense: decrease }
     misconception: allowance_reversal_reduces_expense
-    feedback: 今年の費用を減らすのではありません。前の年までに費用にしすぎた分なので、貸倒引当金戻入という収益で記録します。
+    feedback: 帳簿では貸倒引当金繰入を減らさず、貸倒引当金戻入という収益の科目で記録します。前の年までに費用にしすぎた分を、今年のもうけに戻す科目です。
   - match: { revenue: none }
     no_misconception: 戻入が収益であることの見落としで、どの誤解かをこの回答だけでは決められない
     feedback: 多すぎた3,000は、貸倒引当金戻入という収益になります。
