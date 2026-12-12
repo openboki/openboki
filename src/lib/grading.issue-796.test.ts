@@ -28,9 +28,9 @@ describe.each([
   });
 });
 
-it("正解の科目のまま貸借を逆にした仕訳は、従来どおり借方は常に増加の誤解になる", () => {
+it("正解の科目のまま貸借を逆にした仕訳は、評価勘定の向きの誤解になる(Issue #710)", () => {
   const result = gradePost(task(), entry("accumulated_depreciation_equipment", "depreciation_expense"));
-  expect(result.misconception).toBe("debit_means_increase");
+  expect(result.misconception).toBe("contra_increase_as_asset_increase");
 });
 
 it("右だけが車両運搬具減価償却累計額なら、従来どおり科目の説明だけを返す", () => {
