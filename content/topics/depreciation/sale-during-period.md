@@ -5,7 +5,7 @@ summary: カフェ2号店が年度の途中でコーヒーマシンとスクー�
 level: 2
 order: 4
 introduces: [sale_during_period, accrual_basis]
-concepts: [sale_of_fixed_assets, gain_or_loss_on_sale, monthly_proration, book_value]
+concepts: [sale_of_fixed_assets, gain_or_loss_on_sale, monthly_proration, book_value, net_income]
 requires: [depreciation/sale-of-fixed-assets]
 scenario:
   company: カフェ「マメノキ」2号店
@@ -431,7 +431,7 @@ success: 車両運搬具と累計額が消え、未収入金210,000が現れま�
 ## ふりかえり
 期中に固定資産を売るときは、期首から売った日までの減価償却費を月割りで計上してから、取得原価と累計額を帳簿から消します。今年の分は累計額に積まず、減価償却費としてそのまま左に書きます。
 
-売った金額と比べるのは、期首の帳簿価額ではなく、今年の分まで引いた売る日の帳簿価額です。今年の分を書き忘れても費用の合計は変わりませんが、使った分と、売った金額とのずれの区別がつかなくなります。
+売った金額と比べるのは、期首の帳簿価額ではなく、今年の分まで引いた売る日の帳簿価額です。今年の分を書き忘れても[[net_income|当期純利益]]は変わりませんが、使った分と、売った金額とのずれの区別がつかなくなります。スクーターなら、減価償却費54,000と固定資産売却益12,000が、固定資産売却損42,000の1行にまとまってしまいます。
 
 月割り計算は[[straight_line_method|定額法]]の単元にも出てきました。買った年は買った月から決算まで、売る年は期首から売った月まで。どちらも、その年に使った月数を数えています。
 
