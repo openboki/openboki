@@ -191,7 +191,7 @@ answer:
   credit: [{ account: allowance_for_doubtful_accounts, amount: 2000 }]
 wrong_patterns:
   - match: { swapped: true }
-    misconception: debit_means_increase
+    misconception: allowance_direction_confused
     feedback: 貸倒引当金繰入は費用なので左、貸倒引当金は右で増えます。左右を入れ替えてみましょう。
   - match: { debit: [{ account: provision_for_doubtful_accounts, amount: 6000 }] }
     misconception: allowance_full_amount_each_year

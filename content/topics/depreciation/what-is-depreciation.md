@@ -136,10 +136,10 @@ answer:
   credit: [{ account: accumulated_depreciation_equipment, amount: 100000 }]
 wrong_patterns:
   - match: { swapped: true }
-    misconception: debit_means_increase
+    misconception: contra_increase_as_asset_increase
     feedback: 減価償却費は費用なので左で増えます。左右を入れ替えてみましょう。
   - match: { debit: [{ account: accumulated_depreciation }], credit: [{ account: depreciation_expense }] }
-    misconception: debit_means_increase
+    misconception: contra_increase_as_asset_increase
     feedback: 減価償却費は費用なので左で増えます。左右を入れ替えてみましょう。
   - match: { debit: [{ account: accumulated_depreciation }], credit: [{ account: accumulated_depreciation_equipment }] }
     misconception: accumulated_depreciation_any_asset
@@ -239,10 +239,10 @@ answer:
   credit: [{ account: accumulated_depreciation_equipment, amount: 100000 }]
 wrong_patterns:
   - match: { swapped: true }
-    misconception: debit_means_increase
+    misconception: contra_increase_as_asset_increase
     feedback: 減価償却費は費用なので左で増えます。左右を入れ替えてみましょう。
   - match: { debit: [{ account: accumulated_depreciation }], credit: [{ account: depreciation_expense }] }
-    misconception: debit_means_increase
+    misconception: contra_increase_as_asset_increase
     feedback: 減価償却費は費用なので左で増えます。左右を入れ替えてみましょう。
   - match: { debit: [{ account: accumulated_depreciation }], credit: [{ account: accumulated_depreciation_equipment }] }
     misconception: accumulated_depreciation_any_asset
