@@ -14,6 +14,38 @@ import { fromJournalEntry } from "@/lib/journal-editable";
 
 const TERM_HREF = /^\/glossary#(.+)$/;
 
+// 用語ボタンはatomic inlineなので直後で改行でき、閉じ括弧や句読点だけが行頭に回る。行頭禁則の文字を用語と一緒に折り返さない単位へまとめる
+const NO_LINE_START = /^[」』）)】〕〉》。、，．,.！？!?：；・…ー]+/;
+
+type HastNode = { type: string; value?: string; tagName?: string; properties?: { className?: unknown }; children?: HastNode[] };
+
+// remark-wiki-linkはclassNameを空白区切りの文字列で渡す
+const isTermLink = (n: HastNode) =>
+  n.type === "element" && n.tagName === "a" && typeof n.properties?.className === "string" && n.properties.className.split(" ").includes("term");
+
+function keepTermWithPunctuation(node: HastNode) {
+  const children = node.children;
+  if (!children) return;
+  for (let i = 0; i < children.length; i++) {
+    const next = children[i + 1];
+    const head = next?.type === "text" ? NO_LINE_START.exec(next.value!)?.[0] : undefined;
+    if (isTermLink(children[i]) && head) {
+      const group: HastNode = {
+        type: "element",
+        tagName: "span",
+        properties: { className: ["whitespace-nowrap"] },
+        children: [children[i], { type: "text", value: head }],
+      };
+      const rest = next.value!.slice(head.length);
+      children.splice(i, 2, group, ...(rest ? [{ type: "text", value: rest }] : []));
+    } else {
+      keepTermWithPunctuation(children[i]);
+    }
+  }
+}
+
+const rehypeKeepTermWithPunctuation = () => keepTermWithPunctuation;
+
 const components: Components = {
   a: ({ href, className, children }) => {
     const m = href ? TERM_HREF.exec(href) : null;
@@ -69,6 +101,7 @@ export function Markdown({ body }: { body: string }) {
           },
         ],
       ]}
+      rehypePlugins={[rehypeKeepTermWithPunctuation]}
       components={components}
     >
       {body}
