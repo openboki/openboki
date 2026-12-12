@@ -38,10 +38,7 @@ test("売れ残りと売上原価の自然な誤答に、汎用文でない説�
   await post("仕入", "繰越商品", "15000");
   await expect(status.getByText("できました")).toBeVisible();
   await next.click();
-  // ステップ4: 振替を逆向きに予想する
-  for (const [label, value] of [["資産", "減る"], ["負債", "変わらない"], ["純資産", "減る"], ["収益", "変わらない"], ["費用", "増える"]]) {
-    await work.getByLabel(`${label}の予想`, { exact: true }).selectOption({ label: value });
-  }
-  await work.getByRole("button", { name: "予想して記帳する" }).click();
+  // ステップ4: 振替を逆向きに記帳する(#845で予想から記帳に変わった)
+  await post("仕入", "繰越商品", "22000");
   await expectSpecific("売れ残り");
 });
