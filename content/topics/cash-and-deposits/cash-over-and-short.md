@@ -100,6 +100,9 @@ wrong_patterns:
     feedback: 費用が増えると当期純利益が減り、そのぶん純資産も減ります。
   - match: { expense: decrease }
     feedback: 切手代は使ったお金なので、通信費(費用)は減らずに増えます。
+  - match: { equity: increase }
+    misconception: expense_added_to_profit
+    feedback: 切手代が費用になると当期純利益は減ります。純資産も増えるのではなく、そのぶん減ります。
 hint: 現金過不足(仮の置き場)から2,000が出て、通信費(費用)が増えます。費用が増えれば利益も純資産も減ります。
 success: 左に通信費2,000、右に現金過不足2,000の仕訳です。通信費が損益計算書に現れて利益が減り、現金過不足は1,000に減りました。残りの1,000円は、まだ正体が分かりません。
 ```
@@ -150,6 +153,9 @@ wrong_patterns:
   - match: { debit: [{ account: communication_expense }] }
     misconception: unknown_shortage_as_known_expense
     feedback: 通信費は原因が分かった2,000円の分です。残りの1,000円は原因が分からないままなので、雑損にします。
+  - match: { credit: [{ account: communication_expense }] }
+    misconception: unknown_shortage_as_known_expense
+    feedback: 通信費2,000は原因が分かった分で、もう移してあります。原因の分からない1,000円は現金過不足に残っているので、消すのは現金過不足のほうです。右に現金過不足1,000と書きます。
   - match: { credit: [{ account: bank_deposit }] }
     misconception: shortage_transfer_moves_money
     feedback: 普通預金は動いていません。この振り替えは、帳簿の中で現金過不足を雑損へ移すだけです。消すのは現金過不足のほうなので、右に書きます。
@@ -218,6 +224,7 @@ misconceptions:
     liability: expense_as_liability
     asset: expense_as_asset
     equity: payment_reduces_capital
+    revenue: shortage_is_gain
 hint: 現金と普通預金は資産、通信費と雑損は費用です。
 success: 現金・普通預金は資産、通信費・雑損は費用。雑損は「理由が分からないまま減ったお金」の費用です。
 ```
