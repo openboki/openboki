@@ -376,7 +376,7 @@ accounts:
     concepts: [expense, bad_debt]
   - id: provision_for_doubtful_accounts
     name: 貸倒引当金繰入
-    aliases: [貸倒引当金繰入額]
+    aliases: [貸倒引当金繰入額, 貸し倒れ引当金繰入, 貸し倒れ引当金繰入額]
     reading: [かしだおれひきあてきんくりいれ]
     short: 決算で貸倒れを見積もり、貸倒引当金に積んだ金額。その年の費用になる
     element: expense
@@ -419,7 +419,7 @@ accounts:
     concepts: [revenue, interest]
   - id: reversal_of_allowance
     name: 貸倒引当金戻入
-    aliases: [貸倒引当金戻入益]
+    aliases: [貸倒引当金戻入益, 貸し倒れ引当金戻入, 貸し倒れ引当金戻入益]
     reading: [かしだおれひきあてきんもどしいれ]
     short: 貸倒引当金が見積額より多いとき、多すぎる分を取り除いて収益に戻した金額
     element: revenue
