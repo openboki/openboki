@@ -156,6 +156,12 @@ misconceptions:
     correct: 間接法では、資産は取得原価のまま、減った分は累計額として別に載っている。売ったら取得原価の全額を貸方で、累計額の全額を借方で消す
     concepts: [sale_of_fixed_assets, indirect_method]
     remediation: depreciation/sale-of-fixed-assets
+  - id: asset_carried_at_book_value
+    name: 資産は帳簿価額で載っている
+    description: 間接法の帳簿で、固定資産の科目に帳簿価額(取得原価 − 減価償却累計額)が載っていると思い、売ったときに資産を帳簿価額で消したうえで累計額も消して、減価償却の分を2回引いてしまう
+    correct: 間接法では、資産の科目には取得原価がそのまま載り、減った分は減価償却累計額という別の勘定に積まれている。帳簿価額は2つの差で、どの勘定にも書かれていない。売ったら取得原価の全額を貸方で、累計額の全額を借方で消す
+    concepts: [sale_of_fixed_assets, indirect_method]
+    remediation: depreciation/sale-of-fixed-assets
   - id: asset_removed_at_sale_price
     name: 売った金額の分だけ資産を消す
     description: 固定資産を売ったとき、受け取った代金と同じ金額だけ資産の科目を減らしてしまう
