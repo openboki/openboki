@@ -331,6 +331,9 @@ wrong_patterns:
   - match: { asset: decrease }
     misconception: asset_transfer_changes_total
     feedback: 未収入金が480,000減りますが、現金が480,000増えます。どちらも資産なので、資産の合計は変わりません。
+  - match: { liability: decrease }
+    misconception: nontrade_receivable_payable_confused
+    feedback: 未収入金は「後で受け取る権利」で資産です。「後で払う義務」の未払金ではないので、回収しても負債は動きません。
   - match: { equity: increase }
     misconception: revenue_equals_cash_in
     feedback: 収益も費用も動かないので、純資産は変わりません。売却益の分は4月1日にもう増えています。
