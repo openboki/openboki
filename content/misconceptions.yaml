@@ -962,7 +962,7 @@ misconceptions:
     remediation: birth-of-double-entry/venetian-method-and-pacioli
   - id: year_profit_ignores_loss
     name: 損を引かずに今年のもうけ
-    description: 今年のもうけを、もうけた口の分だけで数え、損をした口の分を引いていない。利益と損失のページの右だけを読んでいる
+    description: 今年のもうけを、もうけた口の分だけで数えて損をした口の分を引いていないか、損の額をもうけに足している。利益と損失のページで右(もうけ)と左(損)の意味を分けて読めておらず、口ごとのもうけと今年のもうけの区別もついていない
     correct: 利益と損失のページには、もうけが右、損が左に集まる。今年のもうけは右の合計から左の合計を引いた残りで、損も今年のもうけに入る
     concepts: [profit_and_loss_account]
     remediation: birth-of-double-entry/venetian-method-and-pacioli
