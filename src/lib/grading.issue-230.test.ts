@@ -16,8 +16,8 @@ const entry = (debit: string, credit: string, amount: number): JournalEntry => (
 });
 
 const tasks = [
-  { name: "減価償却とは何か1年目", task: postAt("depreciation/what-is-depreciation", "決算にあたり"), amount: 100000, vehicle: false, reversed: "debit_means_increase" },
-  { name: "減価償却とは何か2年目", task: postAt("depreciation/what-is-depreciation", "2年目の決算"), amount: 100000, vehicle: false, reversed: "debit_means_increase" },
+  { name: "減価償却とは何か1年目", task: postAt("depreciation/what-is-depreciation", "決算にあたり"), amount: 100000, vehicle: false, reversed: "contra_increase_as_asset_increase" },
+  { name: "減価償却とは何か2年目", task: postAt("depreciation/what-is-depreciation", "2年目の決算"), amount: 100000, vehicle: false, reversed: "contra_increase_as_asset_increase" },
   // 定額法 ステップ7は累計額を資産ごとに分けるのが主題なので、総称の貸借逆には科目の誤解を付ける(Issue #796)
   { name: "定額法 マシン", task: postAt("depreciation/straight-line", "決算にあたり、コーヒーマシン"), amount: 50000, vehicle: true, reversed: "accumulated_depreciation_any_asset" },
 ];
