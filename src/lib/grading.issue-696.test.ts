@@ -23,9 +23,9 @@ describe.each([{ step: 5 }, { step: 8 }])("ステップ$step", ({ step }) => {
     expect(result.feedback).toContain("左には減価償却費100,000");
   });
 
-  it("左が総称、右が減価償却費の貸借逆は、従来どおり借方は常に増加の誤解になる", () => {
+  it("左が総称、右が減価償却費の貸借逆は、評価勘定の向きの誤解になる(Issue #710)", () => {
     const result = gradePost(task(step), entry("accumulated_depreciation", "depreciation_expense"));
-    expect(result.misconception).toBe("debit_means_increase");
+    expect(result.misconception).toBe("contra_increase_as_asset_increase");
   });
 
   it("右だけが総称なら、従来どおり右を備品減価償却累計額にする説明になる", () => {
