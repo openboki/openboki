@@ -41,11 +41,12 @@ test("390pxのcalcで誤答を直して「確認する」を1回押すと採点�
   await toWork();
 
   const amount = work.getByPlaceholder("金額(円)");
-  await amount.fill("17500");
+  // 小口現金の残高を答えた誤答。説明が長い誤答(60000)だと下部の採点バーが「確認する」を覆い、#763とは別の問題になる
+  await amount.fill("30000");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(page.getByRole("status").getByText("もう一歩", { exact: true })).toBeVisible();
 
-  await amount.fill("30000");
+  await amount.fill("72500");
   await work.getByRole("button", { name: "確認する" }).click();
   await done();
   await expect(next).not.toHaveAttribute("aria-disabled", "true");

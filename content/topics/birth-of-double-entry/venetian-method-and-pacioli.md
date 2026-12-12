@@ -136,6 +136,9 @@ wrong_patterns:
   - match: 100
     misconception: venture_cost_as_profit
     feedback: 100はかかった額です。売れた130から引きましょう。
+  - match: 20
+    misconception: year_profit_ignores_loss
+    feedback: 20は絹のもうけ30から胡椒の損10を引いた、今年全体のもうけです。ここで聞いているのは絹の口だけのもうけなので、絹のページの右130から左100を引いた30です。胡椒の損は、あとで利益と損失のページに集めてから引きます。
 hint: 絹のページの右の合計から左の合計を引きます。
 success: 30ドゥカートです。先祖の時代と同じ口別計算です。
 ```
@@ -230,6 +233,12 @@ wrong_patterns:
   - match: { debit: [{ amount: 30 }] }
     misconception: year_profit_ignores_loss
     feedback: 30は絹のもうけだけです。胡椒の損10を引いた20が、今年のもうけです。
+  - match: { debit: [{ amount: 40 }] }
+    misconception: year_profit_ignores_loss
+    feedback: 40は右の30に左の10を足した額です。利益と損失のページでは、もうけは右に、損は左に集まります。左の10は胡椒の損なので、右の30に足すのではなく引きます。残りの20が今年のもうけです。
+  - match: { debit: [{ amount: 10 }] }
+    misconception: year_profit_ignores_loss
+    feedback: 10は胡椒の損だけです。利益と損失のページは右に絹のもうけ30、左に胡椒の損10があり、右に20残っています。元手へ移すのは、右の30から左の10を引いた残りの20です。
   - match: { credit: [{ account: cash }] }
     misconception: profit_is_cash
     feedback: もうけを元手に移しても、現金は動きません。この帳簿で現金は一度も動いておらず、絹の代金130はジョヴァンニがこちらに負う分のままです。もうけは現金が増えたことではなく、元手が増えたことです。
