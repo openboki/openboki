@@ -238,6 +238,8 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
   const [calcValue, setCalcValue] = useState("");
   // debugで選んだ行(0始まり)。選ぶとその行が仕訳エディタに読み込まれる
   const [debugRow, setDebugRow] = useState<number | null>(null);
+  // debugで行を替える前の下書き(行番号ごと)。行を見比べて戻ったときに直しかけた入力を戻す(Issue #803)
+  const debugDrafts = useRef(new Map<number, EditableEntry>());
   // calcの入力が金額として読めないときの理由。採点も記録もしない(Issue #43)
   const [calcError, setCalcError] = useState<string | null>(null);
   // 直近の採点結果そのもの。画面に出すのは、これから導出するresult
@@ -679,6 +681,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
     setCalcValue("");
     setCalcError(null);
     setDebugRow(null);
+    debugDrafts.current.clear();
     setParams({});
     setResult(null);
     setRevealed(false);
@@ -1492,8 +1495,9 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
                             aria-label={`${i + 1}行目: ${p.memo}`}
                             checked={debugRow === i}
                             onChange={() => {
+                              if (debugRow !== null) debugDrafts.current.set(debugRow, draft);
                               setDebugRow(i);
-                              setDraft(editableRow(task.entries[i], accountMap));
+                              setDraft(debugDrafts.current.get(i) ?? editableRow(task.entries[i], accountMap));
                               setRevealed(false);
                               // 前の行への採点結果を残すと、選び直した行への案内に読める(Issue #337)。
                               // 結果を消すので、前の行に戻して同じ答えで押しても採点し直す
@@ -1782,7 +1786,14 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
               variant="ghost"
               size="sm"
               onClick={() => {
-                if (touched && !result?.correct && !window.confirm("入力中の仕訳は消えます。前のステップに戻りますか?")) return;
+                // debugは選んだ行の仕訳が最初から入っているので、元の行から変えた下書きがあるときだけ確かめる(Issue #803)
+                const edited =
+                  task.type === "debug"
+                    ? [...debugDrafts.current, ...(debugRow === null ? [] : ([[debugRow, draft]] as const))].some(
+                        ([i, d]) => JSON.stringify(d) !== JSON.stringify(editableRow(task.entries[i], accountMap)),
+                      )
+                    : touched;
+                if (edited && !result?.correct && !window.confirm("入力中の仕訳は消えます。前のステップに戻りますか?")) return;
                 stepTo(stepIndex - 1);
               }}
             >
