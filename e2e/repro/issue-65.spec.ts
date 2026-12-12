@@ -30,9 +30,14 @@ test("成功文の仕入と当期純利益の額が損益計算書と一致し�
   expect(await plAmount("仕入")).toBe("147,000");
   await next.click();
 
-  for (const [el, v] of [["資産", "increase"], ["負債", "none"], ["純資産", "increase"], ["収益", "none"], ["費用", "decrease"]])
-    await work.getByLabel(`${el}の予想`, { exact: true }).selectOption(v);
-  await work.getByRole("button", { name: "予想して記帳する" }).click();
+  // ステップ4は#845で予想から記帳に変わった
+  await work.getByLabel("借方の科目1").fill("繰越商品");
+  await work.getByLabel("借方の科目1").press("Escape");
+  await work.getByLabel("借方の金額1").fill("22000");
+  await work.getByLabel("貸方の科目1").fill("仕入");
+  await work.getByLabel("貸方の科目1").press("Escape");
+  await work.getByLabel("貸方の金額1").fill("22000");
+  await work.getByRole("button", { name: "記帳する" }).click();
   await expect(done).toBeVisible();
   expect(await said("仕入")).toBe("125,000");
   expect(await plAmount("仕入")).toBe("125,000");

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type TaskOf, gradeCalc, gradePost, gradePredict } from "./grading";
+import { type TaskOf, gradeCalc, gradePost } from "./grading";
 import { accountMap, misconceptionMap, unitMap } from "./content";
 
 // Issue #602: 「売れ残りと売上原価」で、誤解IDもno_misconceptionも無い誤答パターンが11件あり、
@@ -50,16 +50,19 @@ describe("ステップ3: 期首の商品を仕入へ", () => {
   });
 });
 
-describe("ステップ4: 売れ残りを取り出す(予想)", () => {
-  it("収益が増えると予想すると、振替を売買と思う誤解が付く", () => {
-    const r = gradePredict(task(3, "predict"), { asset: "increase", liability: "none", equity: "increase", revenue: "increase", expense: "decrease" });
+// ステップ4は#845でpredictからpostに変わった
+describe("ステップ4: 売れ残りを取り出す", () => {
+  it("右を売上にすると、振替を売買と思う誤解が付く", () => {
+    const r = gradePost(task(3, "post"), { debit: [{ account: "merchandise_inventory", amount: 22000 }], credit: [{ account: "sales", amount: 22000 }] }, accountMap);
     expect(r.correct).toBe(false);
-    expect(r.misconceptions).toEqual(["inventory_transfer_as_transaction"]);
+    expect(r.feedback).toContain("売ったわけではありません");
+    expect(r.misconception).toBe("inventory_transfer_as_transaction");
   });
-  it("純資産だけ見落とした回答は、説明だけで誤解は付かない", () => {
-    const r = gradePredict(task(3, "predict"), { asset: "increase", liability: "none", equity: "none", revenue: "none", expense: "decrease" });
-    expect(r.feedback).toContain("純資産も増えます");
-    expect(r.misconceptions).toEqual([]);
+  it("売上原価の金額で取り出した回答は、説明だけで誤解は付かない", () => {
+    const r = gradePost(task(3, "post"), { debit: [{ account: "merchandise_inventory", amount: 125000 }], credit: [{ account: "purchases", amount: 125000 }] }, accountMap);
+    expect(r.correct).toBe(false);
+    expect(r.feedback).toContain("売上原価");
+    expect(r.misconception).toBeUndefined();
   });
 });
 
