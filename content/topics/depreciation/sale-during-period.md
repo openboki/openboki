@@ -249,7 +249,7 @@ success: 売却損は80,000円になります。費用の合計は、正しい�
 ```illustration
 scooter
 ```
-3か月後の12月31日、豆を取りに行くのに使っていたあのスクーター([[vehicle|車両運搬具]])も売ることにしました。問屋が店まで届けてくれるようになったからです。
+12月31日。4月1日に始まった年度の9か月が過ぎました。豆を取りに行くのに使っていたあのスクーター([[vehicle|車両運搬具]])も売ることにしました。問屋が店まで届けてくれるようになったからです。
 
 スクーターの取得原価は360,000円、期首の[[accumulated_depreciation_vehicle|車両運搬具減価償却累計額]]は108,000円、1年分の減価償却費は72,000円です。知り合いの店が210,000円で買ってくれます。
 
@@ -271,10 +271,10 @@ wrong_patterns:
     feedback: 今年の分を1年分の72,000で計算しています。使ったのは4月から12月までの9か月です。
   - match: -24000
     misconception: proration_counts_remaining_months
-    feedback: 今年の分を、売った後の1月から3月の3か月分で計算しています。費用にするのは、期首の4月から売った12月までの9か月分です。
+    feedback: 今年の分を3か月分の18,000で計算しています。費用にするのは、期首の4月から売った12月までの9か月分の54,000です。
   - match: 24000
     misconception: proration_counts_remaining_months
-    feedback: 今年の分を、売った後の1月から3月の3か月分で計算しています。費用にするのは、期首の4月から売った12月までの9か月分です。
+    feedback: 今年の分を3か月分の18,000で計算しています。費用にするのは、期首の4月から売った12月までの9か月分の54,000です。
   - match: 210000
     misconception: sale_proceeds_is_gain
     feedback: 210,000は受け取る代金で、もうけではありません。売る日の帳簿価額との差だけが売却益です。
@@ -343,10 +343,10 @@ wrong_patterns:
     feedback: 72,000は1年分です。今年使ったのは4月から12月までの9か月なので、減価償却費は54,000です。
   - match: { debit: [{ account: depreciation_expense, amount: 18000 }, { account: loss_on_sale_of_fixed_assets }] }
     misconception: proration_counts_remaining_months
-    feedback: 18,000は、売った後の1月から3月の3か月分です。費用にするのは、期首の4月から売った12月までの9か月分の54,000です。そうすると差は損ではなく、右側に益として出ます。
+    feedback: 18,000は3か月分です。費用にするのは、期首の4月から売った12月までの9か月分の54,000です。そうすると差は損ではなく、右側に益として出ます。
   - match: { debit: [{ account: depreciation_expense, amount: 18000 }] }
     misconception: proration_counts_remaining_months
-    feedback: 18,000は、売った後の1月から3月の3か月分です。費用にするのは、期首の4月から売った12月までの9か月分の54,000です。
+    feedback: 18,000は3か月分です。費用にするのは、期首の4月から売った12月までの9か月分の54,000です。
   - match: { unbalanced: true, debit: [{ account: accounts_receivable_other, amount: 210000 }, { account: accumulated_depreciation_vehicle, amount: 162000 }, { account: depreciation_expense, amount: 54000 }], credit: [{ account: vehicle, amount: 360000 }, { account: accumulated_depreciation_vehicle, amount: 54000 }] }
     no_misconception: 合算形の行はそろっていて、売却益の行だけを書いていない。下の合算形のパターンは貸借を見ないので、先に置かないと「合わせると、この形になります」と事実と違うことを言う(Issue #769)
     feedback: 今年の分54,000を累計額に積んでから消す考え方は合っています。ただ、左の合計426,000と右の合計414,000がそろっていません。帳簿価額198,000より高く売れた分の12,000が抜けているので、固定資産売却益として右に足しましょう。なお、この単元では累計額には積まず、消す累計額は期首の108,000、54,000は減価償却費として左に書く形で記帳します。
