@@ -34,7 +34,7 @@ test("仕分けで通信費・旅費交通費を資産に入れると「よく�
   await done(page);
   await next.click();
   await next.click();
-  await page.getByPlaceholder("金額(円)").fill("30000");
+  await page.getByPlaceholder("金額(円)").fill("72500");
   await page.getByRole("button", { name: "確認する" }).click();
   await done(page);
   await next.click();
