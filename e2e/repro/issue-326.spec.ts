@@ -44,7 +44,7 @@ for (const broken of [`{"useful_life":-3,"cost":1e308,"residual_value":5e307}`, 
     const years = Number(await life.inputValue());
     expect(years).toBeGreaterThanOrEqual(1);
     expect(years).toBeLessThanOrEqual(12);
-    await expect(work(page).getByText(`${years} 年`, { exact: true })).toBeVisible();
+    await expect(work(page).getByText(`${years}年`, { exact: true })).toBeVisible();
     // 償却費は結果の表から読む。取得原価のラベルと混同しない
     // ステップ3は取得原価と残存価額が固定(Issue #454)
     const cost = 1200000;

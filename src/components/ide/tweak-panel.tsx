@@ -36,7 +36,7 @@ export function TweakPanel({ formula, params, values, onChange, goal, currency }
             <div key={p.id} className="flex justify-between text-sm text-muted-foreground">
               <span>{p.label}(このステップでは固定)</span>
               <span className="font-mono tabular-nums">
-                {formatAmount(p.value)} {p.unit}
+                {formatAmount(p.value)}{p.unit}
               </span>
             </div>
           ) : (
@@ -44,7 +44,7 @@ export function TweakPanel({ formula, params, values, onChange, goal, currency }
             <div className="flex justify-between">
               <span className="font-medium">{p.label}</span>
               <span className="font-mono tabular-nums">
-                {formatAmount(values[p.id] ?? p.value)} {p.unit}
+                {formatAmount(values[p.id] ?? p.value)}{p.unit}
               </span>
             </div>
             <input
@@ -55,7 +55,7 @@ export function TweakPanel({ formula, params, values, onChange, goal, currency }
               value={values[p.id] ?? p.value}
               onChange={(e) => onChange({ ...values, [p.id]: Number(e.target.value) })}
               className="w-full accent-primary"
-              aria-valuetext={`${formatAmount(values[p.id] ?? p.value)} ${p.unit}`}
+              aria-valuetext={`${formatAmount(values[p.id] ?? p.value)}${p.unit}`}
             />
           </label>
           ),
