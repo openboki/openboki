@@ -28,7 +28,7 @@ test("定額法のtweakは、そのステップで動かす条件だけをスラ
   await expect(page.getByText("ステップ4 / 9")).toBeVisible();
   await expect(work.getByRole("slider")).toHaveCount(1);
   await expect(work.getByText("耐用年数(このステップでは固定)")).toBeVisible();
-  await expect(work.getByText("6 年", { exact: true })).toBeVisible();
+  await expect(work.getByText("6年", { exact: true })).toBeVisible();
   const residual = work.getByRole("slider", { name: /残存価額/ });
   await residual.fill("250000");
   await expect(done).toHaveCount(0);
