@@ -274,7 +274,7 @@ accounts:
     reading: [しいれ]
     short: 売るための商品を買った金額
     element: expense
-    why: 売上を得るために使った犠牲であり、純資産を減らす原因だからです。
+    why: 売るために買った商品の代金を、売上と向かい合わせて読めるよう、いったん費用に集めておく科目だからです。
     example: 雑貨店が売るためのマグカップを問屋から6,000円で買ったときの6,000円。
     concepts: [expense]
   - id: rent_expense
