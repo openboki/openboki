@@ -849,13 +849,13 @@ misconceptions:
   - id: payment_to_counterparty_reduces_claim
     name: 相手に払った分も貸しから引く
     description: 相手に払った額を、相手から受け取った額と同じように貸しから引いている
-    correct: 貸しから引くのは、相手から受け取った額だけ。相手から買って負った分と、それを返した払いは貸しとは別で、差し引き0なら貸しは変わらない
+    correct: 貸しから引くのは、相手から受け取った額と、相手から買って負った額。相手に払った額は負った分を返したものなので、引くのではなく貸しに戻す。買った額と払った額が同じなら差し引き0で、貸しは変わらない
     concepts: [personal_account]
     remediation: birth-of-double-entry/memorandum-and-personal-accounts
   - id: purchase_from_counterparty_adds_claim
     name: 相手から買った分も貸しに足す
     description: 相手から後払いで買った額を、相手に売った額と同じように貸しに足している
-    correct: 貸しに足すのは、相手に売った額だけ。後払いで買ったのは、こちらが相手に払う側。貸しには足さず、払ったときに消える
+    correct: 貸しに足すのは、相手に売った額。後払いで買ったのは、こちらが相手に負う側なので、貸しに足すのではなく貸しから引く。相手に払ったとき、その分が貸しに戻る
     concepts: [personal_account]
     remediation: birth-of-double-entry/memorandum-and-personal-accounts
   - id: credit_purchase_as_claim
@@ -902,8 +902,8 @@ misconceptions:
     remediation: birth-of-double-entry/memorandum-and-personal-accounts
   - id: balance_adds_both_sides
     name: 残高を左右の合計の和と思う
-    description: 人名勘定の残高を、左の合計と右の合計を足した額で答えている。右の行も負いを増やす行として読んでいる
-    correct: 右の行は左の負いを減らした分なので、残高は左の合計から右の合計を引いた差。足すと減った分まで残っていることになる
+    description: 人名勘定の残高を、左の合計と右の合計を足した額で答えている。右の行を、左と同じ向きの行として読んでいる
+    correct: 右には、受け取って相手の負いが減った行と、相手から買ってこちらの負いが増えた行がある。どちらも左の貸しから引く側なので、残高は左の合計から右の合計を引いた差
     concepts: [personal_account]
     remediation: birth-of-double-entry/memorandum-and-personal-accounts
   - id: venture_sales_as_profit
