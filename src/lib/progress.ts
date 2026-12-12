@@ -194,15 +194,22 @@ export function onUnitResetElsewhere(listener: (unitId: string) => void): () => 
   return () => channel.removeEventListener("message", onMessage);
 }
 
+/** 未完了に戻した単元は、次のステップへ進むまで未着手として扱う(Issue #492) */
+function isUntouchedSinceReset(row: { status: unknown; step: unknown; reset_at: unknown }): boolean {
+  return Boolean(row.reset_at) && row.status === "started" && row.step === 0;
+}
+
 /**
  * 完了した単元を未完了に戻す(Issue #492)。回答は消さず、fetchProgressが戻した時刻より前の回答を復元に使わなくなる。
- * 別のタブですでに戻っていて完了でなければ何もせずfalseを返す
+ * 別のタブですでに戻っていて完了でなければ何もせず、fetchProgressと同じ判定での今の学習状況を返す(Issue #839)
  */
-export async function resetUnitProgress(unitId: string): Promise<boolean> {
+export async function resetUnitProgress(unitId: string): Promise<{ reset: true } | { reset: false; status: UnitStatus | null }> {
   // RPCは完了の行しか更新せず件数も返さない。戻していないのに通知すると、学習中のタブが保存を止める(Issue #713)
-  const current = await supabase.from("unit_progress").select("status").eq("unit_id", unitId).maybeSingle();
+  const current = await supabase.from("unit_progress").select("status,step,reset_at").eq("unit_id", unitId).maybeSingle();
   if (current.error) throw new Error(`未完了に戻せませんでした: ${current.error.message}`);
-  if (current.data?.status !== "completed") return false;
+  if (current.data?.status !== "completed") {
+    return { reset: false, status: current.data && !isUntouchedSinceReset(current.data) ? (current.data.status as UnitStatus) : null };
+  }
   const { error } = await supabase.rpc("reset_unit_progress", { p_unit_id: unitId });
   if (error) throw new Error(`未完了に戻せませんでした: ${error.message}`);
   unitResetChannel()?.postMessage(unitId);
@@ -212,7 +219,7 @@ export async function resetUnitProgress(unitId: string): Promise<boolean> {
   } catch {
     // sessionStorageを使えないブラウザには控えも無い
   }
-  return true;
+  return { reset: true };
 }
 
 // PostgRESTのmax_rows(既定1000)を超えた行はエラーなしで切られる
@@ -258,8 +265,7 @@ export async function fetchProgress(): Promise<Progress | null> {
   for (const row of unitsRes.data) {
     recorded.add(row.unit_id);
     if (row.reset_at) resetAt[row.unit_id] = Date.parse(row.reset_at);
-    // 未完了に戻した単元は、次のステップへ進むまで未着手として扱う(Issue #492)
-    if (row.reset_at && row.status === "started" && row.step === 0) continue;
+    if (isUntouchedSinceReset(row)) continue;
     units[row.unit_id] = { status: row.status as UnitStatus, step: row.step as number, updatedAt: row.updated_at as string };
   }
   const misconceptions: Record<string, number> = {};
