@@ -140,24 +140,30 @@ export const glossaryAccountList: GlossaryAccount[] = accountList.map((a) => ({ 
 export function unitAccountList(local: Unit["scenario"]["accounts"]): GlossaryAccount[] {
   return [
     ...glossaryAccountList,
-    ...local.map((a) => ({
-      ...a,
-      aliases: [],
-      contra: false,
-      short: a.why,
-      glossary: {
-        id: a.id,
-        kind: "account" as const,
-        name: a.name,
+    ...local.map((a) => {
+      // 用語集が同じ語を名前か別名に持つ科目に「載っていません」と言うと食い違う(Issue #907)
+      const listed = a.concepts.map((id) => glossaryMap.get(id)).find((g) => g && (g.name === a.name || g.aliases.includes(a.name)));
+      return {
+        ...a,
         aliases: [],
-        reading: a.reading,
+        contra: false,
         short: a.why,
-        summary: "この単元だけで使う勘定科目です。用語集には載っていません。",
-        element: a.mixed ? undefined : a.element,
-        related: a.concepts.map((id) => ({ id, name: nameOf(id) })),
-        local: true,
-      },
-    })),
+        glossary: {
+          id: a.id,
+          kind: "account" as const,
+          name: a.name,
+          aliases: [],
+          reading: a.reading,
+          short: a.why,
+          summary: listed
+            ? `この単元だけで使う勘定科目です。用語集では「${listed.name}」として載っています。`
+            : "この単元だけで使う勘定科目です。用語集には載っていません。",
+          element: a.mixed ? undefined : a.element,
+          related: a.concepts.map((id) => ({ id, name: nameOf(id) })),
+          local: true,
+        },
+      };
+    }),
   ];
 }
 
