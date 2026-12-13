@@ -50,5 +50,5 @@ test("かかった額や代金だけ引いた額を移すと、calcと同じ取�
   await expect(status).toBeVisible();
   await expect(status).not.toContainText("金額をもう一度確かめましょう");
   await expect(status).toContainText("運賃20と関税10");
-  await expect(page.getByText("よくある思い込み: 運賃と関税を引かない")).toBeVisible();
+  await expect(page.getByText("よくある思い込み: 運賃や関税を引かない")).toBeVisible();
 });
