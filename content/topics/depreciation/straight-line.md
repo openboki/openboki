@@ -132,20 +132,28 @@ wrong_patterns:
     misconception: forgot_monthly_proration
     feedback: 1年分は200,000ですが、使ったのは10月から3月までの6か月です。使った月数の分だけにしましょう。
   - match: 150000
+    no_misconception: 前のステップの残存価額300,000を持ち越した1年分の金額で、月割りを忘れたのか持ち越しただけなのかはこの回答だけでは決められない
     feedback: ここでは残存価額ゼロで計算します。1年分200,000を月割りしましょう。
   - match: 75000
+    no_misconception: 前のステップの残存価額300,000の持ち越しで、月割りの考え方の誤解ではない
     feedback: 月割りはできています。ただ、前のステップの残存価額300,000を持ち越しています。ここでは残存価額ゼロなので、1年分は200,000です。
   - match: 600000
+    no_misconception: 耐用年数で割る手順の抜けで、月割りの考え方の誤解ではない
     feedback: 取得原価1,200,000をそのまま月割りしています。先に耐用年数6年で割って1年分200,000を出し、それを6か月分にしましょう。
   - match: 50000
+    no_misconception: 月数の数え違いで、考え方の誤解ではない
     feedback: 10月から3月までは6か月です。200,000 × 6 ÷ 12で計算してみましょう。
   - match: 83333
+    no_misconception: 月数の数え違いで、考え方の誤解ではない
     feedback: 5か月分で計算しています。10月と3月の両端を入れて数えると、10月から3月までは6か月です。
   - match: 116666
+    no_misconception: 月数の数え違いで、考え方の誤解ではない
     feedback: 7か月分で計算しています。10月と3月の両端を入れて数えると、10月から3月までは6か月です。
   - match: 116667
+    no_misconception: 月数の数え違いで、考え方の誤解ではない
     feedback: 7か月分で計算しています。10月と3月の両端を入れて数えると、10月から3月までは6か月です。
   - match: 1100000
+    no_misconception: 減価償却費ではなく帳簿価額を答えた問いの読み違いで、月割りの考え方の誤解ではない
     feedback: それは取得原価から初年度の費用を引いた帳簿価額です。問われているのは、減価償却費そのものの金額です。
 hint: 200,000 × 6か月 ÷ 12か月。
 success: 初年度は100,000円。買った日から決算日まで数えるのがコツです。
@@ -168,13 +176,16 @@ wrong_patterns:
     misconception: contra_as_liability
     feedback: 減価償却累計額は右に書きますが、負債ではありません。資産のマイナスなので、資産が減ります。
   - match: { asset: none }
+    misconception: accumulated_depreciation_leaves_assets_unchanged
     feedback: 累計額は資産のマイナスです。軽バンの価値が減った分だけ、資産の合計は減ります。
   - match: { asset: increase }
     misconception: contra_increase_as_asset_increase
     feedback: 減価償却累計額は増えますが、資産のマイナスです。マイナスが増えるので、資産の合計は減ります。
   - match: { expense: none }
+    no_misconception: 費用が立つことの見落としで、どの誤解かをこの回答だけでは決められない
     feedback: 減価償却費は費用です。使った6か月分の価値が費用になります。
   - match: { equity: none }
+    no_misconception: 費用と純資産のつながりの見落としで、減価償却の考え方の誤りではない
     feedback: 費用が増えると利益が減り、そのぶん純資産も減ります。
 hint: 資産が減り、費用が増え、純資産(利益)が減ります。負債・収益は動きません。
 success: 資産が減り、費用が増え、利益が減りました。現金は動いていないことも、結果の表で確かめましょう。
@@ -271,15 +282,19 @@ question: 2年目の決算を終えたあとの、軽バンの帳簿価額はい
 answer: 900000
 wrong_patterns:
   - match: 1000000
+    no_misconception: 1年目の100,000の引き忘れで、帳簿価額の考え方の誤解ではない
     feedback: 2年目の200,000しか引いていません。1年目の100,000(6か月分)も引きましょう。
   - match: 800000
     misconception: forgot_monthly_proration
     feedback: 1年目は6か月分の100,000です。100,000 + 200,000を引きましょう。
   - match: 1100000
+    no_misconception: 2年目の200,000の引き忘れで、帳簿価額の考え方の誤解ではない
     feedback: それは1年目の決算を終えたときの帳簿価額です。2年目の分も引きましょう。
   - match: 1050000
+    misconception: accumulated_depreciation_any_asset
     feedback: 1年目の累計額を、コーヒーマシンの50,000まで合わせた150,000で引いています。マシンの分は備品の累計額で、軽バンの帳簿価額には関係しません。軽バンの分だけ、100,000 + 200,000を引きましょう。
   - match: 850000
+    misconception: accumulated_depreciation_any_asset
     feedback: コーヒーマシンの50,000まで引いています。マシンの分は備品の累計額で、軽バンの帳簿価額には関係しません。軽バンの累計額は1年目100,000 + 2年目200,000です。
 hint: 1,200,000 − (100,000 + 200,000)。
 success: 帳簿価額は900,000円。この先は毎年200,000ずつ減り、あと4年半、取得から6年(耐用年数どおり)でゼロになります。
