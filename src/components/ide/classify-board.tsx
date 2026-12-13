@@ -161,7 +161,8 @@ export function ClassifyBoard({ boxes, items, placed, onChange, wrong, disabled 
       pressed={inBin ? undefined : selected === a.id}
       disabled={disabled}
       // 入れた直後は候補欄が縮んで箱が上がり、このチップがポインタの下に来る。連続クリックの2回目以降で戻さない(Issue #389)
-      onPress={(e) => (inBin ? e.detail <= 1 && unplace(a.id) : setSelected(selected === a.id ? null : a.id))}
+      // 選んでいる間は箱の中のチップも箱の一部として扱う。長い文のチップは箱の真ん中を埋める(Issue #925)
+      onPress={(e) => (inBin ? (selected ? place(placed[a.id]!, e.detail === 0) : e.detail <= 1 && unplace(a.id)) : setSelected(selected === a.id ? null : a.id))}
     />
   );
 

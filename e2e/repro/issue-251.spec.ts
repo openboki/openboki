@@ -75,7 +75,8 @@ test("科目を選んでいないときに箱を押しても何も起きない",
   await expect(drop(board, "asset").locator("[data-chip]")).toHaveCount(0);
 });
 
-test("科目を選んだまま箱の中のチップを押すと、そのチップが候補へ戻るだけで選択中の科目は入らない", async ({ page }) => {
+// 箱の中のチップも箱の一部として扱う(Issue #925)
+test("科目を選んだまま箱の中のチップを押すと、選択中の科目がその箱に入り、元のチップは残る", async ({ page }) => {
   const board = await openBoard(page);
   await chipOf(board, "現金").click();
   await drop(board, "asset").getByRole("button", { name: /ここに入れる/ }).click();
@@ -83,9 +84,8 @@ test("科目を選んだまま箱の中のチップを押すと、そのチッ�
 
   await chipOf(board, "備品").click();
   await chipOf(drop(board, "asset"), "現金").click();
-  await expect(chipOf(drop(board, "pool"), "現金")).toBeVisible();
-  await expect(chipOf(drop(board, "pool"), "備品")).toBeVisible();
-  await expect(drop(board, "asset").locator("[data-chip]")).toHaveCount(0);
+  await expect(chipOf(drop(board, "asset"), "現金")).toBeVisible();
+  await expect(chipOf(drop(board, "asset"), "備品")).toBeVisible();
 });
 
 test("科目を選んだまま箱の中のチップをドラッグして同じ箱の余白で離しても、選択中の科目は入らない", async ({ page }) => {
