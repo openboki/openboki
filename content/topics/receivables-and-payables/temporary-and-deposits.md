@@ -175,6 +175,9 @@ wrong_patterns:
   - match: { debit: [{ account: loans_receivable }] }
     misconception: advance_for_others_is_loan
     feedback: 貸付金は、お金そのものを貸して後で返してもらう権利です。今回はスタッフにお金を貸したのではなく、本人が払うはずの送料を代わりに払いました。返してもらう権利は同じでも、代わりに払ったお金は立替金です。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: deposit_is_cash
+    feedback: 送料は店の現金で払いました。普通預金は動いていないので、右で減らすのは現金です。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも2,000にしましょう。
 hint: 左に立替金2,000、右に現金2,000です。
@@ -208,6 +211,9 @@ wrong_patterns:
   - match: { debit: [{ account: advances_paid }] }
     misconception: prepaid_asset_accounts_confused
     feedback: 立替金は、他人の代わりに払って本人から返してもらうお金です。今回は店の出張に使うお金で、使い道と金額がまだ決まっていないので仮払金です。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: deposit_is_cash
+    feedback: 概算の20,000円は手元の現金で渡しました。普通預金は動いていないので、右で減らすのは現金です。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも20,000にしましょう。
 hint: 左に仮払金20,000、右に現金20,000です。
@@ -248,6 +254,9 @@ wrong_patterns:
   - match: { credit: [{ account: cash }] }
     misconception: settlement_credits_cash
     feedback: 現金は、出張の前に渡したときにもう減らしてあります。精算で消すのは、そのとき置いた仮払金です。
+  - match: { debit: [{ account: bank_deposit }] }
+    misconception: deposit_is_cash
+    feedback: 残りの2,000円は店主から現金で返ってきました。普通預金には入っていないので、左で増やすのは現金です。
   - match: { credit: [{ account: suspense_receipt }] }
     misconception: advances_deposits_side_confused
     feedback: 仮受金は、正体の分からない入金を置く負債です。出張の前に店主へ渡したお金は仮払金に置いたので、精算で右に書いて消すのも仮払金です。
