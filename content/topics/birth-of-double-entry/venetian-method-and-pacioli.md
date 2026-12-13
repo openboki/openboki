@@ -175,6 +175,12 @@ wrong_patterns:
   - match: { debit: [{ account: cash }] }
     misconception: profit_is_cash
     feedback: もうけで現金が増えたのではありません。絹の代金130はジョヴァンニがこちらに負う分のままで、現金は動いていません。左に書くのは、右に30が残っている絹(フランドル航海)のページです。右は、もうけを集める利益と損失のページです。
+  - match: { debit: [{ account: cloth_venture, amount: 30 }, { account: pepper_voyage }], credit: [{ account: profit_and_loss }] }
+    misconception: closing_side_confused
+    feedback: 絹の30を左に書くところは合っています。胡椒の口は損で、ページの左に10残っています。左にもう一度書くと残りは消えずに倍になり、損がもうけに足されます。損は右に書いて消し、利益と損失の左へ移しますが、それは次のステップで別に行います。ここで移すのは絹の30だけです。
+  - match: { debit: [{ account: cloth_venture, amount: 30 }, { account: profit_and_loss }], credit: [{ account: profit_and_loss, amount: 30 }, { account: pepper_voyage }] }
+    no_misconception: 絹のもうけと胡椒の損の両方を正しい側へ移しており、次のステップの振替を先取りしただけで考え方の誤解ではない
+    feedback: 絹の30を利益と損失の右へ移すところは合っています。胡椒の損を利益と損失の左へ移すのも正しい手順ですが、それは次のステップで別に行います。ここで移すのは絹の30だけなので、胡椒の行と利益と損失の左の行は消しましょう。
   - match: { debit: [{ account: pepper_voyage }] }
     misconception: venture_account_mixed
     feedback: 移すのは絹の口のもうけです。右に30が残っているのは絹(フランドル航海)のページなので、左に30を書くのは胡椒ではなく絹のページです。胡椒の口は次に、損として別に移します。
