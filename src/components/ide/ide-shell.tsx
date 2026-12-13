@@ -265,6 +265,8 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
   const resumeAnswered = useRef(new Map<number, unknown>());
   // sessionStorageから戻したタブで、DBにある達成済みのステップとその答え。別のタブで解いた分を取り込む(Issue #701)
   const [solvedElsewhere, setSolvedElsewhere] = useState<ReadonlyMap<number, unknown> | null>(null);
+  // sessionStorageから戻したタブでの、DBの保存位置。トップの「続きから」で来たとき、別のタブで進んだ先へ移すのに使う(Issue #913)
+  const [savedElsewhere, setSavedElsewhere] = useState<number | null>(null);
   // 保存済みの進捗をanswered・postedに取り込んだか。案内は「続きから」を押すまで残すので、取り込みは1回だけにする
   const resumeAdopted = useRef(false);
   // 再開するステップが未正解なら、その最後の誤答。着いた時点でgradedAnswerに入れ、同じ誤答を2回目に数えない(Issue #367)
@@ -435,6 +437,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
                 .filter(([i]) => i < unit.steps.length && (p.solved[unit.id]?.includes(i) || unit.steps[i].task.type === "predict")),
             ),
           );
+          if (savedAt !== undefined && savedAt < unit.steps.length) setSavedElsewhere(savedAt);
         }
       })
       .catch((e: Error) => {
@@ -814,6 +817,17 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
     // DBの進捗が届いたときに1回だけ行う
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [solvedElsewhere]);
+
+  // トップの「続きから」は最後の位置を開く(Issue #375)。控えより別のタブで先へ進んでいれば、そこへ移す。答えは上のeffectで取り込み済み(Issue #913)
+  useEffect(() => {
+    if (!autoResume || savedElsewhere === null || tourActive || staleTab.current) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("resume");
+    window.history.replaceState(null, "", url);
+    if (savedElsewhere > stepIndex) goTo(savedElsewhere);
+    // DBの進捗が届いたときに1回だけ行う
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoResume, savedElsewhere]);
 
   // サーバー描画はステップ1なので、復元はマウント後に行う。チュートリアルはツアーがステップ1からの台本なので戻さない
   /* eslint-disable react-hooks/set-state-in-effect -- sessionStorageはマウント後にしか読めない */
