@@ -28,6 +28,8 @@ export interface Progress {
   misconceptions: Record<string, number>;
   // 進捗か回答の記録がある単元。unitsとanswersが外す、未完了に戻した単元と戻す前の回答も含める(Issue #656)
   recorded: string[];
+  // 単元ごとの未完了に戻した時刻(DBの値のまま)。同じタブの控えがどの周のものかを見分ける(Issue #908)
+  resetAt: Record<string, string>;
 }
 
 const supabase = createClient();
@@ -260,11 +262,11 @@ export async function fetchProgress(): Promise<Progress | null> {
   if (unitsRes.error) throw new Error(unitsRes.error.message);
   if (attemptsRes.error) throw new Error(attemptsRes.error.message);
   const units: Progress["units"] = {};
-  const resetAt: Record<string, number> = {};
+  const resetAt: Record<string, string> = {};
   const recorded = new Set<string>();
   for (const row of unitsRes.data) {
     recorded.add(row.unit_id);
-    if (row.reset_at) resetAt[row.unit_id] = Date.parse(row.reset_at);
+    if (row.reset_at) resetAt[row.unit_id] = row.reset_at;
     if (isUntouchedSinceReset(row)) continue;
     units[row.unit_id] = { status: row.status as UnitStatus, step: row.step as number, updatedAt: row.updated_at as string };
   }
@@ -280,10 +282,10 @@ export async function fetchProgress(): Promise<Progress | null> {
     recorded.add(unitId);
     if (!Number.isInteger(index)) continue;
     // 未完了に戻す前の回答は、解いた状態の復元に使わない(誤解の回数には数える)
-    if (Date.parse(row.created_at as string) <= (resetAt[unitId] ?? -Infinity)) continue;
+    if (Date.parse(row.created_at as string) <= (resetAt[unitId] ? Date.parse(resetAt[unitId]) : -Infinity)) continue;
     (answers[unitId] ??= {})[index] = row.answer;
     if (row.correct && !solved[unitId]?.includes(index)) (solved[unitId] ??= []).push(index);
     if (!row.correct) (wrong[unitId] ??= {})[index] = (wrong[unitId][index] ?? 0) + 1;
   }
-  return { userId: session.user.id, isAnonymous: session.user.is_anonymous ?? false, units, misconceptions, solved, answers, wrong, recorded: [...recorded] };
+  return { userId: session.user.id, isAnonymous: session.user.is_anonymous ?? false, units, misconceptions, solved, answers, wrong, recorded: [...recorded], resetAt };
 }
