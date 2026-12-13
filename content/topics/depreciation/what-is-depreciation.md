@@ -259,6 +259,9 @@ wrong_patterns:
   - match: { credit: [{ account: cash }] }
     misconception: depreciation_as_cash_outflow
     feedback: 現金はマシンを買ったときにもう減っています。減価償却ではお金は動きません。
+  - match: { debit: [{ account: depreciation_expense, amount: 600000 }] }
+    misconception: no_cost_allocation
+    feedback: 全額ではなく、6年に分けた1年分の100,000だけを費用にします。600,000はマシンの取得原価で、1年目にそのうち100,000をもう費用にしています。
   - match: { debit: [{ account: depreciation_expense, amount: 500000 }] }
     feedback: 帳簿価額ではなく、1年分の100,000を費用にします。
   - match: { debit: [{ account: depreciation_expense, amount: 200000 }], credit: [{ account: accumulated_depreciation_equipment, amount: 200000 }] }
