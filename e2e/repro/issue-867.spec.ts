@@ -45,6 +45,6 @@ test("航海の儲けと複式の発見 ステップ7で40・50を元手へ移�
     await expect(status).toBeVisible();
     await expect(status).not.toContainText("金額をもう一度確かめましょう");
     await expect(status).toContainText(missed);
-    await expect(status).toContainText("よくある思い込み: 運賃と関税を引かない");
+    await expect(status).toContainText("よくある思い込み: 運賃や関税を引かない");
   }
 });
