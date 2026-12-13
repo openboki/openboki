@@ -71,6 +71,12 @@ wrong_patterns:
   - match: { credit: [{ account: miscellaneous_gain }] }
     misconception: shortage_is_gain
     feedback: 数えたら現金は帳簿より少なかったので、得(収益)の雑益ではありません。帳簿の現金を右で減らし、理由が分かるまで差額は現金過不足の左に預けます。
+  - match: { debit: [{ account: cash_over_and_short, amount: 297000 }], credit: [{ account: cash, amount: 297000 }] }
+    misconception: balance_instead_of_difference
+    feedback: 297,000円は金庫を数えた残高です。仕訳に書くのは帳簿の300,000円との差額3,000円だけで、現金を3,000減らせば帳簿の残高は297,000に合います。
+  - match: { debit: [{ account: cash_over_and_short, amount: 300000 }], credit: [{ account: cash, amount: 300000 }] }
+    misconception: balance_instead_of_difference
+    feedback: 300,000円は帳簿の現金の残高です。仕訳に書くのは金庫の297,000円との差額3,000円だけで、現金を3,000減らせば帳簿の残高は297,000に合います。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも3,000にしましょう。
 hint: 左に現金過不足3,000、右に現金3,000です。
@@ -95,10 +101,13 @@ answer: { asset: decrease, liability: none, equity: decrease, revenue: none, exp
 elements: [expense, equity]
 wrong_patterns:
   - match: { expense: none }
+    no_misconception: 費用が立つことの見落としで、どの誤解かをこの回答だけでは決められない
     feedback: 切手代は会社が使ったお金です。通信費という費用が増えます。
   - match: { equity: none }
+    no_misconception: 費用と純資産のつながりの見落としで、現金過不足の考え方の誤りではない
     feedback: 費用が増えると当期純利益が減り、そのぶん純資産も減ります。
   - match: { expense: decrease }
+    no_misconception: 費用の増減の向きの選び違いで、どの誤解かをこの回答だけでは決められない
     feedback: 切手代は使ったお金なので、通信費(費用)は減らずに増えます。
   - match: { equity: increase }
     misconception: expense_added_to_profit
@@ -116,8 +125,10 @@ question: いま現金過不足に残っている金額はいくらですか(円
 answer: 1000
 wrong_patterns:
   - match: 3000
+    no_misconception: 通信費へ移した2,000の引き忘れで、現金過不足の考え方の誤解ではない
     feedback: 2,000円は通信費へ移しました。残りは3,000 − 2,000です。
   - match: 2000
+    no_misconception: 残っている金額ではなく移した分を答えた読み違いで、考え方の誤解ではない
     feedback: 2,000円は正体が分かって通信費になった分です。残っているのはそれ以外です。
 hint: 3,000 − 2,000。
 success: 残りは1,000円。原因を探し続けますが、決算の日までに分からなければ片づけ方があります。
@@ -162,6 +173,9 @@ wrong_patterns:
   - match: { debit: [{ account: miscellaneous_loss, amount: 3000 }], credit: [{ account: cash_over_and_short, amount: 3000 }] }
     misconception: forget_transferred_portion
     feedback: 3,000円は最初に数えた不足の総額です。そのうち2,000円は通信費へ移してあるので、現金過不足に残っているのは1,000円だけです。雑損にするのは残っている分です。
+  - match: { debit: [{ account: miscellaneous_loss, amount: 2000 }], credit: [{ account: cash_over_and_short, amount: 2000 }] }
+    misconception: forget_transferred_portion
+    feedback: 2,000円は原因が分かって通信費へ移した分で、もう現金過不足には残っていません。現金過不足に残っているのは1,000円なので、雑損にするのはその1,000円です。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも1,000にしましょう。
 hint: 左に雑損1,000、右に現金過不足1,000です。

@@ -90,6 +90,12 @@ misconceptions:
     correct: 減価償却累計額は資産のマイナスを表す評価勘定。誰かに支払う義務ではないので負債ではなく、貸借対照表では資産から控除して表示する
     concepts: [contra_account, indirect_method]
     remediation: depreciation/what-is-depreciation
+  - id: accumulated_depreciation_leaves_assets_unchanged
+    name: 累計額を積んでも資産は変わらない
+    description: 車両運搬具や備品の金額が変わらないので、減価償却累計額を積んでも資産の合計は動かないと考えている
+    correct: 資産の科目はそのままでも、減価償却累計額が資産のマイナスとして並ぶ。積めば資産の合計はその分だけ減る
+    concepts: [contra_account, indirect_method]
+    remediation: depreciation/what-is-depreciation
   - id: accumulated_depreciation_any_asset
     name: 累計額はどの資産の分でもよい
     description: 減価償却累計額は資産の種類を問わず、建物・車両・備品のどの累計額に積んでも同じ、または総称の「減価償却累計額」で書いても同じだと思っている
@@ -456,6 +462,12 @@ misconceptions:
     correct: 期中(決算の日より前)に分かった差額は、まず現金過不足という仮の置き場に入れ、原因を調べる。記帳漏れが見つかれば本来の科目へ移し、決算まで分からなかった分だけが雑損になる
     concepts: [cash_over_and_short, miscellaneous_loss_gain]
     remediation: cash-and-deposits/cash-over-and-short
+  - id: balance_instead_of_difference
+    name: 差額ではなく残高を書く
+    description: 金庫と帳簿が合わなかったときの仕訳に、差額ではなく数えた現金の残高や帳簿の現金の残高をそのまま書いてしまう
+    correct: 仕訳に書くのは帳簿と実際の差額だけ。帳簿の現金を差額の分だけ減らせば(多かったときは増やせば)残高は数えた金額に合う。その差額を現金過不足に預ける
+    concepts: [cash_over_and_short]
+    remediation: cash-and-deposits/cash-over-and-short
   - id: unknown_shortage_as_known_expense
     name: 原因不明の分も分かった費用と同じ科目にする
     description: 決算まで原因が分からなかった不足を、原因が分かった分と同じ通信費などの科目に振り替えてしまう
@@ -470,8 +482,8 @@ misconceptions:
     remediation: cash-and-deposits/cash-over-and-short
   - id: forget_transferred_portion
     name: 移し済みの分も雑損にする
-    description: 原因が分かって本来の科目へ移した分を引かずに、最初に数えた不足の総額をそのまま雑損に振り替えてしまう
-    correct: 雑損にするのは、決算の日に現金過不足へ残っている金額だけ。原因が分かった分は先に本来の科目へ移してあるので、総額から差し引いて考える
+    description: 原因が分かって本来の科目へ移した分を引かずに最初に数えた不足の総額をそのまま雑損に振り替えたり、移した分そのものを雑損に振り替えてしまう
+    correct: 雑損にするのは、決算の日に現金過不足へ残っている金額だけ。原因が分かった分は先に本来の科目へ移してあり、もう現金過不足には無いので、総額から差し引いて考える
     concepts: [cash_over_and_short, miscellaneous_loss_gain]
     remediation: cash-and-deposits/cash-over-and-short
   - id: shortage_transfer_moves_money
@@ -830,8 +842,8 @@ misconceptions:
     remediation: receivables-and-payables/temporary-and-deposits
   - id: deposit_received_accounts_confused
     name: 預かったお金の科目を取り違える
-    description: 他人の代わりに納めるために預かったお金を、同じ負債の未払金や仮受金に書いてしまう。店自身の買い物の後払いや、正体の分からない入金と区別していない
-    correct: 預り金は、誰のどんなお金か分かっていて、本人の代わりに納めるまで預かる義務。未払金は店が物を買った代金の後払い、仮受金は正体の分からない入金に使う
+    description: 他人の代わりに納めるために預かったお金を、同じ負債の未払金・仮受金・前受金に書いてしまう。店自身の買い物の後払いや、正体の分からない入金、商品を渡す前に受け取った手付金と区別していない
+    correct: 預り金は、誰のどんなお金か分かっていて、本人の代わりに納めるまで預かる義務。未払金は店が物を買った代金の後払い、仮受金は正体の分からない入金、前受金は商品を渡す前に受け取った手付金に使う
     concepts: [advances_and_deposits, liability]
     remediation: receivables-and-payables/temporary-and-deposits
   - id: temporary_account_not_cleared
