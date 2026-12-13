@@ -46,12 +46,16 @@ wrong_patterns:
     misconception: expense_as_liability
     feedback: 電気代はもう払い終えているので、支払う義務は残りません。負債ではなく費用です。
   - match: { asset: none }
+    no_misconception: 現金が減ることの見落としで、費用の考え方の誤解ではない
     feedback: 現金で払ったので、資産は20,000減ります。
   - match: { expense: none }
+    no_misconception: 費用が立つことの見落としで、どの誤解かをこの回答だけでは決められない
     feedback: 使ってしまった電気の代金は、その場で費用になります。
   - match: { equity: none }
+    no_misconception: 費用と純資産のつながりの見落としで、費用配分の考え方の誤りではない
     feedback: 費用が増えると当期純利益が減り、そのぶん純資産も減ります。
   - match: { equity: increase }
+    misconception: expense_added_to_profit
     feedback: 費用が増えると当期純利益は減ります。純資産も増えるのではなく、そのぶん減ります。
 hint: 現金(資産)が減り、水道光熱費(費用)が増えます。費用が増えれば利益も純資産も減ります。
 success: 使った分がその場で費用になり、利益が減りました。電気は使ってしまえば終わりなので、これでぴったりです。
@@ -71,12 +75,16 @@ question: マシン600,000円を全額その年の費用にした場合の当期
 answer: -260000
 wrong_patterns:
   - match: 260000
+    no_misconception: 符号の付け忘れで、考え方の誤解ではない
     feedback: 符号が逆です。費用のほうが大きいので、利益はマイナス(損失)になります。
   - match: -240000
+    no_misconception: 電気代20,000を引く前の360,000から始めた計算の誤りで、費用配分の考え方の誤解ではない
     feedback: 電気代の20,000も費用です。340,000 − 600,000で計算してみましょう。
   - match: 600000
+    no_misconception: 問われた当期純利益ではなく費用の額を答えた読み違いで、考え方の誤解ではない
     feedback: それはマシンの費用の額です。答えるのは、いまの当期純利益340,000から600,000を引いた残りの当期純利益です。
   - match: -600000
+    no_misconception: いまの当期純利益340,000から引かず0から始めた計算の誤りで、考え方の誤解ではない
     feedback: 0からではなく、いまの当期純利益340,000から始めます。340,000 − 600,000で計算してみましょう。
 hint: 340,000 − 600,000 = −260,000。
 success: 1年目だけ大赤字、2年目からはマシンの費用がゼロ。毎年同じようにコーヒーを売っているのに、これではお店の本当の調子が読めません。
@@ -208,8 +216,10 @@ question: 1年目の決算を終えたマシンの帳簿価額はいくらです
 answer: 500000
 wrong_patterns:
   - match: 600000
+    no_misconception: 累計額を引く前の取得原価をそのまま答えた読み違いで、帳簿価額の考え方の誤解ではない
     feedback: それは取得原価です。減価償却累計額を引いてみましょう。
   - match: 100000
+    no_misconception: 残っている価値ではなく減った分を答えた読み違いで、帳簿価額の考え方の誤解ではない
     feedback: それは減った分(累計額)です。残っている価値を答えます。
 hint: 600,000 − 100,000。
 success: 帳簿価額は500,000円。「元は600,000で、いまは500,000」が表から読み取れます。
@@ -263,6 +273,7 @@ wrong_patterns:
     misconception: no_cost_allocation
     feedback: 全額ではなく、6年に分けた1年分の100,000だけを費用にします。600,000はマシンの取得原価で、1年目にそのうち100,000をもう費用にしています。
   - match: { debit: [{ account: depreciation_expense, amount: 500000 }] }
+    no_misconception: 前のステップで求めた帳簿価額500,000を持ち越した金額の取り違えで、費用配分の考え方の誤りではない
     feedback: 帳簿価額ではなく、1年分の100,000を費用にします。
   - match: { debit: [{ account: depreciation_expense, amount: 200000 }], credit: [{ account: accumulated_depreciation_equipment, amount: 200000 }] }
     misconception: accumulated_as_annual_expense
