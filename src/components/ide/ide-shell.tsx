@@ -1836,8 +1836,14 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
                     ? [...debugDrafts.current, ...(debugRow === null ? [] : ([[debugRow, draft]] as const))].some(
                         ([i, d]) => JSON.stringify(d) !== JSON.stringify(editableRow(task.entries[i], accountMap)),
                       )
-                    : touched;
-                if (edited && !result?.correct && !window.confirm("入力中の仕訳は消えます。前のステップに戻りますか?")) return;
+                    : task.type === "calc"
+                      ? calcValue.trim() !== ""
+                      : task.type === "tweak"
+                        ? !tweakDone && task.params.some((p) => (params[p.id] ?? p.value) !== p.value)
+                        : touched;
+                // 金額とスライダーも仕訳と同じくgoTo()で消えるので確かめる(Issue #919)
+                const what = task.type === "calc" ? "入力中の金額" : task.type === "tweak" ? "動かした条件" : "入力中の仕訳";
+                if (edited && !result?.correct && !window.confirm(`${what}は消えます。前のステップに戻りますか?`)) return;
                 stepTo(stepIndex - 1);
               }}
             >
