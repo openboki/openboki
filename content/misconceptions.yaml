@@ -90,6 +90,12 @@ misconceptions:
     correct: 減価償却累計額は資産のマイナスを表す評価勘定。誰かに支払う義務ではないので負債ではなく、貸借対照表では資産から控除して表示する
     concepts: [contra_account, indirect_method]
     remediation: depreciation/what-is-depreciation
+  - id: accumulated_depreciation_leaves_assets_unchanged
+    name: 累計額を積んでも資産は変わらない
+    description: 車両運搬具や備品の金額が変わらないので、減価償却累計額を積んでも資産の合計は動かないと考えている
+    correct: 資産の科目はそのままでも、減価償却累計額が資産のマイナスとして並ぶ。積めば資産の合計はその分だけ減る
+    concepts: [contra_account, indirect_method]
+    remediation: depreciation/what-is-depreciation
   - id: accumulated_depreciation_any_asset
     name: 累計額はどの資産の分でもよい
     description: 減価償却累計額は資産の種類を問わず、建物・車両・備品のどの累計額に積んでも同じ、または総称の「減価償却累計額」で書いても同じだと思っている
