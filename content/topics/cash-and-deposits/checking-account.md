@@ -126,6 +126,9 @@ wrong_patterns:
   - match: { swapped: true }
     misconception: outflow_on_debit
     feedback: 仕入は費用なので左、当座預金は減るので右です。
+  - match: { debit: [{ account: merchandise_inventory }] }
+    misconception: purchase_is_asset
+    feedback: 三分法では、買ったときは資産にしません。小切手で払っても、「仕入」という費用の科目を左に書きます。
   - match: { credit: [{ account: cash }] }
     misconception: check_is_cash
     feedback: 自分が振り出した小切手は当座預金から引き落とされます。手元の現金は動きません。
