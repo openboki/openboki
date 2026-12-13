@@ -193,6 +193,12 @@ wrong_patterns:
   - match: { credit: [{ account: giovanni }] }
     misconception: personal_account_wrong_party
     feedback: この振替は人との貸し借りではなく、口のもうけを集める仕事です。ジョヴァンニのページは彼との貸し借りだけを書く場所で、彼がこちらに負う130はそのままです。もうけを集める先は利益と損失のページで、右に30と書きます。
+  - match: { debit: [{ account: niccolo }] }
+    misconception: personal_account_wrong_party
+    feedback: この振替は人との貸し借りではなく、口のもうけを集める仕事です。ニッコロのページは彼との貸し借りだけを書く場所で、こちらが彼に負う100はもうけが出ても変わりません。右に30が残っているのは絹(フランドル航海)のページなので、左はそこに書きます。
+  - match: { credit: [{ account: niccolo }] }
+    misconception: personal_account_wrong_party
+    feedback: この振替は人との貸し借りではなく、口のもうけを集める仕事です。ニッコロのページは彼との貸し借りだけを書く場所で、こちらが彼に負う100はそのままです。もうけを集める先は利益と損失のページで、右に30と書きます。
   - match: { debit: [{ amount: 130 }] }
     misconception: venture_sales_as_profit
     feedback: 130は売れた額です。絹にかかった100を引いた30が、この口のもうけです。
@@ -251,6 +257,18 @@ wrong_patterns:
   - match: { debit: [{ account: cash }] }
     misconception: profit_is_cash
     feedback: もうけで現金が増えたのではありません。この帳簿で現金は一度も動いておらず、絹の代金130はジョヴァンニがこちらに負う分のままです。もうけは現金が増えたことではなく、元手が増えたことです。左に書くのは、右に20が残っている利益と損失のページです。
+  - match: { debit: [{ account: giovanni }] }
+    misconception: personal_account_wrong_party
+    feedback: この振替は人との貸し借りではなく、今年のもうけを商人の財産に積む仕事です。ジョヴァンニのページは彼との貸し借りだけを書く場所で、彼がこちらに負う130はそのままです。左に書くのは、右に20が残っている利益と損失のページです。
+  - match: { credit: [{ account: giovanni }] }
+    misconception: personal_account_wrong_party
+    feedback: この振替は人との貸し借りではなく、今年のもうけを商人の財産に積む仕事です。ジョヴァンニのページは彼との貸し借りだけを書く場所で、彼がこちらに負う130はそのままです。利益と損失の残り20を移す先は元手のページで、右に20と書きます。
+  - match: { debit: [{ account: niccolo }] }
+    misconception: personal_account_wrong_party
+    feedback: この振替は人との貸し借りではなく、今年のもうけを商人の財産に積む仕事です。ニッコロのページは彼との貸し借りだけを書く場所で、こちらが彼に負う100はそのままです。左に書くのは、右に20が残っている利益と損失のページです。
+  - match: { credit: [{ account: niccolo }] }
+    misconception: personal_account_wrong_party
+    feedback: この振替は人との貸し借りではなく、今年のもうけを商人の財産に積む仕事です。ニッコロのページは彼との貸し借りだけを書く場所で、こちらが彼に負う100はそのままです。利益と損失の残り20を移す先は元手のページで、右に20と書きます。
   - match: { unbalanced: true }
     feedback: 借方と貸方には同じ額を書きます。どちらも20にしましょう。
 hint: 右に残った20を左に書いて消し、同じ20を元手の右に書きます。

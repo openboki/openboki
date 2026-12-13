@@ -172,6 +172,15 @@ wrong_patterns:
   - match: { debit: [{ account: advance_payment, amount: 40000 }], credit: [{ account: cash, amount: 40000 }] }
     misconception: order_amount_as_deposit
     feedback: 40,000円は予約した豆の代金の全額です。今日払ったのは、そのうち手付金の10,000円だけなので、前払金も現金も10,000です。40,000は豆が届いたときに仕入になる金額です。
+  - match: { debit: [{ account: advance_payment, amount: 40000 }], credit: [{ account: accounts_payable }] }
+    misconception: order_amount_as_deposit
+    feedback: 40,000円は予約した豆の代金の全額です。今日払ったのは、そのうち手付金の10,000円だけなので、前払金も現金も10,000です。残りの30,000円は、豆が届いた日に買掛金になります。今日はまだ払う義務も生まれていません。
+  - match: { debit: [{ account: suspense_payment }] }
+    misconception: prepaid_asset_accounts_confused
+    feedback: 手付金は、予約した豆を受け取るために払ったお金なので前払金です。仮払金は、出張の旅費のように使い道や金額がまだ決まっていないお金を置く科目で、あとの単元で扱います。
+  - match: { debit: [{ account: advances_paid }] }
+    misconception: prepaid_asset_accounts_confused
+    feedback: 手付金は、自分の店が豆を受け取るために払ったお金なので前払金です。立替金は、従業員や取引先の代わりに一時的に払い、あとで本人から返してもらうお金を置く科目で、あとの単元で扱います。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも10,000にしましょう。
 hint: 左に前払金10,000、右に現金10,000です。
@@ -210,6 +219,15 @@ wrong_patterns:
   - match: { credit: [{ account: accounts_payable_other }] }
     misconception: trade_as_nontrade
     feedback: 未払金は商品以外の物の代金に使う科目です。豆は売り物の商品なので、残りの代金は買掛金です。
+  - match: { credit: [{ account: accounts_receivable }] }
+    misconception: receivable_payable_confused
+    feedback: 売掛金は、商品を売って代金をあとで受け取る権利です。今回は豆を買った側なので、残りの30,000円をあとで払う義務は買掛金です。
+  - match: { credit: [{ account: suspense_payment }] }
+    misconception: prepaid_asset_accounts_confused
+    feedback: ステップ4で手付金として払ったのは前払金なので、豆が届いた今日に消すのも前払金です。仮払金は、出張の旅費のように使い道や金額がまだ決まっていないお金を置く科目で、あとの単元で扱います。
+  - match: { credit: [{ account: advances_paid }] }
+    misconception: prepaid_asset_accounts_confused
+    feedback: ステップ4で手付金として払ったのは前払金なので、豆が届いた今日に消すのも前払金です。立替金は、従業員や取引先の代わりに一時的に払い、あとで本人から返してもらうお金を置く科目で、あとの単元で扱います。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも40,000にしましょう。
   - match: { debit: [{ account: purchases, amount: 40000 }], credit: [{ account: accounts_payable, amount: 40000 }] }
