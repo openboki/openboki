@@ -189,6 +189,8 @@ const simpleFigure = s.discriminatedUnion("type", [
     account: s.string(),
     debit: s.array(s.object({ label: s.string(), amount: s.number().int().positive() })).default([]),
     credit: s.array(s.object({ label: s.string(), amount: s.number().int().positive() })).default([]),
+    // falseなら差額を「残高 ?」と伏せる。あとの課題で計算させる数字を図で先に見せない
+    balance: s.boolean().default(true),
   }),
   s.object({
     type: s.literal("proportion"),

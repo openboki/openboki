@@ -97,6 +97,7 @@ debit:
   - { label: 今月の仕入(運賃込み), amount: 52000 }
 credit:
   - { label: 傷んだ豆の返品, amount: 10000 }
+balance: false
 ```
 
 ```task

@@ -22,7 +22,7 @@ function Simple({ spec }: { spec: SimpleFigure }) {
     case "timeline":
       return <TimelineFigure total={spec.total} periods={spec.periods} unit={spec.unit ?? "年"} label={spec.label} highlight={spec.highlight} startMonth={spec.start_month} />;
     case "taccount":
-      return <TAccountFigure account={accountMap.get(spec.account)!} debit={spec.debit ?? []} credit={spec.credit ?? []} />;
+      return <TAccountFigure account={accountMap.get(spec.account)!} debit={spec.debit ?? []} credit={spec.credit ?? []} balance={spec.balance} />;
     case "parties":
       return <PartiesFigure rows={spec.rows} />;
     case "proportion":
