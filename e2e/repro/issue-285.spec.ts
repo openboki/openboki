@@ -12,5 +12,5 @@ test("航海のもうけの誤答に仕入諸掛の誤解を出さない", async
   await expect(status).toBeVisible();
   await expect(status).not.toContainText("仕入諸掛");
   await expect(status).not.toContainText("返品と運賃");
-  await expect(status).toContainText("運賃と関税を引かない");
+  await expect(status).toContainText("運賃や関税を引かない");
 });

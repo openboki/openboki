@@ -15,6 +15,6 @@ test("航海の儲けと複式の発見 ステップ2で40・50と答えると�
     await work.getByRole("button", { name: "確認する" }).click();
     const status = page.getByRole("status").filter({ hasText: "もう一歩" });
     await expect(status).toContainText(missed);
-    await expect(status).toContainText("よくある思い込み: 運賃と関税を引かない");
+    await expect(status).toContainText("よくある思い込み: 運賃や関税を引かない");
   }
 });
