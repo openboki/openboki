@@ -830,8 +830,8 @@ misconceptions:
     remediation: receivables-and-payables/temporary-and-deposits
   - id: deposit_received_accounts_confused
     name: 預かったお金の科目を取り違える
-    description: 他人の代わりに納めるために預かったお金を、同じ負債の未払金や仮受金に書いてしまう。店自身の買い物の後払いや、正体の分からない入金と区別していない
-    correct: 預り金は、誰のどんなお金か分かっていて、本人の代わりに納めるまで預かる義務。未払金は店が物を買った代金の後払い、仮受金は正体の分からない入金に使う
+    description: 他人の代わりに納めるために預かったお金を、同じ負債の未払金・仮受金・前受金に書いてしまう。店自身の買い物の後払いや、正体の分からない入金、商品を渡す前に受け取った手付金と区別していない
+    correct: 預り金は、誰のどんなお金か分かっていて、本人の代わりに納めるまで預かる義務。未払金は店が物を買った代金の後払い、仮受金は正体の分からない入金、前受金は商品を渡す前に受け取った手付金に使う
     concepts: [advances_and_deposits, liability]
     remediation: receivables-and-payables/temporary-and-deposits
   - id: temporary_account_not_cleared
