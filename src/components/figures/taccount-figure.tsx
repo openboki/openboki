@@ -11,9 +11,24 @@ interface Line {
 
 /**
  * nameはIDEの結果ペインで科目名を用語のトリガーに差し替えるときに渡す。
- * showElementsをfalseにすると、全科目で要素の記号・色と「増える側」を出さない(歴史の単元。Issue #674)
+ * showElementsをfalseにすると、全科目で要素の記号・色と「増える側」を出さない(歴史の単元。Issue #674)。
+ * balanceをfalseにすると、差額を「残高 ?」と伏せる。あとの課題で計算させる金額を図で先に見せないため(Issue #905)
  */
-export function TAccountFigure({ account, name, debit, credit, showElements = true }: { account: AccountInfo; name?: ReactNode; debit: Line[]; credit: Line[]; showElements?: boolean }) {
+export function TAccountFigure({
+  account,
+  name,
+  debit,
+  credit,
+  showElements = true,
+  balance: showBalance = true,
+}: {
+  account: AccountInfo;
+  name?: ReactNode;
+  debit: Line[];
+  credit: Line[];
+  showElements?: boolean;
+  balance?: boolean;
+}) {
   const s = ELEMENT_STYLE[account.element];
   // 仮勘定はどの要素でもないので、要素の色と記号も増える側も示さない(ElementBadgeと同じ扱い)
   const temporary = account.temporary === true;
@@ -52,9 +67,15 @@ export function TAccountFigure({ account, name, debit, credit, showElements = tr
         {side("貸方", credit, inc === "credit")}
       </div>
       <div className="mt-1 text-right text-xs text-muted-foreground">
-        {/* 0にはどちらの側もない */}
-        残高{formatAmount(Math.abs(balance))}
-        {balance !== 0 && `(${balance > 0 ? "借方" : "貸方"})`}
+        {showBalance ? (
+          <>
+            {/* 0にはどちらの側もない */}
+            残高{formatAmount(Math.abs(balance))}
+            {balance !== 0 && `(${balance > 0 ? "借方" : "貸方"})`}
+          </>
+        ) : (
+          "残高 ?"
+        )}
       </div>
     </div>
   );
