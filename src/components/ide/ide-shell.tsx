@@ -162,6 +162,8 @@ interface SessionSnapshot {
   gradedAnswer: string | null;
   // debugで選んでいる行
   debugRow?: number | null;
+  // 控えを書いた時点で知っていたDBのreset_at。nullは戻したことが無い、無ければ不明(Issue #908)
+  resetAt?: string | null;
 }
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const isStepIndex = (v: unknown, stepCount: number) => Number.isInteger(v) && (v as number) >= 0 && (v as number) < stepCount;
@@ -205,7 +207,8 @@ function readSession(unitId: string, stepCount: number, accounts: ReadonlyMap<st
       Array.isArray(s.stepAttempts) &&
       s.stepAttempts.every((p) => isPair(p) && typeof p[1] === "number") &&
       (s.gradedAnswer === null || typeof s.gradedAnswer === "string") &&
-      (s.debugRow === undefined || s.debugRow === null || Number.isInteger(s.debugRow));
+      (s.debugRow === undefined || s.debugRow === null || Number.isInteger(s.debugRow)) &&
+      (s.resetAt === undefined || s.resetAt === null || typeof s.resetAt === "string");
     if (!valid) return null;
     if (typeof s.gradedAnswer === "string") JSON.parse(s.gradedAnswer);
     return s as unknown as SessionSnapshot;
@@ -265,6 +268,8 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
   const resumeAnswered = useRef(new Map<number, unknown>());
   // sessionStorageから戻したタブで、DBにある達成済みのステップとその答え。別のタブで解いた分を取り込む(Issue #701)
   const [solvedElsewhere, setSolvedElsewhere] = useState<ReadonlyMap<number, unknown> | null>(null);
+  // sessionStorageから戻したタブでの、DBの保存位置。トップの「続きから」で来たとき、別のタブで進んだ先へ移すのに使う(Issue #913)
+  const [savedElsewhere, setSavedElsewhere] = useState<number | null>(null);
   // 保存済みの進捗をanswered・postedに取り込んだか。案内は「続きから」を押すまで残すので、取り込みは1回だけにする
   const resumeAdopted = useRef(false);
   // 再開するステップが未正解なら、その最後の誤答。着いた時点でgradedAnswerに入れ、同じ誤答を2回目に数えない(Issue #367)
@@ -272,6 +277,9 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
   const [saveError, setSaveError] = useState<string | null>(null);
   // 別のタブでこの単元を未完了に戻されたタブ。進捗も控えも書かず、読み込み直せばDBの進捗(ステップ1)から始まる(Issue #528)
   const staleTab = useRef(false);
+  // このタブの控えがどの周(DBのreset_at)の進捗か。単元を離れているあいだに別のタブで戻されると、BroadcastChannelの知らせは届かない(Issue #908)
+  const knownResetAt = useRef<string | null | undefined>(undefined);
+  const [sessionOutdated, setSessionOutdated] = useState(false);
   // 保存の成功で消えるsaveErrorとは分ける。読み込み直すまで「続きから」が出ないことを知らせ続ける
   const [loadError, setLoadError] = useState(false);
   const [tweakDone, setTweakDone] = useState(false);
@@ -400,6 +408,17 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
         const recorded = p?.recorded ?? [];
         setRecordScope(recorded.length === 0 ? "none" : recorded.every((id) => id === TUTORIAL_UNIT_ID) ? "tutorial" : "other");
         if (p) progressUser.current ??= p.userId;
+        if (p) {
+          const resetAt = p.resetAt[unit.id] ?? null;
+          const outdated = restoredSession.current && knownResetAt.current !== undefined && knownResetAt.current !== resetAt;
+          knownResetAt.current = resetAt;
+          if (outdated) {
+            // 控えは戻す前の周の到達位置と答えなので捨て、ステップ1に戻してから進捗を読み直す。残すと見直すだけで完了を書き戻す
+            restoredSession.current = false;
+            setSessionOutdated(true);
+            return;
+          }
+        }
         const saved = p?.units[unit.id];
         const outOfRange = saved !== undefined && saved.step >= unit.steps.length;
         // 終えていた単元は、ステップが減っても最後のステップを保存位置として扱い、完了の案内を出し続ける(Issue #385)
@@ -435,13 +454,14 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
                 .filter(([i]) => i < unit.steps.length && (p.solved[unit.id]?.includes(i) || unit.steps[i].task.type === "predict")),
             ),
           );
+          if (savedAt !== undefined && savedAt < unit.steps.length) setSavedElsewhere(savedAt);
         }
       })
       .catch((e: Error) => {
         console.error(e);
         setLoadError(true);
       });
-  }, [unit.id, unit.steps.length]);
+  }, [unit.id, unit.steps.length, sessionOutdated]);
 
   // 「← 前へ」で戻ってもpostedには後のステップの仕訳が残るので、画面の帳簿と残高は表示中のステップまでで出す
   const visiblePosted = useMemo(() => posted.filter((p) => p.step <= stepIndex), [posted, stepIndex]);
@@ -750,6 +770,13 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
   };
   const [resetOpen, setResetOpen] = useState(false);
 
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- DBの進捗が届いてから控えを捨てる
+    if (sessionOutdated) restart();
+    // 控えが古いと分かったときに1回だけ行う
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sessionOutdated]);
+
   const stopSaving = (message: string) => {
     staleTab.current = true;
     failedProgress.current = null;
@@ -815,6 +842,17 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [solvedElsewhere]);
 
+  // トップの「続きから」は最後の位置を開く(Issue #375)。控えより別のタブで先へ進んでいれば、そこへ移す。答えは上のeffectで取り込み済み(Issue #913)
+  useEffect(() => {
+    if (!autoResume || savedElsewhere === null || tourActive || staleTab.current) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("resume");
+    window.history.replaceState(null, "", url);
+    if (savedElsewhere > stepIndex) goTo(savedElsewhere);
+    // DBの進捗が届いたときに1回だけ行う
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoResume, savedElsewhere]);
+
   // サーバー描画はステップ1なので、復元はマウント後に行う。チュートリアルはツアーがステップ1からの台本なので戻さない
   /* eslint-disable react-hooks/set-state-in-effect -- sessionStorageはマウント後にしか読めない */
   useEffect(() => {
@@ -823,6 +861,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
       // 何もしていないステップ1の状態しか無ければ、DBの進捗の「続きから」を出す
       restoredSession.current = s.stepIndex > 0 || s.reached > 0 || s.answered.length > 0;
       answered.current = new Map(s.answered);
+      knownResetAt.current = s.resetAt;
       stepAttempts.current = new Map(s.stepAttempts);
       setStepIndex(s.stepIndex);
       setReached(s.reached);
@@ -871,6 +910,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
       stepAttempts: [...stepAttempts.current],
       gradedAnswer: answered.current.has(stepIndex) ? null : gradedAnswer.current,
       debugRow,
+      resetAt: knownResetAt.current,
     };
     try {
       window.sessionStorage.setItem(unitSessionKey(unit.id), JSON.stringify(snapshot));
@@ -1232,7 +1272,11 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
           unitTitle={unit.title}
           open={resetOpen}
           onOpenChange={setResetOpen}
-          onReset={() => flushSync(restart)}
+          onReset={() => {
+            // このタブで戻したreset_atは読み直すまで分からない
+            knownResetAt.current = undefined;
+            flushSync(restart);
+          }}
           // このタブは完了の位置を持っていて、保存を続けると学習中の進捗を完了で上書きする
           onAlreadyReset={() => stopSaving("この単元は別のタブですでに未完了に戻っています。このタブの進捗は保存しません。ページを再読み込みすると、続きから始まります。")}
           focusAfterReset={() => stepHeading.current?.focus()}
