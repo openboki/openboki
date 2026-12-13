@@ -101,10 +101,13 @@ answer: { asset: decrease, liability: none, equity: decrease, revenue: none, exp
 elements: [expense, equity]
 wrong_patterns:
   - match: { expense: none }
+    no_misconception: 費用が立つことの見落としで、どの誤解かをこの回答だけでは決められない
     feedback: 切手代は会社が使ったお金です。通信費という費用が増えます。
   - match: { equity: none }
+    no_misconception: 費用と純資産のつながりの見落としで、現金過不足の考え方の誤りではない
     feedback: 費用が増えると当期純利益が減り、そのぶん純資産も減ります。
   - match: { expense: decrease }
+    no_misconception: 費用の増減の向きの選び違いで、どの誤解かをこの回答だけでは決められない
     feedback: 切手代は使ったお金なので、通信費(費用)は減らずに増えます。
   - match: { equity: increase }
     misconception: expense_added_to_profit
@@ -122,8 +125,10 @@ question: いま現金過不足に残っている金額はいくらですか(円
 answer: 1000
 wrong_patterns:
   - match: 3000
+    no_misconception: 通信費へ移した2,000の引き忘れで、現金過不足の考え方の誤解ではない
     feedback: 2,000円は通信費へ移しました。残りは3,000 − 2,000です。
   - match: 2000
+    no_misconception: 残っている金額ではなく移した分を答えた読み違いで、考え方の誤解ではない
     feedback: 2,000円は正体が分かって通信費になった分です。残っているのはそれ以外です。
 hint: 3,000 − 2,000。
 success: 残りは1,000円。原因を探し続けますが、決算の日までに分からなければ片づけ方があります。
