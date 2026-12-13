@@ -91,6 +91,9 @@ wrong_patterns:
   - match: { credit: [{ account: suspense_receipt }] }
     misconception: deposit_received_accounts_confused
     feedback: 仮受金は、正体の分からない入金を置く科目です。今回の3,000円は所得税だと分かっていて、スタッフの代わりに預かっているので預り金です。
+  - match: { credit: [{ account: advance_received }] }
+    misconception: deposit_received_accounts_confused
+    feedback: 前受金は、商品を渡す前に受け取った手付金です。今回の3,000円は商品の代金ではなく、スタッフの所得税を代わりに納めるまで預かっているお金なので預り金です。
   - match: { credit: [{ account: miscellaneous_gain }] }
     misconception: deposit_is_revenue
     feedback: 差し引いた3,000円は店のもうけではありません。スタッフの代わりに税務署へ納めるまで預かっている義務(負債)なので、雑益ではなく預り金として右に書きます。
@@ -163,6 +166,9 @@ wrong_patterns:
   - match: { debit: [{ account: salaries_expense }] }
     misconception: advance_for_others_is_expense
     feedback: 働いてもらった対価として渡したお金ではありません。スタッフの私物の送料を代わりに払い、本人から返してもらうお金なので、給料ではなく立替金という資産です。
+  - match: { debit: [{ account: travel_expense }] }
+    misconception: advance_for_others_is_expense
+    feedback: 店の仕事で移動したり物を運んだりした代金ではありません。スタッフの私物の送料を代わりに払い、本人から返してもらうお金なので、旅費交通費ではなく立替金という資産です。
   - match: { debit: [{ account: deposits_received }] }
     misconception: advances_deposits_side_confused
     feedback: 預り金は、預かったお金を後で納める義務です。今回は逆に、店が先に払ってあげたので立替金です。
@@ -214,6 +220,9 @@ wrong_patterns:
   - match: { credit: [{ account: bank_deposit }] }
     misconception: deposit_is_cash
     feedback: 概算の20,000円は手元の現金で渡しました。普通預金は動いていないので、右で減らすのは現金です。
+  - match: { debit: [{ account: suspense_receipt }] }
+    misconception: advances_deposits_side_confused
+    feedback: 仮受金は、正体の分からない入金を置く負債です。今回は店主に渡したお金で、戻ってくるまでは店のお金のままなので、資産の仮払金に置きます。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも20,000にしましょう。
 hint: 左に仮払金20,000、右に現金20,000です。
@@ -319,6 +328,12 @@ wrong_patterns:
   - match: { credit: [{ account: interest_income }] }
     misconception: receivable_collection_is_revenue
     feedback: お金を貸して受け取った利息ではありません。ショーケースの代金は未収入金として記録済みで、今回はその権利が預金に変わっただけなので、収益にはなりません。右に未収入金を書いて権利を減らします。
+  - match: { credit: [{ account: miscellaneous_gain }] }
+    misconception: receivable_collection_is_revenue
+    feedback: 思いがけず入ったもうけではありません。ショーケースの代金は売ったときに未収入金として記録済みで、今回はその権利が預金に変わっただけなので、雑益にはなりません。右に未収入金を書いて権利を減らします。
+  - match: { credit: [{ account: accounts_payable_other }] }
+    misconception: nontrade_receivable_payable_confused
+    feedback: 未払金は、商品以外のものを買った代金を後で払う義務です。ショーケースは店が売った側なので、代金を受け取る権利の未収入金を記録してあります。名前は似ていますが、右に書いて減らすのは未収入金です。
   - match: { debit: [{ account: bank_deposit }] }
     misconception: temporary_account_not_cleared
     feedback: 普通預金は入金のときに増やしてあります。今回は左に仮受金を書いて消し、右の未収入金と相殺するだけです。
@@ -328,6 +343,9 @@ wrong_patterns:
   - match: { credit: [{ account: advance_received }] }
     misconception: suspense_receipt_moved_to_liability
     feedback: 前受金は、商品を渡す前に受け取った手付金です。今回の入金は手付金ではなく未収入金の回収なので、別の負債へ移すのではなく、右に未収入金を書いて権利を減らします。
+  - match: { debit: [{ account: suspense_payment }] }
+    misconception: advances_deposits_side_confused
+    feedback: 仮払金は出張のために店が渡したお金で、精算で消してあります。入金のときに置いたのは仮受金なので、左に仮受金を書いて消します。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも50,000にしましょう。
 hint: 左に仮受金50,000、右に未収入金50,000です。
@@ -344,12 +362,16 @@ type: classify
 accounts: [advances_paid, deposits_received, suspense_payment, suspense_receipt]
 misconceptions:
   advances_paid:
+    liability: advances_deposits_side_confused
     expense: advance_for_others_is_expense
   deposits_received:
+    asset: advances_deposits_side_confused
     revenue: deposit_is_revenue
   suspense_payment:
+    liability: advances_deposits_side_confused
     expense: suspense_is_expense
   suspense_receipt:
+    asset: advances_deposits_side_confused
     revenue: suspense_receipt_is_revenue
 hint: 立替金と仮払金は資産、預り金と仮受金は負債です。
 success: 立替金と仮払金は資産、預り金と仮受金は負債。どれも「途中」のお金で、取引が終わると消えます。
