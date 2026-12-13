@@ -51,7 +51,7 @@ bank
 
 ```task
 type: post
-transaction: 当座預金口座を開き、普通預金から200,000円を振り替えた
+transaction: 当座預金口座を開き、普通預金から200,000円を当座預金に移した
 answer:
   debit: [{ account: checking_account, amount: 200000 }]
   credit: [{ account: bank_deposit, amount: 200000 }]
