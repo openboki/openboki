@@ -208,6 +208,9 @@ wrong_patterns:
   - match: { debit: [{ account: advances_paid }] }
     misconception: prepaid_asset_accounts_confused
     feedback: 立替金は、他人の代わりに払って本人から返してもらうお金です。今回は店の出張に使うお金で、使い道と金額がまだ決まっていないので仮払金です。
+  - match: { debit: [{ account: suspense_receipt }] }
+    misconception: advances_deposits_side_confused
+    feedback: 仮受金は、正体の分からない入金を置く負債です。今回は店主に渡したお金で、戻ってくるまでは店のお金のままなので、資産の仮払金に置きます。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも20,000にしましょう。
 hint: 左に仮払金20,000、右に現金20,000です。
@@ -319,6 +322,9 @@ wrong_patterns:
   - match: { credit: [{ account: advance_received }] }
     misconception: suspense_receipt_moved_to_liability
     feedback: 前受金は、商品を渡す前に受け取った手付金です。今回の入金は手付金ではなく未収入金の回収なので、別の負債へ移すのではなく、右に未収入金を書いて権利を減らします。
+  - match: { debit: [{ account: suspense_payment }] }
+    misconception: advances_deposits_side_confused
+    feedback: 仮払金は出張のために店が渡したお金で、精算で消してあります。入金のときに置いたのは仮受金なので、左に仮受金を書いて消します。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも50,000にしましょう。
 hint: 左に仮受金50,000、右に未収入金50,000です。
@@ -335,12 +341,16 @@ type: classify
 accounts: [advances_paid, deposits_received, suspense_payment, suspense_receipt]
 misconceptions:
   advances_paid:
+    liability: advances_deposits_side_confused
     expense: advance_for_others_is_expense
   deposits_received:
+    asset: advances_deposits_side_confused
     revenue: deposit_is_revenue
   suspense_payment:
+    liability: advances_deposits_side_confused
     expense: suspense_is_expense
   suspense_receipt:
+    asset: advances_deposits_side_confused
     revenue: suspense_receipt_is_revenue
 hint: 立替金と仮払金は資産、預り金と仮受金は負債です。
 success: 立替金と仮払金は資産、預り金と仮受金は負債。どれも「途中」のお金で、取引が終わると消えます。
