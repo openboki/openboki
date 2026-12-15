@@ -242,6 +242,12 @@ wrong_patterns:
   - match: { swapped: true }
     misconception: closing_side_confused
     feedback: 利益と損失のページは右に20残っています。消すには反対の左に20を書き、元手の右へ移します。
+  - match: { debit: [{ account: cloth_venture }], credit: [{ account: owner_capital }] }
+    misconception: profit_skips_profit_and_loss
+    feedback: 絹の口のもうけ30は、前のステップで利益と損失のページへ移していて、絹のページはもう0です。『スンマ』の手順では口から元手へ直接は移さず、利益と損失に集めた残りを元手へ移します。左に書くのは利益と損失20、右は元手20です。
+  - match: { debit: [{ account: owner_capital }], credit: [{ account: pepper_voyage }] }
+    misconception: profit_skips_profit_and_loss
+    feedback: 胡椒の口の損10は、前のステップで利益と損失のページへ移していて、胡椒のページはもう0です。『スンマ』の手順では口から元手へ直接は移さず、利益と損失に集めた残りを元手へ移します。利益と損失は右30、左10で右に20残っているので、左に利益と損失20、右に元手20と書きます。
   - match: { debit: [{ amount: 30 }] }
     misconception: year_profit_ignores_loss
     feedback: 30は絹のもうけだけです。胡椒の損10を引いた20が、今年のもうけです。
