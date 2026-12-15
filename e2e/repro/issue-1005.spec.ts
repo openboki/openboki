@@ -38,7 +38,7 @@ test("小切手で払う ステップ7・9: 決算で当座借越へ移す理由
   await expect(page.getByText("ステップ7 / 9")).toBeVisible();
   await expect(guide).toContainText("負債の欄に出ず");
   const text = await guide.innerText();
-  expect(text.indexOf("負債の欄に出ず")).toBeLessThan(text.indexOf("期中は小切手を振り出すたびに"));
+  expect(text.indexOf("負債の欄に出ず")).toBeLessThan(text.indexOf("期中は当座預金のマイナスのまま"));
   await expect(guide).toContainText("決算でマイナスが残っていれば、その分を当座預金から当座借越へ移します");
   await next();
 
