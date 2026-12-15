@@ -10,7 +10,8 @@ const accounts = new Map(unitAccountList(venture.scenario.accounts).map((a) => [
 
 describe("歴史の単元で想定外の誤答", () => {
   it("postでは、結果の表ではなくページの左右の言葉で返す", () => {
-    const task = venture.steps[6].task as TaskOf<"post">;
+    // ステップ7は#997で人名勘定にも誤答パターンが付き、全科目にパターンがあるので、パターンを外して汎用文の分岐を確かめる
+    const task = { ...(venture.steps[6].task as TaskOf<"post">), wrong_patterns: [] };
     const entry = { debit: task.answer.debit, credit: [{ account: "giovanni", amount: 30 }] };
     expect(gradePost(task, entry, accounts).feedback).toBe(GENERIC_WRONG);
     const r = gradePost(task, entry, accounts, venture.kind);
