@@ -63,6 +63,9 @@ wrong_patterns:
   - match: { credit: [{ account: accounts_receivable }] }
     misconception: receivable_payable_confused
     feedback: 売掛金はお客さんから受け取る権利です。問屋に豆の代金50,000を後で払う義務ができたので、右は買掛金です。
+  - match: { credit: [{ account: accounts_payable, amount: 50000 }, { account: accounts_payable_other, amount: 2000 }] }
+    no_misconception: 買掛金50,000は合っていて、運賃を運送会社に現金で払ったという条件の読み落とし。金額を見ない下の未払金のパターンに拾わせない(Issue #1010)
+    feedback: 買掛金50,000は合っています。運賃2,000は運送会社に現金で払い終えたので、後で払う義務は残っていません。右の2行目は未払金ではなく現金2,000です。
   - match: { credit: [{ account: accounts_payable_other }] }
     misconception: trade_as_nontrade
     feedback: 未払金は商品以外の物を買ったときの義務です。豆は売り物の商品なので、後で払う代金50,000は買掛金です。
@@ -75,6 +78,9 @@ wrong_patterns:
   - match: { credit: [{ account: accounts_payable, amount: 52000 }] }
     no_misconception: 運賃を運送会社に現金で払ったという条件の読み落としで、考え方の誤解ではない(仕入52,000は合っている)
     feedback: 掛けにしたのは豆の代金50,000だけです。運賃2,000は運送会社に現金で払ったので、右を買掛金と現金の2行に分けてみましょう。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: deposit_is_cash
+    feedback: 運賃2,000は運送会社に手元の現金で払いました。普通預金は動いていないので、右で減らすのは現金です。
   - match: { swapped: true }
     misconception: debit_means_increase
     feedback: 仕入は費用なので左、買掛金と減った現金は右です。
@@ -125,6 +131,9 @@ wrong_patterns:
   - match: { debit: [{ account: cash }] }
     misconception: credit_purchase_paid_in_cash
     feedback: 掛けで買った豆なので、返してもお金は戻ってきません。月末に払う金額が減るので、左は買掛金(払う義務)です。
+  - match: { debit: [{ account: bank_deposit }] }
+    misconception: credit_purchase_paid_in_cash
+    feedback: 掛けで買った豆なので、返しても口座にお金は戻ってきません。月末に払う金額が減るので、左は普通預金ではなく買掛金(払う義務)です。
   - match: { debit: [{ account: sales }], credit: [{ account: purchases }] }
     misconception: return_as_new_transaction
     feedback: 右の仕入は合っています。問屋に返すのは「売る」ことではないので、売上は動きません。問屋に払う義務が減るので、左は買掛金です。
@@ -217,6 +226,9 @@ wrong_patterns:
   - match: { debit: [{ account: shipping_expense, amount: 1500 }], credit: [{ account: cash, amount: 1500 }] }
     no_misconception: 運賃の2行は合っていて、売った分の2行の書き漏れ。運賃の扱いの誤解ではない
     feedback: 発送費1,500と現金1,500は合っています。焼き菓子を掛けで売った分も同じ取引なので、左に売掛金30,000、右に売上30,000の行が要ります。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: deposit_is_cash
+    feedback: 運賃1,500は宅配の業者に手元の現金で払いました。普通預金は動いていないので、右で減らすのは現金です。
 hint: 左に売掛金30,000と発送費1,500、右に売上30,000と現金1,500です。
 success: 売上は30,000のまま、発送費1,500が費用に並びました。同じお店負担の運賃でも、仕入れるときは仕入に含め、売るときは発送費。向きで扱いが変わります。
 ```
@@ -257,6 +269,9 @@ wrong_patterns:
   - match: { credit: [{ account: cash }] }
     misconception: receivable_is_cash
     feedback: 掛けで売った菓子なので、代金はまだ受け取っておらず、返されても現金は動きません。減るのは売掛金(受け取る権利)です。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: receivable_is_cash
+    feedback: 掛けで売った菓子なので、代金はまだ口座に入っておらず、返されても普通預金は動きません。減るのは売掛金(受け取る権利)です。
   - match: { credit: [{ account: accounts_payable }] }
     misconception: receivable_payable_confused
     feedback: 買掛金は問屋に払う義務です。お客さんから受け取る権利が減るので、右は売掛金です。
