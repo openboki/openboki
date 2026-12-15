@@ -169,6 +169,12 @@ wrong_patterns:
   - match: { debit: [{ account: cash }], credit: [{ account: accounts_receivable_other }] }
     misconception: advance_payment_as_receivable
     feedback: 向きと科目の2つが違います。払って減る現金は右、増える科目は左です。未収入金は商品以外の物を売った代金を受け取る権利で、今回は何も売っていません。お金を先に払って「豆を受け取る権利」を持ったので、前払金です。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: deposit_is_cash
+    feedback: 手付金は手元の現金で払いました。普通預金は動いていないので、右で減らすのは現金です。
+  - match: { credit: [{ account: advance_received }] }
+    misconception: advance_payment_received_confused
+    feedback: 手付金を払って減ったのは現金なので、右は現金です。前受金は手付金を受け取った側が使う負債の科目で、払った側の仕訳には出てきません。
   - match: { debit: [{ account: advance_payment, amount: 40000 }], credit: [{ account: cash, amount: 40000 }] }
     misconception: order_amount_as_deposit
     feedback: 40,000円は予約した豆の代金の全額です。今日払ったのは、そのうち手付金の10,000円だけなので、前払金も現金も10,000です。40,000は豆が届いたときに仕入になる金額です。
@@ -204,6 +210,9 @@ answer:
     - { account: advance_payment, amount: 10000 }
     - { account: accounts_payable, amount: 30000 }
 wrong_patterns:
+  - match: { swapped: true }
+    misconception: outflow_on_debit
+    feedback: 届いた豆の仕入は費用が増えるので左です。役目を終えて消す前払金と、月末に払う義務の買掛金は右に書きます。
   - match: { debit: [{ account: advance_payment }] }
     misconception: advance_not_cleared_on_receipt
     feedback: 前払金は豆を受け取ったことで役目を終えます。右に書いて消します。
@@ -213,12 +222,18 @@ wrong_patterns:
   - match: { debit: [{ account: purchases, amount: 30000 }] }
     misconception: advance_is_expense
     feedback: 仕入は豆の全額40,000です。手付金の10,000も、今日仕入に変わります。
+  - match: { credit: [{ account: advance_payment, amount: 40000 }] }
+    misconception: order_amount_as_deposit
+    feedback: 40,000は予約した豆の代金の全額です。先に払ってあった手付金は10,000だけなので、消す前払金も10,000です。残りの30,000は月末に払うので、買掛金として右に並べます。
   - match: { credit: [{ account: advance_received }] }
     misconception: advance_payment_received_confused
     feedback: 前受金は手付金を受け取った側の科目です。払ってあったのは前払金です。
   - match: { credit: [{ account: accounts_payable_other }] }
     misconception: trade_as_nontrade
     feedback: 未払金は商品以外の物の代金に使う科目です。豆は売り物の商品なので、残りの代金は買掛金です。
+  - match: { credit: [{ account: loans_payable }] }
+    misconception: payable_as_loan
+    feedback: 借入金は銀行などからお金を借りて返す義務です。今回はお金を借りていません。豆の残りの代金30,000を月末に払う義務は買掛金です。
   - match: { credit: [{ account: accounts_receivable }] }
     misconception: receivable_payable_confused
     feedback: 売掛金は、商品を売って代金をあとで受け取る権利です。今回は豆を買った側なので、残りの30,000円をあとで払う義務は買掛金です。
