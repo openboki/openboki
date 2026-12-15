@@ -21,6 +21,6 @@ test("定額法 ステップ3: 図はスライダーの初期状態を見せ、�
   await expect(guide).not.toContainText("6年目");
   await expect(guide).toContainText("4年目");
   await expect(guide).toContainText("耐用年数4年なら");
-  // 月割りで1年目が100,000になる後のステップと矛盾しないよう、図の「1年目」の意味を書く
-  await expect(guide).toContainText("使い始めてからの1年");
+  // 月割りで1年目が100,000になる後のステップと矛盾しないよう、図の金額が12か月使った年のものだと書く(#996で年度の数え方をそろえた)
+  await expect(guide).toContainText("12か月使った年の1年分");
 });
