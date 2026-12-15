@@ -740,6 +740,8 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
   // 「次へ」「前へ」の後はTabが新しいステップから続くよう、見出しへ移す。ツアー中は続きの操作が吹き出しにあるので動かさない
   const stepTo = (index: number) => {
     flushSync(() => goTo(index));
+    // PCのワークスペースはステップをまたいで同じ要素のままスクロールするので、前のステップの位置を持ち越さない(Issue #978)
+    if (workPane.current) workPane.current.scrollTop = 0;
     // observeには正解の瞬間が無いので、最後のステップがobserveの単元は着いた時点を完了の祝福にする(続きからの復元では出さない)
     if (index === unit.steps.length - 1 && unit.steps[index].task.type === "observe") celebrate(index);
     if (!tourActive) stepHeading.current?.focus();
