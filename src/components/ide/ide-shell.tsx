@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { JournalEditor } from "@/components/journal-editor";
 import { StatementsPane } from "./statements-pane";
+import { useRovingTerms } from "./use-roving-terms";
 import { DIFF_ROW_CLASS, DiffMark, ImpactCompare } from "./impact-compare";
 import { ClassifyBoard } from "./classify-board";
 import { TweakPanel } from "./tweak-panel";
@@ -331,6 +332,8 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
   const workPane = useRef<HTMLElement>(null);
   const paneTabs = useRef<HTMLDivElement>(null);
   const rewindSlider = useRef<HTMLInputElement>(null);
+  // view: ledgerの試算と元帳も、結果ペインの科目名をTab停止1つにまとめる(Issue #1023)
+  const ledgerRoving = useRovingTerms();
   const tutorial = useTutorialState();
   const [helpOpen, setHelpOpen] = useState(false);
   // 「?」の「もっと詳しく」から開いたときに見せる話題
@@ -1721,7 +1724,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
           )}
           {unit.view === "statements" && <StatementsPane accounts={accountMap} netIncomeTerm={netIncomeTerm} balanceSheetTerm={balanceSheetTerm} incomeStatementTerm={incomeStatementTerm} balances={view.balances} diff={view.diff} company={unit.company} />}
           {unit.view === "ledger" && (
-            <div className="space-y-5 text-sm">
+            <div {...ledgerRoving} className="space-y-5 text-sm">
               <section aria-label="試算" data-tour="trial">
                 <h3 className="font-semibold mb-1">
                   試算 <span className="text-xs font-normal text-muted-foreground">{unit.company}</span>
