@@ -248,6 +248,18 @@ wrong_patterns:
   - match: { credit: [{ account: wine_voyage }] }
     misconception: venture_closed_before_end
     feedback: ワインの航海はまだ終わっていません。2樽が売れ残っているので、ワインのページの左に残った10は損ではなく途中の数字です。閉じるのは終わった胡椒の口だけで、ワインのページには書きません。
+  - match: { debit: [{ account: giovanni }] }
+    misconception: personal_account_wrong_party
+    feedback: この振替は人との貸し借りではなく、口のもうけを元手に積む仕事です。ジョヴァンニのページは彼との貸し借りだけを書く場所で、彼が胡椒の代金としてこちらに負う90は、もうけを移しても変わりません。左に書くのは、右に30が残っている胡椒(アレクサンドリア航海)のページです。
+  - match: { credit: [{ account: giovanni }] }
+    misconception: personal_account_wrong_party
+    feedback: この振替は人との貸し借りではなく、口のもうけを元手に積む仕事です。ジョヴァンニのページは彼との貸し借りだけを書く場所で、彼が胡椒の代金としてこちらに負う90は、もうけを移しても変わりません。もうけ30を移す先は元手のページで、右に30と書きます。
+  - match: { debit: [{ account: matteo }] }
+    misconception: personal_account_wrong_party
+    feedback: この振替は人との貸し借りではなく、口のもうけを元手に積む仕事です。マッテオのページは彼との貸し借りだけを書く場所で、彼が胡椒の代金としてこちらに負う90は、もうけを移しても変わりません。左に書くのは、右に30が残っている胡椒(アレクサンドリア航海)のページです。
+  - match: { credit: [{ account: matteo }] }
+    misconception: personal_account_wrong_party
+    feedback: この振替は人との貸し借りではなく、口のもうけを元手に積む仕事です。マッテオのページは彼との貸し借りだけを書く場所で、彼が胡椒の代金としてこちらに負う90は、もうけを移しても変わりません。もうけ30を移す先は元手のページで、右に30と書きます。
   - match: { unbalanced: true }
     feedback: 2つのページには同じ額を書きます。どちらも30にしましょう。
 hint: 右に残った30を左に書いて消し、同じ30を元手の右に書きます。
