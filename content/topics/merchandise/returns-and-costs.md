@@ -63,6 +63,9 @@ wrong_patterns:
   - match: { credit: [{ account: accounts_receivable }] }
     misconception: receivable_payable_confused
     feedback: 売掛金はお客さんから受け取る権利です。問屋に豆の代金50,000を後で払う義務ができたので、右は買掛金です。
+  - match: { credit: [{ account: accounts_payable, amount: 50000 }, { account: accounts_payable_other, amount: 2000 }] }
+    no_misconception: 買掛金50,000は合っていて、運賃を運送会社に現金で払ったという条件の読み落とし。金額を見ない下の未払金のパターンに拾わせない(Issue #1010)
+    feedback: 買掛金50,000は合っています。運賃2,000は運送会社に現金で払い終えたので、後で払う義務は残っていません。右の2行目は未払金ではなく現金2,000です。
   - match: { credit: [{ account: accounts_payable_other }] }
     misconception: trade_as_nontrade
     feedback: 未払金は商品以外の物を買ったときの義務です。豆は売り物の商品なので、後で払う代金50,000は買掛金です。
