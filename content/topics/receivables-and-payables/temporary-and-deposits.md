@@ -26,7 +26,7 @@ scenario:
     - { account: purchases, amount: 95000 }
     - { account: rent_expense, amount: 50000 }
     - { account: communication_expense, amount: 6000 }
-    - { account: miscellaneous_loss, amount: 1000 }
+    - { account: cash_over_and_short, amount: 1000 }
     - { account: supplies_expense, amount: 6500 }
     - { account: travel_expense, amount: 2000 }
     - { account: interest_income, amount: 2000 }
@@ -381,6 +381,6 @@ success: 立替金と仮払金は資産、預り金と仮受金は負債。ど�
 ## ふりかえり
 他人の代わりに払ったお金は立替金(資産)、他人から預かったお金は預り金(負債)。いくら何に使うかが決まっていないお金は仮払金(資産)、正体の分からない入金は仮受金(負債)。どれも、店のもうけや費用ではありません。
 
-仮払金と仮受金は、現金過不足と同じ[[temporary_account|仮勘定]]で、「分かるまで置いておく場所」です。分かった日に本来の科目へ移し、[[closing|決算]]の日には残さないようにします。違いは箱です。現金過不足は資産でも負債でもないので[[financial_statements|財務諸表]]に載せられませんが、仮払金は資産、仮受金は負債として扱います。
+仮払金と仮受金は、現金過不足と同じ[[temporary_account|仮勘定]]で、「分かるまで置いておく場所」です。分かった日に本来の科目へ移し、[[closing|決算]]の日には残さないようにします。違いは箱です。現金過不足は資産でも負債でもないので、期中は結果の[[balance_sheet|貸借対照表]]に「現金過不足(仮)」と断って載せていますが、決算の日には残せません。仮払金は資産、仮受金は負債として扱います。
 
 これで、現金・預金と債権・債務のテーマは終わりです。次は固定資産のテーマで、「買った年に全部費用にしない」考え方を学びます。
