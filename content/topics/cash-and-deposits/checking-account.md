@@ -104,6 +104,9 @@ wrong_patterns:
   - match: { liability: increase }
     misconception: issued_check_leaves_payable
     feedback: 小切手を渡した時点で、支払いは済んでいます。買掛金は「払う義務」なので、払えば増えるのではなく減ります。
+  - match: { equity: decrease, expense: none }
+    misconception: payment_reduces_capital
+    feedback: 当座預金と買掛金が同じだけ減るので、純資産は変わりません。お金が出ていっても、費用でなければ元手やもうけは減りません。
 hint: 買掛金(負債)と当座預金(資産)が同じだけ減ります。もうけは動きません。
 success: 買掛金という「払う義務」が消え、当座預金が140,000になりました。手元の現金は297,000のままです。
 ```
@@ -138,6 +141,9 @@ wrong_patterns:
   - match: { credit: [{ account: accounts_payable }] }
     misconception: issued_check_leaves_payable
     feedback: 小切手を渡した時点で、支払いは済んでいます。引き落としが後でも、代金を後で払う約束(買掛金)は残りません。右は当座預金です。
+  - match: { credit: [{ account: accounts_payable_other }] }
+    misconception: issued_check_leaves_payable
+    feedback: 小切手を渡した時点で、支払いは済んでいます。引き落としが後でも、代金を後で払う約束(未払金)は残りません。右は当座預金です。
   - match: { credit: [{ account: bank_overdraft }] }
     misconception: overdraft_is_deposit
     feedback: 小切手が落ちるのは当座預金です。当座借越は名前に「当座」と付いていても預金ではなく、残高を超えて払ったときに銀行が立て替える借金です。
@@ -174,6 +180,9 @@ wrong_patterns:
   - match: { debit: [{ account: accounts_receivable }] }
     misconception: received_check_is_receivable
     feedback: 代金はもう小切手で受け取っています。すぐ換金できるので「後で受け取る権利」ではなく、現金です。
+  - match: { debit: [{ account: bank_overdraft }] }
+    misconception: overdraft_is_deposit
+    feedback: 当座借越は預金ではなく、当座預金の残高を超えて払ったときに銀行が立て替える借金です。他人が振り出した小切手を受け取ったときは、すぐ換金できるので現金として記録します。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも30,000にしましょう。
 hint: 左に現金30,000、右に売上30,000です。
@@ -188,6 +197,9 @@ type: calc
 question: いまの当座預金の残高はいくらですか(円)
 answer: 115000
 wrong_patterns:
+  - match: 200000
+    misconception: check_reduces_deposit_at_clearing
+    feedback: 振り出した小切手2枚(60,000円と25,000円)は、まだ銀行で引き落とされていなくても、渡した日に当座預金から減らします。200,000 − 60,000 − 25,000です。
   - match: 145000
     misconception: received_check_is_checking_account
     feedback: 受け取った小切手30,000円は現金に入れました。当座預金には足しません。
