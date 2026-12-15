@@ -22,7 +22,7 @@ scenario:
     - { account: purchases, amount: 55000 }
     - { account: rent_expense, amount: 50000 }
     - { account: communication_expense, amount: 6000 }
-    - { account: miscellaneous_loss, amount: 1000 }
+    - { account: cash_over_and_short, amount: 1000 }
     - { account: supplies_expense, amount: 6500 }
     - { account: travel_expense, amount: 2000 }
     - { account: interest_income, amount: 2000 }
@@ -309,9 +309,9 @@ wrong_patterns:
   - match: 365000
     misconception: nontrade_receivable_payable_confused
     feedback: 365,000は未収入金50,000まで足した額です。未収入金は「後で受け取る権利」なので資産で、負債には入りません。
-  - match: 1303500
+  - match: 1304500
     no_misconception: 貸借対照表の右側の合計をそのまま読んだ表の読み違いで、負債の考え方の誤りではない
-    feedback: 1,303,500は結果の貸借対照表の「負債・純資産合計」で、負債に純資産(資本金など)まで足した額です。後で果たす義務である負債だけを足しましょう。
+    feedback: 1,304,500は結果の貸借対照表の「負債・純資産合計」で、負債に純資産(資本金など)まで足した額です。後で果たす義務である負債だけを足しましょう。
 hint: 借入金200,000 + 未払金80,000 + 買掛金30,000 + 前受金5,000。
 success: 負債の合計は315,000円。お金を払う義務が3種類と、商品を渡す義務が1種類並んでいます。
 ```
