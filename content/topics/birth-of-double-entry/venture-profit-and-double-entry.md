@@ -79,6 +79,9 @@ wrong_patterns:
   - match: 150
     misconception: venture_cost_as_profit
     feedback: 150はかかった額の合計です。売った額180から引きましょう。
+  - match: 330
+    misconception: venture_adds_both_sides
+    feedback: 330は左の150と右の180を足した額です。胡椒のページの左はかかった額、右は売った額で、向きが逆です。もうけは右180から左150を引いた30です。
 hint: 右の合計(売った額)から左の合計(かかった額)を引きます。運賃と関税も左です。
 success: 30ドゥカートです。航海1口が終わるたびに、その口のもうけが1つの数字で出ます。
 ```
