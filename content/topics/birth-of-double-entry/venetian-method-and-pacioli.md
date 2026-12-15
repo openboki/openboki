@@ -136,6 +136,9 @@ wrong_patterns:
   - match: 100
     misconception: venture_cost_as_profit
     feedback: 100はかかった額です。売れた130から引きましょう。
+  - match: 230
+    misconception: venture_adds_both_sides
+    feedback: 230は左100と右130を足した額です。絹のページの左はかかった額、右は売れた額で、向きが逆です。もうけは右130から左100を引いた30です。
   - match: 20
     misconception: year_profit_ignores_loss
     feedback: 20は絹のもうけ30から胡椒の損10を引いた、今年全体のもうけです。ここで聞いているのは絹の口だけのもうけなので、絹のページの右130から左100を引いた30です。胡椒の損は、あとで利益と損失のページに集めてから引きます。
