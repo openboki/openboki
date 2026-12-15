@@ -31,7 +31,8 @@ describe("商品が届く(商品以外の後払いと手付金 ステップ5)", 
   });
 
   it("どのパターンも名指ししない科目が混ざると、誤解は付けない", () => {
-    const result = gradePost(task, { debit, credit: [{ account: "loans_payable", amount: 10000 }, { account: "accounts_payable_other", amount: 30000 }] });
+    // 借入金はIssue #987でパターンに名指しされたので、どのパターンにも無い普通預金で確かめる
+    const result = gradePost(task, { debit, credit: [{ account: "bank_deposit", amount: 10000 }, { account: "accounts_payable_other", amount: 30000 }] });
     expect(result.misconception).toBeUndefined();
   });
 });
