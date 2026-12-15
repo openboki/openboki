@@ -930,6 +930,12 @@ misconceptions:
     correct: もうけは、売った額(右の合計)からかかった額(左の合計)を引いた残り。左の合計はその口に入れたお金で、もうけではない
     concepts: [venture_accounting]
     remediation: birth-of-double-entry/venture-profit-and-double-entry
+  - id: venture_adds_both_sides
+    name: かかった額と売った額を足す
+    description: 商いの1口のもうけを、ページの左(かかった額)と右(売った額)を足した額で答えている。右の行を、左と同じ向きの行として読んでいる
+    correct: 口のページの左はその口に入れたお金、右はその口から戻ってきたお金で、向きが逆。もうけは右の合計から左の合計を引いた差
+    concepts: [venture_accounting]
+    remediation: birth-of-double-entry/venture-profit-and-double-entry
   - id: venture_costs_only_price
     name: 運賃や関税を引かない
     description: 商いの1口のもうけを出すとき、売った額から買った代金は引いたが、運賃や関税のどちらか、または両方を引いていない
