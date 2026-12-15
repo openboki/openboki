@@ -38,10 +38,11 @@ describe("仮払金の精算(ステップ6)", () => {
     expect(result.feedback).not.toContain(GENERIC);
   });
 
+  // 貸方を現金にした旅費交通費20,000 / 現金20,000はsettlement_credits_cashを返す(Issue #985)ので、貸方は仮払金で確かめる
   it("全額を費用にする誤りはsettlement_full_amount_is_expenseのまま", () => {
     const result = gradePost(task, {
       debit: [{ account: "travel_expense", amount: 20000 }],
-      credit: [{ account: "cash", amount: 20000 }],
+      credit: [{ account: "suspense_payment", amount: 20000 }],
     });
     expect(result.misconception).toBe("settlement_full_amount_is_expense");
   });
