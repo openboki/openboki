@@ -137,6 +137,9 @@ wrong_patterns:
   - match: { credit: [{ account: loans_payable }] }
     misconception: sale_proceeds_as_capital_or_loan
     feedback: 売上は返す必要のないお金です。借入金ではなく売上を使います。
+  - match: { debit: [{ account: bank_deposit }] }
+    misconception: deposit_is_cash
+    feedback: 代金は現金で受け取っています。口座に振り込まれたわけではないので、左は現金にしてみましょう。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも90,000にしましょう。
 hint: 左に現金90,000、右に売上90,000です。
