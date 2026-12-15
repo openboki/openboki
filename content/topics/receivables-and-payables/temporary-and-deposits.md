@@ -246,23 +246,24 @@ answer:
     - { account: cash, amount: 2000 }
   credit: [{ account: suspense_payment, amount: 20000 }]
 wrong_patterns:
-  - match: { debit: [{ account: travel_expense, amount: 20000 }] }
-    misconception: settlement_full_amount_is_expense
-    feedback: 費用になるのは実際に使った18,000円だけです。残りの2,000円は現金として戻ります。
   - match: { swapped: true }
     misconception: outflow_on_debit
     feedback: 増えるのは旅費交通費(費用)と戻ってきた現金なので左、消す仮払金は右です。
   - match: { debit: [{ account: suspense_payment }] }
     misconception: temporary_account_not_cleared
     feedback: 仮払金は出張の前に渡したときに左に書いてあります。精算で役目を終えるので、右に書いて消します。
+  # 旅費交通費20,000 / 現金20,000は費用の額より仮払金を消していないことが中心の誤りなので、貸方の現金を先に見る(Issue #985)
+  - match: { credit: [{ account: cash }] }
+    misconception: settlement_credits_cash
+    feedback: 現金は、出張の前に渡したときにもう減らしてあります。精算で消すのは、そのとき置いた仮払金です。
+  - match: { debit: [{ account: travel_expense, amount: 20000 }] }
+    misconception: settlement_full_amount_is_expense
+    feedback: 費用になるのは実際に使った18,000円だけです。残りの2,000円は現金として戻ります。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも20,000にしましょう。
   - match: { credit: [{ account: suspense_payment, amount: 18000 }] }
     misconception: settlement_clears_only_spent
     feedback: 18,000円だけ消すと、仮払金が2,000円残ってしまいます。精算では仮払金を全額消します。戻ってきた2,000円の現金も記録しましょう。
-  - match: { credit: [{ account: cash }] }
-    misconception: settlement_credits_cash
-    feedback: 現金は、出張の前に渡したときにもう減らしてあります。精算で消すのは、そのとき置いた仮払金です。
   - match: { debit: [{ account: bank_deposit }] }
     misconception: deposit_is_cash
     feedback: 残りの2,000円は店主から現金で返ってきました。普通預金には入っていないので、左で増やすのは現金です。
