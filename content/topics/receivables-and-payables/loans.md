@@ -22,7 +22,7 @@ scenario:
     - { account: purchases, amount: 55000 }
     - { account: rent_expense, amount: 50000 }
     - { account: communication_expense, amount: 6000 }
-    - { account: miscellaneous_loss, amount: 1000 }
+    - { account: cash_over_and_short, amount: 1000 }
     - { account: supplies_expense, amount: 6500 }
     - { account: travel_expense, amount: 2000 }
 ---

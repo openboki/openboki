@@ -69,6 +69,9 @@ wrong_patterns:
   - match: { debit: [{ account: suspense_payment }] }
     misconception: petty_cash_as_suspense
     feedback: 細かい支払いのために決まった金額を渡し、使い道の報告を受けて補給するお金は小口現金です。仮払金は、出張の旅費のように使い道や金額がまだ決まっていないお金を置く科目で、あとの単元で扱います。
+  - match: { debit: [{ account: advance_payment }] }
+    misconception: petty_cash_as_advance_payment
+    feedback: 「前渡し」と言っても、細かい支払いのために決まった金額を担当者に渡し、使い道の報告を受けて補給するお金は小口現金です。前払金は、商品を受け取る前に払う手付金を置く科目で、あとの単元で扱います。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも30,000にしましょう。
 hint: 左に小口現金30,000、右に当座預金30,000です。
@@ -116,6 +119,9 @@ wrong_patterns:
   - match: { credit: [{ account: suspense_payment }] }
     misconception: petty_cash_as_suspense
     feedback: ステップ2で担当者に渡して増やしたのは小口現金なので、支払いの報告で減らすのも小口現金です。仮払金は、出張の旅費のように使い道や金額がまだ決まっていないお金を置く科目で、あとの単元で扱います。
+  - match: { credit: [{ account: advance_payment }] }
+    misconception: petty_cash_as_advance_payment
+    feedback: ステップ2で担当者に前渡しして増やしたのは小口現金なので、支払いの報告で減らすのも小口現金です。前払金は、商品を受け取る前に払う手付金を置く科目で、あとの単元で扱います。
   - match: { debit: [{ account: miscellaneous_loss }] }
     misconception: reported_payments_as_miscellaneous_loss
     feedback: 雑損は、原因が分からないまま減った現金の不足などに使う科目です。担当者から切手代、文房具代、電車代と使い道の報告があるので、通信費・消耗品費・旅費交通費に分けて記録します。
