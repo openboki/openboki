@@ -184,7 +184,8 @@ export function TutorialTour({
       ) : (
         <div className="absolute inset-0 bg-foreground/30" />
       )}
-      <div ref={card} data-tour-card tabIndex={-1} role="group" aria-labelledby="tutorial-tour-title" aria-describedby="tutorial-tour-body" className="pointer-events-auto absolute w-80 max-w-[calc(100vw-2rem)] rounded-lg border bg-background p-4 shadow-lg text-sm space-y-2 focus:outline-none" style={cardStyle}>
+      {/* 「使い方」や「?」と同じくEscで閉じる(Issue #1042)。ツアーは非モーダルで案内先の入力欄にもEscの用途があるので、カードの中だけで拾う */}
+      <div ref={card} data-tour-card tabIndex={-1} role="group" onKeyDown={(e) => e.key === "Escape" && skip()} aria-labelledby="tutorial-tour-title" aria-describedby="tutorial-tour-body" className="pointer-events-auto absolute w-80 max-w-[calc(100vw-2rem)] rounded-lg border bg-background p-4 shadow-lg text-sm space-y-2 focus:outline-none" style={cardStyle}>
         <div className="flex items-center justify-between text-xs text-muted-foreground">
           <span>
             チュートリアル{index + 1} / {STEPS.length}
