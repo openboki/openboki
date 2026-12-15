@@ -285,14 +285,17 @@ accounts: [loans_receivable, loans_payable, interest_income, interest_expense]
 misconceptions:
   interest_income:
     asset: interest_income_as_cash
+    expense: interest_income_expense_confused
   loans_receivable:
     liability: lender_borrower_confused
+    expense: lending_is_expense
   loans_payable:
     expense: repayment_is_expense
     asset: lender_borrower_confused
   interest_expense:
     liability: expense_as_liability
     asset: expense_as_asset
+    revenue: interest_income_expense_confused
 hint: 貸付金は資産、借入金は負債、受取利息は収益、支払利息は費用です。
 success: 元本は資産か負債、利息は収益か費用。お金の貸し借りは、この2組で記録します。
 ```
