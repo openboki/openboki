@@ -65,3 +65,12 @@ gcloud auth application-default login \
 ```
 
 APIの割り当てはGoogle Cloudのプロジェクト`openboki`で数える(Search Console APIを有効にしてある。別のプロジェクトなら`GSC_PROJECT`で渡す)。サービスアカウントは使わない。2026年12月の時点で、新しく作ったサービスアカウントはSearch Consoleの「ユーザーを追加」で「メールアドレスが見つかりませんでした」と断られる。
+
+## Umamiの数字を読む
+`make umami`は、VPSのUmamiのデータベースをSSH越しに読み、直近28日の訪問者数、日別の推移、参照元、ページ、国を表にする(ADR 0011)。期間は`UMAMI_DAYS=90`で変える。読み取りだけを行い、日付は日本時間で区切る。
+
+VPSに`ubuntu`でSSHできることが前提になる(`docs/vps-setup.md`)。接続先は既定で`ubuntu@openboki.org`、別の名前で入るときは`UMAMI_SSH`で渡す。
+
+告知のリンクには`https://openboki.org/?utm_source=zenn`のように`utm_source`を付ける。参照元の表は`utm_source`を優先して数えるので、どこから何人来たかを分けて見られる。アプリ内のブラウザなどリファラーが付かない訪問も、これで見分けられる。
+
+訪問者にはJavaScriptを実行するボットが混じる。海外のデータセンターから来てトップページを1回開くだけの訪問が多いので、「うち日本」の列を合わせて見る。
