@@ -164,7 +164,7 @@ wrong_patterns:
     misconception: no_cost_allocation
     feedback: 全額ではなく、6年に分けた1年分の100,000だけを費用にします。
   - match: { debit: [{ account: equipment }] }
-    misconception: direct_writeoff_vs_contra
+    misconception: expense_as_asset
     feedback: 左に備品を書くと、マシンの金額が増えてしまいます。使った1年分は費用なので、左には減価償却費を書きましょう。
   - match: { credit: [{ account: accounts_payable_other }] }
     misconception: expense_as_liability
@@ -279,7 +279,7 @@ wrong_patterns:
     misconception: accumulated_as_annual_expense
     feedback: 200,000は2年目の決算を終えた後の備品減価償却累計額の残高で、1年目の100,000と2年目の100,000を合わせた金額です。今年の費用になるのは2年目に使った1年分の100,000だけなので、左の減価償却費も右に積む金額も100,000です。1年目の100,000にこの100,000が積まれて、累計額が200,000に育ちます。
   - match: { debit: [{ account: equipment }] }
-    misconception: direct_writeoff_vs_contra
+    misconception: expense_as_asset
     feedback: 左に備品を書くと、マシンの金額が増えてしまいます。使った1年分は費用なので、左には減価償却費を書きましょう。
   - match: { credit: [{ account: accounts_payable_other }] }
     misconception: expense_as_liability
