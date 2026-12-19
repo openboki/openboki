@@ -16,8 +16,13 @@ function post(wrong_patterns: unknown[], answer = { debit: [line("purchases")], 
 const deposit = { match: { credit: [{ account: "bank_deposit" }] }, misconception: "deposit_is_cash", feedback: "普通預金ではなく現金です。" };
 
 describe("coverageFindings", () => {
-  it("同じ課題の取り違えを貸借逆にした形が汎用文に落ちると挙げる", () => {
-    const fs = coverageFindings([unit("a/one", [post([deposit])])], accountsOf);
+  it("同じ課題の取り違えを貸借逆にした形は、採点が合成して説明するので挙げない(Issue #1125)", () => {
+    expect(coverageFindings([unit("a/one", [post([deposit])])], accountsOf)).toEqual([]);
+  });
+
+  it("金額つきのパターンは貸借逆にした形に当たらないので、汎用文に落ちると挙げる", () => {
+    const halved = { ...deposit, match: { credit: [{ account: "bank_deposit", amount: 500 }] } };
+    const fs = coverageFindings([unit("a/one", [post([halved])])], accountsOf);
     expect(fs).toMatchObject([{ unit: "a/one", step: 1, scope: "task", expected: "deposit_is_cash" }]);
   });
 
