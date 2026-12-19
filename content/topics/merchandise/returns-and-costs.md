@@ -57,6 +57,18 @@ wrong_patterns:
   - match: { debit: [{ account: shipping_expense }] }
     misconception: incidental_cost_separate
     feedback: この取引の運賃はお店が負担するので、豆の値段の一部です。発送費ではなく、仕入に含めて52,000にしましょう。
+  - match: { debit: [{ account: travel_expense }] }
+    misconception: incidental_cost_separate
+    feedback: この取引の運賃はお店が負担するので、豆の値段の一部です。別の費用に分けず、仕入に含めて52,000にしましょう。
+  - match: { debit: [{ account: communication_expense }] }
+    misconception: incidental_cost_separate
+    feedback: この取引の運賃はお店が負担するので、豆の値段の一部です。別の費用に分けず、仕入に含めて52,000にしましょう。
+  - match: { debit: [{ account: miscellaneous_loss }] }
+    misconception: incidental_cost_separate
+    feedback: この取引の運賃はお店が負担するので、豆の値段の一部です。別の費用に分けず、仕入に含めて52,000にしましょう。
+  - match: { debit: [{ account: supplies_expense }] }
+    misconception: incidental_cost_separate
+    feedback: この取引の運賃はお店が負担するので、豆の値段の一部です。別の費用に分けず、仕入に含めて52,000にしましょう。
   - match: { debit: [{ account: advances_paid }] }
     misconception: own_shipping_as_advance
     feedback: 立替金は、相手が負担する運賃を代わりに払い、後で返してもらうときの科目です。この取引の運賃2,000はお店が負担するので返ってこず、豆の値段の一部として仕入に含めます。仕入は52,000です。
