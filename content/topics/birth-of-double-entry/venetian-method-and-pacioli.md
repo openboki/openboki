@@ -121,7 +121,7 @@ entries:
 
 ## 絹の口のもうけ
 ```illustration
-coin-pouch
+ledger
 ```
 絹のページは左100、右130です。この口のもうけはいくらでしょう。
 
