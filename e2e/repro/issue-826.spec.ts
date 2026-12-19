@@ -34,8 +34,8 @@ test("振り替えのステップの本文が、資産の増減を仮に資産�
   await work(page).getByRole("button", { name: "確認する" }).click();
   await next(page);
 
-  // ステップ5: 雑損への振り替え。資産 −1,000の読み方を本文と成功文で断る
-  await expect(guide(page).getByText("記帳のあとに出る資産 −1,000も通信費のときと同じで")).toBeVisible();
+  // ステップ5: 雑損への振り替え。資産の減りの読み方を本文と成功文で断る(本文の金額は#982で伏せた)
+  await expect(guide(page).getByText("記帳のあとに出る資産の減りも通信費のときと同じで")).toBeVisible();
   await post(page, "雑損", "現金過不足", 1000);
   await expect(page.getByRole("status").getByText("資産 −1,000は、仮に資産の側で数えていた現金過不足が消えた分で")).toBeVisible();
   await next(page);
