@@ -158,7 +158,7 @@ export function AccountCombobox({ accounts, value, onChange, onCompositionChange
                     id={optionId(account.id)}
                     role="option"
                     aria-selected={account === activeOption}
-                    className={`flex cursor-pointer touch-manipulation items-baseline gap-2 rounded-r-sm border-l-2 px-2 py-1.5 ${s.border} ${account === activeOption ? "bg-accent" : ""}`}
+                    className={`flex cursor-pointer touch-manipulation items-baseline gap-2 rounded-r-sm border-l-2 px-2 py-1.5 ${s.border} ${account === activeOption ? "bg-accent ring-2 ring-inset ring-ring" : ""}`}
                     onMouseMove={() => setActive(options.indexOf(account))}
                     onClick={() => select(account)}
                   >

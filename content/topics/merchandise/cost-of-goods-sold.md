@@ -99,6 +99,12 @@ wrong_patterns:
   - match: { debit: [{ account: purchases, amount: 22000 }] }
     misconception: beginning_inventory_forgotten
     feedback: 22,000は期末の売れ残りです。仕入へ移すのは、1年目から持ち越した期首の商品15,000です。
+  - match: { debit: [{ account: purchases, amount: 125000 }] }
+    no_misconception: 売上原価と期首の商品の金額の取り違えで、振替の向きの誤りではない
+    feedback: 125,000は売れた分の仕入値(売上原価)で、2本の仕訳が終わったあとに仕入に残る金額です。1本目で仕入に入れるのは、期首の商品15,000です。
+  - match: { debit: [{ account: purchases, amount: 147000 }] }
+    no_misconception: 振替のあとの仕入の合計を振替の金額にした取り違えで、考え方の誤りではない
+    feedback: 147,000は、この仕訳のあとに仕入の列に集まる合計(期首の商品15,000 + この期の仕入132,000)です。繰越商品にあるのは期首の商品15,000なので、移すのはその金額です。
   - match: { credit: [{ account: sales }] }
     misconception: inventory_transfer_as_transaction
     feedback: 売ったわけではありません。期首の商品を仕入の列に入れるだけです。
@@ -150,6 +156,9 @@ wrong_patterns:
   - match: { debit: [{ account: merchandise_inventory, amount: 125000 }] }
     no_misconception: 売上原価と売れ残りの金額の取り違えで、振替の向きの誤りではない
     feedback: 125,000は売れた分の仕入値(売上原価)で、費用のまま仕入に残します。繰越商品へ移すのは売れ残り22,000です。
+  - match: { debit: [{ account: merchandise_inventory, amount: 147000 }] }
+    misconception: inventory_add_subtract_confused
+    feedback: 147,000は期首の商品15,000とこの期の仕入132,000を合わせた、売れる可能性があった商品の全部です。その中には売れた分125,000も入っています。繰越商品へ戻すのは、いま棚に残っている売れ残り22,000だけです。
   - match: { credit: [{ account: sales }] }
     misconception: inventory_transfer_as_transaction
     feedback: 売ったわけではありません。売れ残りを仕入の列から取り出すだけなので、売上は動きません。
