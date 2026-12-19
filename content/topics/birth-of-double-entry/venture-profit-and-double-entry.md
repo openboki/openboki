@@ -131,6 +131,9 @@ wrong_patterns:
   - match: { debit: [{ account: cash }] }
     misconception: credit_sale_as_cash_receipt
     feedback: 代金はまだ受け取っていません。いま増えたのは、ジョヴァンニがこちらに負う分です。
+  - match: { credit: [{ account: cash }] }
+    misconception: cash_fills_missing_side
+    feedback: 右に現金を書くと、現金のページから60が出ていったことになります。後払いで売ったので、この取引で現金は動いていません。ジョヴァンニの左の60は彼がこちらに負う分で、右に書くのは売った胡椒(アレクサンドリア航海)のページです。
   - match: { debit: [{ account: matteo }] }
     misconception: personal_account_wrong_party
     feedback: 胡椒を売った相手はジョヴァンニです。マッテオのページは彼との貸し借りだけを書く場所なので、左はジョヴァンニのページにします。
@@ -202,6 +205,12 @@ wrong_patterns:
   - match: { credit: [{ account: owner_capital }] }
     misconception: venture_sales_as_profit
     feedback: 売った50はそのままもうけではないので、元手には書きません。写し忘れたのは、売った側の右に書くワイン(クレタ航海)の50です。もうけは航海が終わってから、売った額からかかった額を引いた残りを元手へ移します。
+  - match: { credit: [{ account: matteo }] }
+    misconception: personal_account_wrong_party
+    feedback: ワインを売った相手はジョヴァンニで、マッテオのページは彼との貸し借りだけを書く場所です。この行でマッテオとの貸し借りは動いていません。写し忘れたのは、売った側の右に書くワイン(クレタ航海)の50です。
+  - match: { debit: [{ account: matteo }] }
+    misconception: personal_account_wrong_party
+    feedback: ワインを売った相手はジョヴァンニで、この行はもともと彼の左に50があります。マッテオのページは彼との貸し借りだけを書く場所なので、左はジョヴァンニのままにして、足りない右にワイン(クレタ航海)の50を書き足します。
 hint: 左右の差はいくつでしょう。その額が片側にしか無い行を探します。
 success: 見つけました。ジョヴァンニの左に50を書いたのに、ワインのページの右が空でした。右に50を足すと、試算の左右がそろいます。
 ```
