@@ -9,7 +9,7 @@ test("「次へ →」「← 前へ」をEnterで押すと、新しいステッ�
 
   await next.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await expect(next).toHaveAttribute("aria-disabled", "true");
   await expect(next).not.toBeFocused();
   await expect(heading).toBeFocused();
@@ -24,7 +24,7 @@ test("「次へ →」「← 前へ」をEnterで押すと、新しいステッ�
 
   await page.getByRole("button", { name: "← 前へ" }).focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByText("ステップ1 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ1 / 11")).toBeVisible();
   await expect(heading).toHaveText(firstTitle ?? "");
   await expect(heading).toBeFocused();
 });

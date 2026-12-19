@@ -31,7 +31,7 @@ const completeUnit = async (page: Page, context: BrowserContext) => {
   await page.getByRole("button", { name: "次へ →" }).click();
   await saved;
   const userId = await userIdOf(context);
-  db(`update unit_progress set status='completed', step=9 where user_id='${userId}' and unit_id='${UNIT}'`);
+  db(`update unit_progress set status='completed', step=10 where user_id='${userId}' and unit_id='${UNIT}'`);
   return userId;
 };
 

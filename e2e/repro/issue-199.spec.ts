@@ -6,7 +6,7 @@ test("不一致のまま「記帳する」を押せるpostステップで、「�
   await page.goto("/units/bookkeeping-basics/five-elements");
   await page.getByRole("dialog", { name: "チュートリアル" }).getByRole("button", { name: "スキップ" }).click({ timeout: 5000 }).catch(() => {});
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await work.getByLabel("借方の科目1").fill("現金");
   await work.getByLabel("借方の金額1").fill("1000000");
   await work.getByLabel("貸方の科目1").fill("資本金");

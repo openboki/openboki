@@ -22,7 +22,7 @@ test("範囲外の保存stepでも、進めたあとのreloadで「続きから�
 
   const token = (await context.cookies()).filter((c) => c.name.includes("auth-token")).sort((a, b) => (a.name < b.name ? -1 : 1)).map((c) => c.value).join("");
   const userId = JSON.parse(Buffer.from(decodeURIComponent(token).replace(/^base64-/, ""), "base64url").toString()).user.id;
-  db(`update unit_progress set step=10 where user_id='${userId}' and unit_id='${UNIT}'`);
+  db(`update unit_progress set step=11 where user_id='${userId}' and unit_id='${UNIT}'`);
 
   await page.evaluate(() => sessionStorage.clear());
 
@@ -38,7 +38,7 @@ test("範囲外の保存stepでも、進めたあとのreloadで「続きから�
   const advanced = page.waitForResponse((r) => r.url().includes("/rest/v1/unit_progress") && r.request().method() === "POST");
   await page.getByRole("button", { name: "次へ →" }).click();
   await advanced;
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
 
   await page.evaluate(() => sessionStorage.clear());
 

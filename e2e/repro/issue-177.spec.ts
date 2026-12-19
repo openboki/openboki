@@ -15,7 +15,7 @@ async function openStepThree(page: Page) {
   await page.getByRole("button", { name: "記帳する" }).click();
   await expect(page.getByRole("status")).toContainText("できました");
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
 }
 
 async function showHintTarget(page: Page) {

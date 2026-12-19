@@ -9,7 +9,7 @@ test("「記帳する」「予想して記帳する」を連打しても仕訳�
   });
   await page.goto("/units/bookkeeping-basics/five-elements");
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   const work = page.getByRole("region", { name: "ワークスペース" });
   await work.getByLabel("借方の科目1").fill("現金");
   await work.getByLabel("借方の金額1").fill("1000000");
@@ -22,7 +22,7 @@ test("「記帳する」「予想して記帳する」を連打しても仕訳�
   await expect.poll(() => inserts.length).toBe(1);
 
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   for (const el of ["資産"]) await work.getByLabel(`${el}の予想`, { exact: true }).selectOption("none");
   await work.getByRole("button", { name: "予想して記帳する" }).evaluate((b: HTMLButtonElement) => { b.click(); b.click(); b.click(); });
   await expect(page.getByRole("button", { name: "予想して記帳する" })).toHaveCount(0);

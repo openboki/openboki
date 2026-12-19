@@ -62,7 +62,7 @@ test("形の違う保存値のpredictを「続きから」で再開すると、�
   await expect.poll(() => sql(`select correct from public.attempts where user_id='${userId}' and exercise_id='bookkeeping-basics/five-elements#2'`)).toBe("t");
 
   await breakAndResume(page, userId, "bookkeeping-basics/five-elements#2", `{}`);
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   await expect(work(page).getByLabel("資産の予想", { exact: true })).toHaveValue("none");
   await expect(page.getByText("もう一歩")).toHaveCount(0);
 });

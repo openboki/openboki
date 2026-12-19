@@ -18,6 +18,6 @@ test("tutorial-stateのseenが配列でなくても、課題の初出案内が�
   await page.getByRole("button", { name: /^記帳する$/ }).click();
   await expect(page.getByRole("status").filter({ hasText: "できました" })).toBeVisible();
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   expect(errors).toEqual([]);
 });

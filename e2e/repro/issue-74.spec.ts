@@ -14,6 +14,6 @@ test("フッターのリンクから/privacyが開き、必要な見出しがあ
 
 test("会計IDEにはフッターを出さない(固定バーが入力欄に重ならないように)", async ({ page }) => {
   await page.goto("/units/bookkeeping-basics/five-elements");
-  await expect(page.getByText("ステップ1 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ1 / 11")).toBeVisible();
   await expect(page.getByRole("contentinfo")).toHaveCount(0);
 });

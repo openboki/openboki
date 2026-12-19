@@ -1,7 +1,7 @@
 ---
 id: merchandise/credit-transactions
 title: 掛けで売る、掛けで買う
-summary: カフェ3か月目、近所の会社への納品と問屋からの仕入を「代金は後で」の掛け取引で記帳しながら、売掛金と買掛金の正体を身につける
+summary: 掛売り・掛買い(掛け取引)は、商品を先に渡し、代金を後で受け払いする取引。カフェ3か月目の納品と仕入を記帳しながら、売掛金と買掛金の正体を身につける
 level: 1
 order: 2
 introduces: [credit_transaction, accounts_receivable, accounts_payable]

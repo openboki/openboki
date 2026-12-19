@@ -16,7 +16,7 @@ const userIdOf = async (context: BrowserContext) => {
 
 const progressOf = (userId: string) => db(`select status, step, reset_at is not null from unit_progress where user_id='${userId}' and unit_id='${UNIT}'`);
 
-// issue-528.spec.tsと同じ: ステップ2を解いて進捗を作り、最後(index 9)まで終えた学習者にする
+// issue-528.spec.tsと同じ: ステップ2を解いて進捗を作り、最後(index 10)まで終えた学習者にする
 const completeUnit = async (page: Page, context: BrowserContext) => {
   await page.addInitScript(() => localStorage.setItem("tutorial-state", JSON.stringify({ status: "done", enabled: true })));
   await page.goto(`/units/${UNIT}`);
@@ -32,7 +32,7 @@ const completeUnit = async (page: Page, context: BrowserContext) => {
   await page.getByRole("button", { name: "次へ →" }).click();
   await saved;
   const userId = await userIdOf(context);
-  db(`update unit_progress set status='completed', step=9 where user_id='${userId}' and unit_id='${UNIT}'`);
+  db(`update unit_progress set status='completed', step=10 where user_id='${userId}' and unit_id='${UNIT}'`);
   return userId;
 };
 
@@ -40,7 +40,7 @@ const openLastStep = async (context: BrowserContext) => {
   const a = await context.newPage();
   await a.goto(`/units/${UNIT}`);
   await a.getByRole("button", { name: "最後のステップを見る" }).click();
-  await expect(a.getByText("ステップ10 / 10")).toBeVisible();
+  await expect(a.getByText("ステップ11 / 11")).toBeVisible();
   return a;
 };
 
@@ -49,9 +49,9 @@ const expectNotWrittenBack = async (a: Page, userId: string) => {
   const loaded = a.waitForResponse((r) => r.url().includes("/rest/v1/unit_progress") && r.request().method() === "GET");
   await a.goBack();
   await loaded;
-  await expect(a.getByText("ステップ1 / 10")).toBeVisible();
+  await expect(a.getByText("ステップ1 / 11")).toBeVisible();
   await a.waitForTimeout(500);
-  await expect(a.getByText("ステップ10 / 10")).toHaveCount(0);
+  await expect(a.getByText("ステップ11 / 11")).toHaveCount(0);
   if (await a.getByRole("button", { name: "← 前へ" }).isVisible()) {
     await a.getByRole("button", { name: "← 前へ" }).click();
     await a.getByRole("button", { name: "次へ →" }).click();
@@ -60,9 +60,9 @@ const expectNotWrittenBack = async (a: Page, userId: string) => {
   expect(progressOf(userId)).toEqual([["started", "0", "t"]]);
   // 捨てた控えを読み込み直しで戻さない
   await a.reload();
-  await expect(a.getByText("ステップ1 / 10")).toBeVisible();
+  await expect(a.getByText("ステップ1 / 11")).toBeVisible();
   await a.waitForTimeout(500);
-  await expect(a.getByText("ステップ10 / 10")).toHaveCount(0);
+  await expect(a.getByText("ステップ11 / 11")).toHaveCount(0);
 };
 
 test("単元を離れているあいだに別のタブで未完了に戻すと、戻ったタブは完了の控えを戻さず、完了も書き戻さない", async ({ page, context }) => {

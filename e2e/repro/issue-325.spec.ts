@@ -18,7 +18,7 @@ test("Cookieが消えた後の最初の回答で、新しいゲストにもい�
   const saved = page.waitForResponse((r) => r.request().method() === "POST" && r.url().includes("/rest/v1/unit_progress"));
   await page.getByRole("button", { name: "次へ →" }).click();
   await saved;
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
 
   await context.clearCookies();
   // ステップ3(predict): 備品と現金が入れ替わるだけなので、5つとも変わらない

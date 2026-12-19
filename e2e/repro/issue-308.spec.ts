@@ -28,7 +28,7 @@ for (const broken of [`{"asset":"none"}`, `[]`, `{"debit":"x","credit":null}`]) 
     await page.evaluate(() => sessionStorage.clear());
     await page.reload();
     await page.getByRole("button", { name: "続きから" }).click();
-    await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+    await expect(page.getByText("ステップ2 / 11")).toBeVisible();
     await expect(page.getByRole("button", { name: "次へ →" })).not.toHaveAttribute("aria-disabled", "true");
     await expect(work.getByLabel("借方の科目1")).toHaveValue("現金");
     await expect(work.getByLabel("借方の金額1")).toHaveValue(/1,?000,?000/);

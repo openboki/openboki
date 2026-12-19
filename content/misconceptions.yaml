@@ -744,6 +744,12 @@ misconceptions:
     correct: 商品が届いたら前払金は貸方に書いて消す。買掛金にするのは手付金を差し引いた残りだけ。全額にすると払った分まで負債に載る
     concepts: [advance_payment_receipt, liability]
     remediation: receivables-and-payables/other-receivables-and-payables
+  - id: advance_received_not_cleared_on_delivery
+    name: 前受金を消さずに売掛金を全額にする
+    description: 商品を渡したときに預かっていた手付金を差し引かず、代金の全額を売掛金にして、前受金を負債に残したままにしてしまう
+    correct: 商品を渡したら前受金は借方に書いて消す。売掛金にするのは手付金を差し引いた残りだけ。全額にすると受け取った分まで権利に載る
+    concepts: [advance_payment_receipt, liability]
+    remediation: receivables-and-payables/other-receivables-and-payables
   - id: advance_received_is_revenue
     name: 手付金を受け取ったら売上
     description: 商品を渡す前に受け取った手付金を、その時点で売上(収益)にしてしまう
@@ -1032,3 +1038,33 @@ misconceptions:
     correct: 手形を振り出した側は、満期日に払う義務を負うので支払手形(負債)。手形を受け取った側は、満期日に受け取る権利を持つので受取手形(資産)
     concepts: [promissory_note]
     remediation: receivables-and-payables/promissory-notes
+  - id: e_record_as_note
+    name: 電子の記録も手形の科目で書く
+    description: 記録機関の帳簿に記録した約束を、紙の手形と同じ受取手形・支払手形で書いたり、紙の手形を電子記録債権・電子記録債務で書いたりする
+    correct: 紙の手形で負った義務と持った権利は支払手形・受取手形、記録機関の帳簿に記録した約束は電子記録債務・電子記録債権で書く。約束の中身は同じでも、形が違うので科目を分ける
+    concepts: [electronically_recorded_claim, promissory_note]
+    remediation: receivables-and-payables/electronic-records
+  - id: e_record_as_trade_account
+    name: 発生記録のあとも売掛金・買掛金のまま
+    description: 発生記録がされたあとも売掛金・買掛金を残したままにしたり、口約束の掛けを電子記録債権・電子記録債務で書いたりする
+    correct: 発生記録がされた日に、買掛金は電子記録債務へ、売掛金は電子記録債権へ書き換える。支払期日に消すのは、書き換えた後の電子記録債務・電子記録債権
+    concepts: [electronically_recorded_claim, issuance_record, credit_transaction]
+    remediation: receivables-and-payables/electronic-records
+  - id: e_record_moves_money_at_recording
+    name: 発生記録の日にお金が動く
+    description: 発生記録がされた日に、預金や現金を減らしたり増やしたりしてしまう
+    correct: 発生記録は約束を記録するだけで、お金は動かない。払う側の口座から受け取る側の口座へお金が動くのは、記録した支払期日
+    concepts: [issuance_record, electronically_recorded_claim]
+    remediation: receivables-and-payables/electronic-records
+  - id: e_record_is_new_claim
+    name: 発生記録で権利や義務が新しく増える
+    description: 発生記録がされると、売掛金・買掛金とは別に権利や義務が増えると考え、資産や負債を二重に数えたり、売上をもう一度立てたりする
+    correct: 発生記録は掛けの約束を置き換えるだけ。売掛金が電子記録債権に、買掛金が電子記録債務に変わり、資産や負債の合計も売上も変わらない
+    concepts: [issuance_record, electronically_recorded_claim]
+    remediation: receivables-and-payables/electronic-records
+  - id: e_record_receivable_payable_confused
+    name: 電子記録債権と電子記録債務の取り違え
+    description: 払う側なのに電子記録債権、受け取る側なのに電子記録債務と書いてしまう
+    correct: 支払期日に払う義務を負う側は電子記録債務(負債)、支払期日に受け取る権利を持つ側は電子記録債権(資産)
+    concepts: [electronically_recorded_claim]
+    remediation: receivables-and-payables/electronic-records

@@ -15,12 +15,12 @@ async function post(page: import("@playwright/test").Page) {
 test("前へで戻っても仕訳は二重にならない", async ({ page }) => {
   await page.goto("/units/bookkeeping-basics/five-elements");
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await post(page);
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   await page.getByRole("button", { name: "← 前へ" }).click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   const work = page.getByRole("region", { name: "ワークスペース" });
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await expect(work.getByRole("button", { name: "記帳する" })).toHaveCount(0);

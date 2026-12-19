@@ -51,6 +51,14 @@ accounts:
     why: 満期日にお金を受け取る権利であり、将来お金に変わる財産だからです。満期日まではお金に換えられないので、現金ではありません。
     example: 商品を6万円で売り、代金として相手が振り出した約束手形を受け取ったときの6万円。
     concepts: [asset, promissory_note]
+  - id: electronic_receivable
+    name: 電子記録債権
+    reading: [でんしきろくさいけん]
+    short: 記録機関の帳簿に記録された、支払期日にお金を受け取る権利
+    element: asset
+    why: 支払期日にお金を受け取る権利であり、将来お金に変わる財産だからです。発生記録がされただけでは、お金はまだ入っていません。
+    example: 売掛金8万円について発生記録がされ、通知を受けたときの8万円。
+    concepts: [asset, electronically_recorded_claim]
   - id: accounts_receivable
     name: 売掛金
     aliases: [売り掛け金]
@@ -196,6 +204,14 @@ accounts:
     why: 満期日に当座預金から払わなければならない義務だからです。手形を渡した日には、お金はまだ減っていません。
     example: 買掛金3万円の支払いとして約束手形を振り出したときの3万円。
     concepts: [liability, promissory_note]
+  - id: electronic_payable
+    name: 電子記録債務
+    reading: [でんしきろくさいむ]
+    short: 記録機関の帳簿に記録された、支払期日にお金を払う義務
+    element: liability
+    why: 支払期日に口座から払わなければならない義務だからです。発生記録がされた日には、お金はまだ減っていません。
+    example: 買掛金4万5,000円について発生記録を頼み、記録されたときの4万5,000円。
+    concepts: [liability, electronically_recorded_claim]
   - id: accounts_payable
     name: 買掛金
     aliases: [買い掛け金]

@@ -11,7 +11,7 @@ test("predictのステップの「使い方」に「2回間違えると答えを
   await work.getByLabel("貸方の金額1").fill("1000000");
   await work.getByRole("button", { name: "記帳する" }).click();
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
 
   await page.getByRole("button", { name: "使い方" }).first().click();
   const help = page.getByRole("dialog", { name: "会計IDEの使い方" });

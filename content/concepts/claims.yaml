@@ -124,3 +124,21 @@ concepts:
     requires: [promissory_note]
     related: []
     contrasts: []
+  - id: electronically_recorded_claim
+    name: 電子記録債権・債務
+    reading: [でんしきろくさいけん, でんしきろくさいむ]
+    short: 「いくらを、いつ払うか」の約束を、紙の手形の代わりに記録機関の帳簿に記録して生まれる権利と義務
+    summary: 紙を渡す代わりに、電子債権記録機関(記録機関)の帳簿に約束を記録する。記録された時に、受け取る側には電子記録債権(資産)、払う側には電子記録債務(負債)が生まれる。掛けの約束を置き換えるだけなので、資産や負債の合計は変わらない。お金が動くのは支払期日で、払う側の口座から受け取る側の口座へ自動で払われる。
+    example: 買掛金45,000円について発生記録がされると、買掛金が消えて電子記録債務45,000円が残る。支払期日に当座預金から引き落とされ、電子記録債務が消える。
+    requires: [credit_transaction, promissory_note]
+    related: [issuance_record]
+    contrasts: [promissory_note]
+  - id: issuance_record
+    name: 発生記録
+    reading: [はっせいきろく]
+    short: 「いくらを、いつ払うか」の約束を、記録機関の帳簿に記録すること。記録された時に権利と義務が生まれる
+    summary: 電子記録債権・債務は、発生記録がされた時に生まれる。紙の手形を振り出して渡すことにあたるが、渡す物は無い。受け取る側は、何も受け取っていなくても、記録されたという通知を受けた日に売掛金を電子記録債権へ書き換える。
+    example: 得意先が売掛金80,000円について発生記録を頼み、店に通知が届く。店は売掛金80,000円を消して、電子記録債権80,000円を書く。
+    requires: [electronically_recorded_claim]
+    related: []
+    contrasts: []

@@ -17,7 +17,7 @@ test("「次へ →」で進むと祝福の札が消え、次の正解でも札�
   await expect(card).toHaveCount(1);
 
   await next.click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   await expect(card).toHaveCount(0, { timeout: 500 });
 
   for (const n of ["資産"]) await page.getByLabel(`${n}の予想`, { exact: true }).selectOption({ label: "変わらない" });

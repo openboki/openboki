@@ -13,7 +13,7 @@ test("予想を選ぶまでは記帳できない理由が出て、選ぶと消�
   await work.getByRole("button", { name: "記帳する" }).click();
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await next.click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
 
   const predict = work.getByRole("button", { name: "予想して記帳する" });
   const hint = work.getByText("予想を選ぶと記帳できます。動かないと思うなら「変わらない」を選びます。");
