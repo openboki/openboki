@@ -1,0 +1,94 @@
+name: 単元の設計書
+description: 新しい単元を書く前に、範囲・ステップ・誤答を決める。承認されてから本文を書く
+title: "単元「」の設計書(テーマ本目)"
+labels: ["type:content", "ready-for-human"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        単元は「設計書の承認 → 執筆 → 最終PRの承認」の順で作ります。手順は`.claude/skills/write-unit/SKILL.md`、構造は`docs/content-model.md`です。
+        見本は #1141(単元「約束を紙にする」)。試験固有の情報(範囲、出題形式、配点)は書きません(ADR 0002)。
+  - type: textarea
+    id: position
+    attributes:
+      label: 1. 位置づけ
+      description: 単元ID、題名の案、テーマと順番(order)、深さ(level)、kind、前提の単元(requires)、入れる学習パス。扱う範囲と、扱わずに次へ回すものも書く
+      value: |
+        | 項目 | 内容 |
+        |---|---|
+        | ID | `<テーマ>/<単元>` |
+        | 題名 | |
+        | テーマ / 順 | |
+        | 前提 | |
+        | パス | |
+
+        範囲:
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 2. 何を学び、なぜ存在するか
+      description: 何を / なぜ / 原理 / つながりを1〜2文ずつ。「なぜ」は、その処理が無いと何が困るかを具体的な場面で書く
+      value: |
+        - 何を:
+        - なぜ:
+        - 原理:
+        - つながり:
+    validations:
+      required: true
+  - type: textarea
+    id: vocabulary
+    attributes:
+      label: 3. 導入する概念・科目・誤解
+      description: 新規のものと、前の単元から引き継ぐ誤解のIDを分けて書く。同じ形の誤答には前の単元と同じ誤解IDを使う
+      value: |
+        | 種類 | ID | 名前 | 新規 |
+        |---|---|---|---|
+        | 概念 | | | |
+        | 科目 | | | |
+        | 誤解 | | | |
+
+        引き継ぐ既存の誤解:
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 4. シナリオと残高
+      description: 会社、開始残高、終わりの残高で変わるもの。同じテーマの前の単元の終わりと違う科目があれば、その差と、冒頭でどう断るかを書く
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 5. ステップ
+      description: 「学習者が決めること」が空のステップは作らない(導入とふりかえりを除く)。記帳のステップの本文には、正解の側と科目を並べて書かない
+      value: |
+        | # | 見出し | 種類 | 取引・問い | 学習者が決めること |
+        |---|---|---|---|---|
+        | 1 | | observe | | (導入) |
+    validations:
+      required: true
+  - type: textarea
+    id: wrong-answers
+    attributes:
+      label: 6. 誤答の表
+      description: ステップごとに、誤答とそれに付ける誤解ID。貸借逆 + 科目の取り違えは採点が合成するので書かない。誤解に当たらない誤答はno_misconceptionの理由を書く
+      value: |
+        | # | 誤答 | 誤解 |
+        |---|---|---|
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: 7. 既存のコンテンツへの変更
+      description: 前の単元のふりかえりのつなぎ、学習パス、テーマの要約、スポットイラスト、出典(sources)など
+  - type: textarea
+    id: decisions
+    attributes:
+      label: 8. 決めてほしいこと
+      description: 承認する人に判断してほしい点を番号で。案を添える
+    validations:
+      required: true
