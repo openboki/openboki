@@ -356,6 +356,7 @@ type: classify
 accounts: [shipping_expense, purchases, accounts_payable, accounts_receivable]
 misconceptions:
   shipping_expense:
+    asset: expense_as_asset
     liability: expense_as_liability
   purchases:
     asset: purchase_is_asset
