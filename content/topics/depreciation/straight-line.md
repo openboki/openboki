@@ -52,6 +52,18 @@ wrong_patterns:
   - match: { swapped: true }
     misconception: outflow_on_debit
     feedback: 増えた軽バン(資産)は左、減った現金は右です。左右を入れ替えてみましょう。
+  - match: { debit: [{ account: cash }], credit: [{ account: equipment }] }
+    misconception: vehicle_is_equipment
+    feedback: 向きと科目の2つが違います。増えた軽バン(資産)は左、払って減った現金は右です。その軽バンは備品ではなく車両運搬具です。コーヒーマシンのような機器は備品、車は車両運搬具と分けて記録します。
+  - match: { debit: [{ account: bank_deposit }], credit: [{ account: vehicle }] }
+    misconception: deposit_is_cash
+    feedback: 向きと科目の2つが違います。増えた車両運搬具は左、払って減ったお金は右です。取引文は現金での購入なので、減るのは普通預金ではなく現金です。
+  - match: { debit: [{ account: cash }], credit: [{ account: depreciation_expense }] }
+    misconception: no_cost_allocation
+    feedback: 向きと科目の2つが違います。増えた資産は左、払って減った現金は右です。左に書くのは減価償却費ではありません。買った日には費用にせず、まず車両運搬具という資産として記録し、決算で使った分だけ減価償却します。
+  - match: { debit: [{ account: cash }], credit: [{ account: supplies_expense }] }
+    misconception: expense_at_payment
+    feedback: 向きと科目の2つが違います。増えた資産は左、払って減った現金は右です。左に書くのは消耗品費ではありません。軽バンは何年も使う財産なので、払った時点では費用にならず、車両運搬具という資産で記録します。
   - match: { debit: [{ account: depreciation_expense }] }
     misconception: no_cost_allocation
     feedback: 買った日に費用にはしません。まず車両運搬具という資産として記録し、決算で使った分だけ減価償却します。
@@ -217,6 +229,15 @@ wrong_patterns:
   - match: { swapped: true }
     misconception: contra_increase_as_asset_increase
     feedback: 減価償却費は費用なので左で増えます。左右を入れ替えてみましょう。
+  - match: { debit: [{ account: cash }], credit: [{ account: depreciation_expense }] }
+    misconception: depreciation_as_cash_outflow
+    feedback: 向きと科目の2つが違います。費用の減価償却費は左、マシンの価値の減りを積む備品減価償却累計額は右です。現金はマシンを買ったときにもう減っていて、減価償却ではお金は動きません。
+  - match: { debit: [{ account: accounts_payable_other }], credit: [{ account: depreciation_expense }] }
+    misconception: expense_as_liability
+    feedback: 向きと科目の2つが違います。費用の減価償却費は左、マシンの価値の減りを積む備品減価償却累計額は右です。未払金は後で払う義務を表す科目ですが、マシンの代金は買ったときに払い終えていて、減価償却で新しく払う相手は生まれません。
+  - match: { debit: [{ account: accumulated_depreciation_equipment }], credit: [{ account: supplies_expense }] }
+    misconception: depreciation_as_supplies_expense
+    feedback: 向きと科目の2つが違います。使った6か月分の費用は左、マシンの価値の減りを積む備品減価償却累計額は右です。その費用は消耗品費ではありません。消耗品費は文房具のようにすぐ使い切る物の費用で、何年も使うマシンの使った分は減価償却費です。
   - match: { debit: [{ account: accumulated_depreciation }], credit: [{ account: depreciation_expense }] }
     misconception: accumulated_depreciation_any_asset
     feedback: 減価償却累計額は資産ごとの累計額をまとめて呼ぶ総称で、帳簿では別の勘定です。マシンの減りは備品減価償却累計額に積みましょう。向きも逆で、減価償却費は費用なので左に書きます。
@@ -248,7 +269,7 @@ wrong_patterns:
     misconception: direct_writeoff_vs_contra
     feedback: 車両運搬具は軽バンの科目で、この問いはコーヒーマシンの減価償却です。それに間接法では、資産の科目を直接減らしません。
   - match: { debit: [{ account: equipment }] }
-    misconception: direct_writeoff_vs_contra
+    misconception: expense_as_asset
     feedback: 左に備品を書くと、マシンの金額が増えてしまいます。使った6か月分は費用なので、左には減価償却費を書きましょう。
   - match: { credit: [{ account: accounts_payable_other }] }
     misconception: expense_as_liability
