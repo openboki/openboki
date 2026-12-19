@@ -690,6 +690,12 @@ misconceptions:
     correct: 年利率は1年あたりの率。期間が1年でないときは、元本 × 年利率に月数 ÷ 12を掛けて、その期間の分に直す
     concepts: [interest, annual_interest_rate]
     remediation: receivables-and-payables/loans
+  - id: interest_on_original_principal
+    name: 返した元本にも利息を付ける
+    description: 元本の一部を返したあとも、借りた当初の元本で利息を計算してしまう
+    correct: 利息が付くのは、その時点で残っている元本だけ。一部を返したら、残った元本 × 年利率 × 月数 ÷ 12で計算する
+    concepts: [interest, principal]
+    remediation: receivables-and-payables/loans
   - id: nontrade_as_trade
     name: 後払いなら何でも売掛金・買掛金
     description: 商品以外の物(備品など)を後払いで売り買いしたときにも、売掛金や買掛金を使ってしまう
@@ -967,9 +973,9 @@ misconceptions:
     concepts: [venture_accounting]
     remediation: birth-of-double-entry/venture-profit-and-double-entry
   - id: cash_fills_missing_side
-    name: 空いた側を現金で埋める
-    description: 片方のページにしか写していない行の空いた側を、その取引で現金が動いていないのに現金のページで埋めている。右に現金を書けば、現金が出ていった記録になる
-    correct: 空いた側に書くのは、その取引で実際に動いたもう1つのページ。後払いで売ったなら現金は動かず、売った商品の口の右に書く。現金のページに書くのは、受け取った日か払った日だけ
+    name: 片方の側を現金で埋める
+    description: その取引で現金が動いていないのに、後払いで売った行の片方の側を現金のページで埋めている。新しく書く行でも、写し忘れた行の空いた側でも、右に現金を書けば現金が出ていった記録になる
+    correct: 現金の代わりに書くのは、その取引で実際に動いたもう1つのページ。後払いで売ったなら現金は動かず、売った商品の口の右に書く。現金のページに書くのは、受け取った日か払った日だけ
     concepts: [double_entry, venture_accounting]
     remediation: birth-of-double-entry/venture-profit-and-double-entry
   - id: venture_closed_before_end
