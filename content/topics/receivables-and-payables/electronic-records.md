@@ -8,8 +8,8 @@ introduces: [electronically_recorded_claim, issuance_record]
 concepts: [promissory_note, accounts_receivable, accounts_payable, asset, liability]
 requires: [receivables-and-payables/promissory-notes]
 sources:
-  - title: 電子記録債権法(平成19年法律第102号)第15条、第62条
-    note: 電子記録債権は発生記録をすることによって生ずる(第15条)。口座間送金決済は、支払期日に債務者の口座から債権者の口座へ払う取り決め(第62条)
+  - title: 電子記録債権法(平成19年法律第102号)第15条、第62条、第63条
+    note: 電子記録債権は発生記録をすることによって生ずる(第15条)。口座間送金決済は、支払期日に債務者の口座から債権者の口座へ払う取り決め(第62条)。払われると記録機関が支払等記録をする(第63条)
 scenario:
   company: カフェ「マメノキ」
   opening:
@@ -69,14 +69,16 @@ right:
       - { account: electronic_payable, highlight: true }
 ```
 
-お金が動く日は手形と同じで、記録した支払期日です。その日に、払う側の口座から受け取る側の口座へ自動で払われます。
+お金が動く日は手形と同じで、記録した[[maturity_date|支払期日]]です。その日に、払う側の口座から受け取る側の口座へ自動で払われます。
 
-今月の店は、問屋から豆45,000円分を掛けで[[purchase|仕入れ]]、近所の会社に豆を80,000円で掛けで売りました。どちらも記帳してあります。結果の表の[[accounts_payable|買掛金]]45,000と[[accounts_receivable|売掛金]]80,000がそれです。仕入は45,000増えて160,000、売上は80,000増えて250,000になっています。ほかは前の単元の終わりのままです。
+今月の店は、問屋から豆45,000円分を掛けで[[purchase|仕入れ]]、近所の会社に豆を80,000円で掛けで売りました。どちらも記帳してあり、結果の表の[[accounts_payable|買掛金]]45,000と[[accounts_receivable|売掛金]]80,000がそれです。
 
 ## 買掛金を記録に置き換える
 ```illustration
 bank
 ```
+先月までなら、問屋への買掛金は手形を振り出して払っていました。今月からは、手形の代わりに記録です。
+
 問屋への買掛金45,000円について、取引銀行を通じて記録機関に発生記録を頼みました。支払期日は来月の20日、払う口座は[[checking_account|当座預金]]です。その日のうちに、記録されたという知らせが届きました。
 
 紙は1枚も動いていません。それでも、口約束だった掛けは、記録機関の帳簿に載った約束に置き換わりました。
@@ -85,7 +87,7 @@ bank
 
 ```task
 type: post
-transaction: 問屋への買掛金45,000円について、取引銀行を通じて発生記録を請求し、記録された(支払期日は来月20日)
+transaction: 問屋への買掛金45,000円について、取引銀行を通じて発生記録を頼み、記録された(支払期日は来月20日)
 answer:
   debit: [{ account: accounts_payable, amount: 45000 }]
   credit: [{ account: electronic_payable, amount: 45000 }]
@@ -130,32 +132,47 @@ success: 買掛金45,000が消え、電子記録債務45,000が負債に現れ�
 ```illustration
 office-building
 ```
-今度は受け取る側です。近所の会社から、「売掛金80,000円を電子の記録にしました」と連絡がありました。記録機関からも、発生記録がされたという通知が届いています。支払期日は来月の末、入金先は店の[[bank_deposit|普通預金]]です。
+今度は受け取る側です。近所の会社から、「先日の豆の代金80,000円を電子の記録にしました」と連絡がありました。記録機関からも、発生記録がされたという通知が届いています。支払期日は来月の末、入金先は店の[[bank_deposit|普通預金]]です。
 
-店は何も渡していませんし、何も受け取っていません。それでも、持っている権利の形は変わりました。口約束の売掛金が、記録機関の帳簿に載った電子記録債権になったのです。
+店は何も渡していませんし、お金もまだ受け取っていません。それでも、今日の帳簿に書くことがあります。
 
-記帳の前に、資産と収益がどう動くか予想してみましょう。
+払う側だった問屋への買掛金のときと見比べながら、記帳してみましょう。
 
 ```task
-type: predict
+type: post
 transaction: 近所の会社への売掛金80,000円について発生記録がされ、その通知を受けた(支払期日は来月末)
-entry:
+answer:
   debit: [{ account: electronic_receivable, amount: 80000 }]
   credit: [{ account: accounts_receivable, amount: 80000 }]
-answer: { asset: none, liability: none, equity: none, revenue: none, expense: none }
-elements: [asset, revenue]
 wrong_patterns:
-  - match: { asset: increase }
+  - match: { swapped: true }
+    misconception: outflow_on_debit
+    feedback: 新しく持った電子記録債権は資産なので、増えるときは左です。役目を終えて消える売掛金は右に書きます。左右を入れ替えてみましょう。
+  - match: { credit: [{ account: sales }] }
     misconception: e_record_is_new_claim
-    feedback: 電子記録債権80,000が増えますが、同じ80,000の売掛金が消えます。権利の形が変わっただけで、資産の合計は変わりません。
-  - match: { asset: decrease }
-    no_misconception: 売掛金が消えることだけを見た読み違いで、発生記録の考え方の誤りとは決められない
-    feedback: 売掛金80,000は消えますが、同じ80,000の電子記録債権が現れます。資産の合計は変わりません。
-  - match: { revenue: increase }
-    misconception: receivable_collection_is_sale
-    feedback: 売上は、豆を渡した日にもう記録してあります。発生記録は、そのとき持った権利の形を変えるだけで、収益は増えません。
-hint: 売掛金(資産)が消えて、同じ金額の電子記録債権(資産)が現れます。
-success: 売掛金80,000が消え、電子記録債権80,000が現れました。資産の合計も売上も、通知の前と同じです。
+    feedback: 売上は、豆を渡した日にもう記録してあります。発生記録は、そのとき持った売掛金の形を変えるだけです。右には売掛金を書いて消します。
+  - match: { debit: [{ account: bank_deposit }] }
+    misconception: e_record_moves_money_at_recording
+    feedback: 普通預金に入金されるのは、来月末の支払期日です。今日は約束が記録されただけで、お金は動いていません。左は電子記録債権です。
+  - match: { debit: [{ account: checking_account }] }
+    misconception: e_record_moves_money_at_recording
+    feedback: 今日は口座にお金は入っていません。発生記録は約束を記録するだけで、お金が動くのは支払期日です。左は電子記録債権です。
+  - match: { debit: [{ account: cash }] }
+    misconception: e_record_moves_money_at_recording
+    feedback: 今日は現金を受け取っていません。発生記録は約束を記録するだけで、お金が動くのは支払期日です。左は電子記録債権です。
+  - match: { debit: [{ account: notes_receivable }] }
+    misconception: e_record_as_note
+    feedback: 受取手形は、紙の手形を受け取って持った権利です。今回は紙を受け取らず、記録機関の帳簿に記録されました。左は電子記録債権です。
+  - match: { debit: [{ account: electronic_payable }] }
+    misconception: e_record_receivable_payable_confused
+    feedback: 電子記録債務は、払う側が負う義務(負債)です。店は受け取る側なので、持つのは電子記録債権(資産)です。
+  - match: { credit: [{ account: accounts_payable }] }
+    misconception: receivable_payable_confused
+    feedback: 買掛金は、問屋に後で払う義務(負債)です。今日消すのは、近所の会社から後で受け取る権利だった売掛金(資産)です。
+  - match: { unbalanced: true }
+    feedback: 左の合計と右の合計がそろっていません。どちらも80,000にしましょう。
+hint: 左に電子記録債権80,000、右に売掛金80,000です。売上は動きません。
+success: 売掛金80,000が消え、電子記録債権80,000が現れました。権利の形が変わっただけで、資産の合計も売上も、通知の前と同じです。
 ```
 
 ## 期日にいくら要るか
@@ -178,7 +195,7 @@ wrong_patterns:
     feedback: 20,000は支払手形だけの額です。買掛金45,000は、発生記録がされて電子記録債務に変わりました。これも支払期日に当座預金から引き落とされます。
   - match: 110000
     misconception: e_record_is_new_claim
-    feedback: 110,000は、買掛金45,000を残したまま電子記録債務45,000を足した額です。発生記録で買掛金は消えて、電子記録債務に置き換わっています。
+    feedback: 110,000は、支払手形20,000と電子記録債務45,000に、買掛金45,000まで足した額です。発生記録で買掛金は消えて、電子記録債務に置き換わっています。
   - match: 145000
     no_misconception: 未払金まで足した問いの読み違いで、考え方の誤りではない
     feedback: 145,000は未払金80,000まで足した額です。未払金は口約束の後払いで、手形でも電子の記録でもありません。
@@ -195,11 +212,11 @@ calendar
 ```
 翌月の20日、支払期日です。銀行が店の当座預金から45,000円を引き落とし、問屋の口座へ払いました。店は何の手続きもしていません。
 
-記録機関の帳簿からも、この約束は消えました。店の帳簿では、何を消せばよいでしょう。記帳してみましょう。
+記録機関の帳簿にも、払い終えたことが記録されました。店の帳簿では、何を消せばよいでしょう。記帳してみましょう。
 
 ```task
 type: post
-transaction: 電子記録債務45,000円の支払期日になり、当座預金から引き落とされた
+transaction: 問屋への支払いを記録していた約束の支払期日になり、当座預金から45,000円が引き落とされた
 answer:
   debit: [{ account: electronic_payable, amount: 45000 }]
   credit: [{ account: checking_account, amount: 45000 }]
@@ -237,45 +254,27 @@ coffee-sale
 ```
 月末、もう1つの支払期日です。近所の会社の口座から、店の普通預金に80,000円が入金されました。
 
-入ってきたお金と引き換えに、帳簿から消えるものは何でしょう。豆を売った日と、通知が届いた日の帳簿を思い出してから、記帳してみましょう。
+通帳の残高は増えました。では、店の資産は増えたでしょうか。売上はどうでしょう。豆を売った日と、通知が届いた日の帳簿を思い出してから、予想してみましょう。
 
 ```task
-type: post
-transaction: 電子記録債権80,000円の支払期日になり、普通預金に入金された
-answer:
+type: predict
+transaction: 近所の会社への代金を記録していた約束の支払期日になり、普通預金に80,000円が入金された
+entry:
   debit: [{ account: bank_deposit, amount: 80000 }]
   credit: [{ account: electronic_receivable, amount: 80000 }]
+answer: { asset: none, liability: none, equity: none, revenue: none, expense: none }
+elements: [asset, revenue]
 wrong_patterns:
-  - match: { swapped: true }
-    misconception: outflow_on_debit
-    feedback: 増えるのは普通預金なので左、役目を終えて消える電子記録債権は右です。左右を入れ替えてみましょう。
-  - match: { credit: [{ account: sales }] }
+  - match: { asset: increase }
+    no_misconception: 普通預金が増えることだけを見て、電子記録債権が消えることを落とした読み違いで、考え方の誤りとは決められない
+    feedback: 普通預金は80,000増えますが、同じ80,000の電子記録債権が消えます。権利がお金に変わっただけで、資産の合計は変わりません。
+  - match: { asset: decrease }
+    no_misconception: 電子記録債権が消えることだけを見た読み違いで、考え方の誤りとは決められない
+    feedback: 電子記録債権80,000は消えますが、同じ80,000が普通預金に入ります。資産の合計は変わりません。
+  - match: { revenue: increase }
     misconception: receivable_collection_is_sale
-    feedback: 売上は、豆を渡した日にもう記録してあります。今日は、持っていた電子記録債権を右に書いて消します。
-  - match: { credit: [{ account: interest_income }] }
-    misconception: receivable_collection_is_revenue
-    feedback: 入ってきた80,000は、豆を売った代金です。売った日に売上として記録してあるので、今日は収益は増えません。電子記録債権を右に書いて消します。
-  - match: { credit: [{ account: miscellaneous_gain }] }
-    misconception: receivable_collection_is_revenue
-    feedback: 入ってきた80,000は、豆を売った代金です。売った日に売上として記録してあるので、今日は収益は増えません。電子記録債権を右に書いて消します。
-  - match: { credit: [{ account: accounts_receivable }] }
-    misconception: e_record_as_trade_account
-    feedback: 売掛金は、通知が届いた日にもう消してあります。いま残っているのは、置き換えた後の電子記録債権です。右は電子記録債権です。
-  - match: { credit: [{ account: notes_receivable }] }
-    misconception: e_record_as_note
-    feedback: 受取手形は、紙の手形を受け取って持った権利です。今日入金されたのは、記録機関の帳簿に記録した約束なので、消すのは電子記録債権です。
-  - match: { credit: [{ account: electronic_payable }] }
-    misconception: e_record_receivable_payable_confused
-    feedback: 電子記録債務は、払う側が負う義務(負債)です。店が持っていたのは受け取る権利なので、消すのは電子記録債権(資産)です。
-  - match: { debit: [{ account: checking_account }] }
-    misconception: deposit_kinds_confused
-    feedback: 入金されたのは普通預金です。当座預金とは別の口座なので、左は普通預金です。
-  - match: { debit: [{ account: cash }] }
-    no_misconception: 入金先が普通預金だという取引文の読み落としで、考え方の誤解ではない
-    feedback: お金は手元に届いたのではなく、普通預金に入金されました。左は普通預金です。
-  - match: { unbalanced: true }
-    feedback: 左の合計と右の合計がそろっていません。どちらも80,000にしましょう。
-hint: 左に普通預金80,000、右に電子記録債権80,000です。
+    feedback: 売上は、豆を渡した日にもう記録してあります。今日は、持っていた権利がお金に変わっただけで、収益は増えません。
+hint: 電子記録債権(資産)が消えて、同じ金額が普通預金(資産)に入ります。
 success: 電子記録債権が消え、普通預金が232,000に増えました。資産の中で、権利がお金に変わっただけです。売上は250,000のままです。
 ```
 
@@ -293,11 +292,11 @@ labels:
   electronic_receivable: 電子記録債権
   notes_receivable: 受取手形
 items:
-  - { id: payable_to_record, label: 買掛金を電子記録に, answer: electronic_payable }
+  - { id: payable_to_record, label: 買掛金を記録機関へ, answer: electronic_payable }
   - { id: payable_to_note, label: 買掛金を手形で払う, answer: notes_payable }
   - { id: buy_on_credit, label: 仕入、月末に払う, answer: accounts_payable }
   - { id: buy_with_note, label: 仕入、手形を振出, answer: notes_payable }
-  - { id: receivable_to_record, label: 売掛金が電子記録に, answer: electronic_receivable }
+  - { id: receivable_to_record, label: 売掛金が記録機関へ, answer: electronic_receivable }
   - { id: sell_for_note, label: 売上、手形を受取, answer: notes_receivable }
 misconceptions:
   payable_to_record:
@@ -335,6 +334,6 @@ success: 口約束の掛けは買掛金、紙の手形は支払手形と受取�
 
 発生記録は、掛けの約束を置き換えるだけです。買掛金は電子記録債務に、売掛金は電子記録債権に変わり、負債や資産の合計は変わりません。お金が動くのは支払期日で、その日に口座から口座へ自動で払われます。
 
-掛け、手形、電子の記録。どれも「後で払う、後で受け取る」約束ですが、科目を分けておくと、いつ、どの口座から、いくら動くかを帳簿から読めます。帳簿には、前の単元で振り出した[[notes_payable|支払手形]]20,000がまだ残っています。
+掛け、手形、電子の記録。どれも「後で払う、後で受け取る」約束ですが、科目を分けておくと、日付の決まった支払いと入金がいくらあるかを、貸借対照表から拾えます。帳簿には、前の単元で振り出した[[notes_payable|支払手形]]20,000がまだ残っています。
 
 これで、現金・預金と債権・債務のテーマは終わりです。次は固定資産のテーマで、「買った年に全部費用にしない」考え方を学びます。
