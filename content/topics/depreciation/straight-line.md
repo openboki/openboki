@@ -269,7 +269,7 @@ wrong_patterns:
     misconception: direct_writeoff_vs_contra
     feedback: 車両運搬具は軽バンの科目で、この問いはコーヒーマシンの減価償却です。それに間接法では、資産の科目を直接減らしません。
   - match: { debit: [{ account: equipment }] }
-    misconception: direct_writeoff_vs_contra
+    misconception: expense_as_asset
     feedback: 左に備品を書くと、マシンの金額が増えてしまいます。使った6か月分は費用なので、左には減価償却費を書きましょう。
   - match: { credit: [{ account: accounts_payable_other }] }
     misconception: expense_as_liability
@@ -317,6 +317,12 @@ wrong_patterns:
   - match: 850000
     misconception: accumulated_depreciation_any_asset
     feedback: コーヒーマシンの50,000まで引いています。マシンの分は備品の累計額で、軽バンの帳簿価額には関係しません。軽バンの累計額は1年目100,000 + 2年目200,000です。
+  - match: 300000
+    no_misconception: 帳簿価額ではなく累計額を答えた問いの読み違いで、帳簿価額の考え方の誤解ではない
+    feedback: それは1年目100,000 + 2年目200,000の累計額そのものです。帳簿価額は、取得原価1,200,000からこの累計額を引いた残りです。
+  - match: 1200000
+    no_misconception: 帳簿価額ではなく取得原価を答えた問いの読み違いで、帳簿価額の考え方の誤解ではない
+    feedback: それは取得原価です。減価償却をしても車両運搬具の勘定は取得原価のまま残りますが、帳簿価額はそこから累計額300,000を引いた額です。
 hint: 1,200,000 − (100,000 + 200,000)。
 success: 帳簿価額は900,000円。この先は毎年200,000ずつ減り、あと4年半、取得から6年(耐用年数どおり)でゼロになります。
 ```

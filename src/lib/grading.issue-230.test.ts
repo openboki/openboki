@@ -26,7 +26,8 @@ const wrongs = [
   { name: "減価償却費 / 未払金", debit: "depreciation_expense", credit: "accounts_payable_other", misconception: "expense_as_liability", word: "未払金" },
   { name: "減価償却費 / 買掛金", debit: "depreciation_expense", credit: "accounts_payable", misconception: "expense_as_liability", word: "買掛金" },
   { name: "消耗品費 / 減価償却累計額", debit: "supplies_expense", credit: "accumulated_depreciation", misconception: "depreciation_as_supplies_expense", word: "消耗品費" },
-  { name: "備品 / 減価償却累計額", debit: "equipment", credit: "accumulated_depreciation", misconception: "direct_writeoff_vs_contra", word: "備品" },
+  // 借方の備品は費用を資産として書く誤りなので、貸方で資産を直接減らす誤解とは分ける(Issue #1094)
+  { name: "備品 / 減価償却累計額", debit: "equipment", credit: "accumulated_depreciation", misconception: "expense_as_asset", word: "備品" },
 ];
 
 describe.each(tasks)("$nameの誤答", ({ task, amount, vehicle, reversed }) => {
