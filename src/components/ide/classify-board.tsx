@@ -120,8 +120,9 @@ export function ClassifyBoard({ boxes, items, placed, onChange, wrong, disabled 
     onChange(next);
     const name = items.find((a) => a.id === id)?.label;
     // 任意の箱のラベルは動詞句のこともあり、項目も長い文なので、かぎ括弧と「の箱」で区切る(Issue #417)
-    const placedInto = (box: string) => (elementBoxes ? `${name}を${boxLabel(box)}に入れました` : `「${name}」を「${boxLabel(box)}」の箱に入れました`);
-    setAnnouncement(to ? placedInto(to) : `${name}を候補に戻しました`);
+    const item = elementBoxes ? name : `「${name}」`;
+    const into = (box: string) => (elementBoxes ? `${boxLabel(box)}に` : `「${boxLabel(box)}」の箱に`);
+    setAnnouncement(to ? `${item}を${into(to)}入れました` : `${item}を候補に戻しました`);
   };
   const place = (el: string, byKeyboard: boolean) => {
     if (!selected) return;
