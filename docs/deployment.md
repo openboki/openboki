@@ -55,7 +55,7 @@ gh workflow run deploy.yml --ref production -f sha=<戻したいコミットの4
 GHCRのイメージは、最初のpushのあとパッケージの設定で公開にする(VPSが認証なしでpullできる)。イメージに秘密の値は入っていない。
 
 ## Search Consoleの数字を読む
-`make search-console`は、Search Console APIから検索語ごとの表示回数、クリック数、掲載順位を取って表にする(ADR 0011)。指名検索だけを見るときは`make search-console GSC_QUERY='open簿記|オープン簿記|openboki'`、日ごとの推移は`GSC_BY=date`、期間は`GSC_DAYS=90`で変える。数字は2〜3日遅れて入り、件数がごく少ない検索語は省かれる。
+`make search-console`は、Search Console APIから検索語ごとの表示回数、クリック数、掲載順位を取って表にする(ADR 0011)。指名検索だけを見るときは`make search-console GSC_QUERY='open簿記|オープン簿記|openboki'`、日ごとの推移は`GSC_BY=date`、ページごとの検索語は`GSC_BY=page,query`、期間は`GSC_DAYS=90`で変える。`GSC_BY=index`は、サイトマップの全URLがGoogleに登録されているかを出す。数字は2〜3日遅れて入り、件数がごく少ない検索語は省かれる。
 
 認証はSearch Consoleを見られるGoogleアカウントで行う。最初に1回だけ、閲覧のスコープを付けてログインする。資格情報は`~/.config/gcloud/`に入り、リポジトリには何も置かない。
 
