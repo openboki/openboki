@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { type TaskOf, gradeClassify, gradePost, gradePredict } from "./grading";
-import { accountMap, misconceptionMap, unitMap } from "./content";
+import { type TaskOf, gradePost, gradePredict } from "./grading";
+import { misconceptionMap, unitMap } from "./content";
 
 // Issue #379: 似た4科目(未収入金・未払金・前払金・前受金)の取り違えに誤解IDが無く、「よくある思い込み」が出なかった
 const unit = unitMap.get("receivables-and-payables/other-receivables-and-payables")!;
@@ -61,22 +61,11 @@ describe("前払金と前受金の取り違えに誤解の説明が付く", () =
   });
 });
 
-describe("ステップ8の仕分けボードで取り違えた科目に誤解IDが付く", () => {
-  const right = { accounts_receivable_other: "asset", accounts_payable_other: "liability", advance_payment: "asset", advance_received: "liability" };
-  const t = () => task(7, "classify");
-
-  it("正解は変わらない", () => {
-    expect(gradeClassify(t(), right, accountMap).correct).toBe(true);
-  });
-  it("未収入金と未払金を入れ替える", () => {
-    const r = gradeClassify(t(), { ...right, accounts_receivable_other: "liability", accounts_payable_other: "asset" }, accountMap);
+// ステップ8の仕分けボードは#917で前受金を売上に振り替える記帳に置き換えた。取り違えの検査はcontent.issue-917.test.tsにある
+describe("ステップ8の記帳で前受金の代わりに前払金を消すと誤解IDが付く", () => {
+  it("前払金5,000・売掛金15,000 / 売上20,000", () => {
+    const r = gradePost(task(7, "post"), entry([["advance_payment", 5000], ["accounts_receivable", 15000]], [["sales", 20000]]));
     expect(r.correct).toBe(false);
-    expect(r.wrong.map((w) => w.misconception)).toEqual(["nontrade_receivable_payable_confused", "nontrade_receivable_payable_confused"]);
-    expect(r.misconception).toBe("nontrade_receivable_payable_confused");
-  });
-  it("前払金と前受金を入れ替える", () => {
-    const r = gradeClassify(t(), { ...right, advance_payment: "liability", advance_received: "asset" }, accountMap);
-    expect(r.correct).toBe(false);
-    expect(r.wrong.map((w) => w.misconception)).toEqual(["advance_payment_received_confused", "advance_payment_received_confused"]);
+    expect(r.misconception).toBe("advance_payment_received_confused");
   });
 });

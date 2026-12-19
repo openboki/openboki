@@ -744,6 +744,12 @@ misconceptions:
     correct: 商品が届いたら前払金は貸方に書いて消す。買掛金にするのは手付金を差し引いた残りだけ。全額にすると払った分まで負債に載る
     concepts: [advance_payment_receipt, liability]
     remediation: receivables-and-payables/other-receivables-and-payables
+  - id: advance_received_not_cleared_on_delivery
+    name: 前受金を消さずに売掛金を全額にする
+    description: 商品を渡したときに預かっていた手付金を差し引かず、代金の全額を売掛金にして、前受金を負債に残したままにしてしまう
+    correct: 商品を渡したら前受金は借方に書いて消す。売掛金にするのは手付金を差し引いた残りだけ。全額にすると受け取った分まで権利に載る
+    concepts: [advance_payment_receipt, liability]
+    remediation: receivables-and-payables/other-receivables-and-payables
   - id: advance_received_is_revenue
     name: 手付金を受け取ったら売上
     description: 商品を渡す前に受け取った手付金を、その時点で売上(収益)にしてしまう
