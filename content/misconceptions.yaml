@@ -482,8 +482,8 @@ misconceptions:
     remediation: cash-and-deposits/cash-over-and-short
   - id: shortage_is_gain
     name: 足りない分を雑益にする
-    description: 決算まで原因が分からなかった現金の不足を、雑益(収益)に振り替えてしまう
-    correct: 現金が足りなかったのなら損なので雑損(費用)、多かったのなら得なので雑益(収益)。不足は現金過不足の左に預けてあるので、右に書いて消し、左に雑損を書く
+    description: 現金が足りなかったのに、得(収益)の雑益で記帳してしまう
+    correct: 足りなかったのは損の側。数えた時点では理由が分かるまで現金過不足の左に預け、決算まで原因が分からなければ雑損(費用)にする。雑益(収益)は多かったときに使う
     concepts: [cash_over_and_short, miscellaneous_loss_gain]
     remediation: cash-and-deposits/cash-over-and-short
   - id: forget_transferred_portion
