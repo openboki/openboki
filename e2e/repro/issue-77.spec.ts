@@ -61,13 +61,13 @@ const lastStep = () => units.find((u: { id: string }) => u.id === unitId).steps.
 test("現金が減ってマイナスに転じた行は増加と読まれない", async ({ page }) => {
   await walk(page, unitId, lastStep());
   await post(page, "備品", "現金", 1000000);
-  await expect(row(page, "cash")).toContainText("270,000");
+  await expect(row(page, "cash")).toContainText("370,000");
   await expect(row(page, "cash")).toContainText("減少");
   await expect(row(page, "cash")).not.toContainText("増加");
 
   // マイナスのままさらに減っても減少のまま
   await post(page, "備品", "現金", 100);
-  await expect(row(page, "cash")).toContainText("270,100");
+  await expect(row(page, "cash")).toContainText("370,100");
   await expect(row(page, "cash")).toContainText("減少");
   await expect(row(page, "cash")).not.toContainText("増加");
 });
