@@ -25,6 +25,8 @@ const SAME_IMPACT = "5つの要素の動きは合っています。使ってい�
 const SAME_IMPACT_HISTORY = "左右に書く金額は合っています。どのページに書くかを見直しましょう。";
 // swappedの誤答パターンが無い課題(debugなど)でも、同じ要素どうしの貸借逆をSAME_IMPACTに落とさない
 const SWAPPED = "科目と金額は合っています。借方と貸方が逆です。";
+// 入れ替えた後の仕訳に当たる誤答パターンの説明を後ろに続ける。説明は「左に書くのは〜」と側を名指しするので、入れ替えた後の話だと先に言う
+const SWAPPED_AND = "借方と貸方が逆です。入れ替えても、まだ直すところがあります。";
 const EXTRA_LINES = "正しい行はそろっています。この取引に含まれない余計な行を消しましょう。";
 // 計算問題では記帳しないので、結果の表の動きではなく計算そのものの見直しを促す
 const CALC_WRONG = "まだ合っていません。計算の式と、使う数字をもう一度確かめましょう。";
@@ -57,17 +59,17 @@ export function gradePost(task: TaskOf<"post">, entry: JournalEntry, accounts?: 
   const sum = (lines: { amount: number }[]) => lines.reduce((t, l) => t + l.amount, 0);
   const sides = ["debit", "credit"] as const;
   const inAnswers = (side: (typeof sides)[number], account: string) => answers.some((e) => e[side].some((c) => c.account === account));
-  const matches = (p: (typeof task.wrong_patterns)[number], explains: (side: (typeof sides)[number], account: string) => boolean) => {
+  const matches = (p: (typeof task.wrong_patterns)[number], explains: (side: (typeof sides)[number], account: string) => boolean, target = entry) => {
     const m = p.match;
     // 金額も違う貸借逆を、後ろの金額や科目のパターンに渡さない
-    if (m.swapped && !sameAccounts(entry, { debit: task.answer.credit, credit: task.answer.debit })) return false;
-    if (m.unbalanced && sum(entry.debit) === sum(entry.credit)) return false;
+    if (m.swapped && !sameAccounts(target, { debit: task.answer.credit, credit: task.answer.debit })) return false;
+    if (m.unbalanced && sum(target.debit) === sum(target.credit)) return false;
     return sides.every((side) => {
       const wanted = m[side];
       if (!wanted) return true;
-      const named = wanted.every((w) => entry[side].some((l) => (w.account === undefined || l.account === w.account) && (w.amount === undefined || l.amount === w.amount)));
+      const named = wanted.every((w) => target[side].some((l) => (w.account === undefined || l.account === w.account) && (w.amount === undefined || l.amount === w.amount)));
       // 正解にもパターンにも無い行があるなら、このパターンは学習者の誤りを説明していない
-      const explained = entry[side].every((l) => wanted.some((w) => w.account === l.account) || explains(side, l.account));
+      const explained = target[side].every((l) => wanted.some((w) => w.account === l.account) || explains(side, l.account));
       return named && explained;
     });
   };
@@ -76,6 +78,10 @@ export function gradePost(task: TaskOf<"post">, entry: JournalEntry, accounts?: 
   if (answers.some((e) => sameEntry({ debit: e.credit, credit: e.debit }, entry))) return ng(SWAPPED);
   const hasAllLines = (e: JournalEntry) => sides.every((side) => e[side].every((c) => entry[side].some((l) => l.account === c.account && l.amount === c.amount)));
   if (answers.some(hasAllLines)) return ng(EXTRA_LINES);
+  // 科目の取り違えを貸借逆にして書いた仕訳。入れ替えた形に当たるパターンの誤解を付け、組み合わせのパターンを課題ごとに書かずに済ませる(Issue #1125)
+  const flipped = { debit: entry.credit, credit: entry.debit };
+  const behind = task.wrong_patterns.find((p) => !p.match.swapped && matches(p, inAnswers, flipped));
+  if (behind) return ng(SWAPPED_AND + behind.feedback, behind.misconception);
   // 誤りの行が2本以上あると、どのパターンも相手の行を説明できない。ほかのパターンが名指しする行も説明済みとみなし、
   // 誤解の付くパターンを返す(Issue #702)
   const inPatterns = (side: (typeof sides)[number], account: string) => inAnswers(side, account) || task.wrong_patterns.some((p) => p.match[side]?.some((w) => w.account === account));

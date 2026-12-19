@@ -2,7 +2,7 @@
 # 実体はpackage.jsonのscriptsとscripts/*.sh。引数は環境変数で渡す(例: make monkey MONKEY_UNTIL=22:00)。
 .DEFAULT_GOAL := help
 .PHONY: help install hooks setup env-local dev db-start db-stop db-reset services-up services-down services-status \
-        content lint typecheck test test-watch e2e check full-check publish build start docker-build icons illustrations readme-demo \
+        content lint typecheck test test-watch e2e check full-check publish build start docker-build icons illustrations readme-demo search-console \
         monkey monkey-stop monkey-scripted triage issue issue-loop issue-stop issue-status issue-verify quality-night labels
 
 ##@ セットアップ
@@ -45,6 +45,11 @@ services-status: ## SupabaseとNextの起動状況を表示する
 
 content: ## コンテンツ検査(Velite。.velite/ に型付きJSONを出す)
 	pnpm content
+
+.PHONY: unit-check
+unit-check: ## 単元の誤答の網羅検査(UNIT=<単元ID>で絞る。指定が無ければ全単元。docs/content-model.md 4.1)
+	pnpm content
+	pnpm exec vitest run --config scripts/unit-check/vitest.config.ts
 
 lint: ## ESLint
 	pnpm lint
@@ -95,6 +100,9 @@ illustrations: ## イラスト一覧を全テーマのライト・ダークで�
 
 readme-demo: ## READMEの冒頭のGIFを撮り直してdocs/images/ide-demo.gifに置く(開発サーバーとffmpegが要る。会計IDEの見た目を変えたら回す)
 	node scripts/readme-demo.mjs
+
+search-console: ## Search Consoleの検索語ごとの表示回数とクリック数を出す(GSC_DAYS=28、GSC_QUERY='open簿記|openboki'で検索語を絞る、GSC_BY=dateで日別。初回のログインはdocs/deployment.md)
+	node scripts/search-console.mjs
 
 ##@ 品質改善ループ(docs/quality-loop.md)
 
