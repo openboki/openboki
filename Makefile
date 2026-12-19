@@ -46,6 +46,11 @@ services-status: ## SupabaseとNextの起動状況を表示する
 content: ## コンテンツ検査(Velite。.velite/ に型付きJSONを出す)
 	pnpm content
 
+.PHONY: unit-check
+unit-check: ## 単元の誤答の網羅検査(UNIT=<単元ID>で絞る。指定が無ければ全単元。docs/content-model.md 4.1)
+	pnpm content
+	pnpm exec vitest run --config scripts/unit-check/vitest.config.ts
+
 lint: ## ESLint
 	pnpm lint
 
