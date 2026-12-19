@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { JournalEntry } from "./accounting";
 import { accountMap, unitMap } from "./content";
-import { gradeCalc, gradeClassify, gradePost } from "./grading";
+import { gradeCalc, gradePost } from "./grading";
 
 // Issue #216: 返品と運賃で、運賃と返品の扱いを取り違えた誤答に誤答パターンが無く、汎用文だけが出ていた
 const GENERIC = "結果の表で何が動くはずか";
@@ -59,12 +59,27 @@ describe("今月の仕入の計算(ステップ6)", () => {
   });
 });
 
-describe("分類(ステップ7)", () => {
+// ステップ7は箱分けから記帳に置き換わった(Issue #906)。売掛金と買掛金の取り違えは記帳の誤答で確かめる
+describe("追加の豆と、また返品(ステップ7)", () => {
   const task = taskAt(7);
-  if (task.type !== "classify") throw new Error("classifyではない");
+  if (task.type !== "post") throw new Error("postではない");
 
-  it("売掛金を負債、買掛金を資産に入れると、取り違えの誤解を返す", () => {
-    const result = gradeClassify(task, { shipping_expense: "expense", purchases: "expense", accounts_payable: "asset", accounts_receivable: "liability" }, accountMap);
-    expect(result.misconceptions).toEqual(["receivable_payable_confused"]);
+  it("掛けの代金を売掛金に書くと、取り違えの誤解を返す", () => {
+    const result = gradePost(
+      task,
+      {
+        debit: [
+          { account: "purchases", amount: 20800 },
+          { account: "accounts_receivable", amount: 4000 },
+        ],
+        credit: [
+          { account: "accounts_receivable", amount: 20000 },
+          { account: "cash", amount: 800 },
+          { account: "purchases", amount: 4000 },
+        ],
+      },
+      accountMap,
+    );
+    expect(result.misconception).toBe("receivable_payable_confused");
   });
 });
