@@ -35,7 +35,7 @@ test("途中経過の予想と仕分けに選択肢に無い値があっても�
 
   await expect(work.getByLabel("資産の予想")).toBeVisible();
   await tamper(page, { effect: { asset: "bogus" } });
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   await expect(work.getByRole("button", { name: "予想して記帳する" })).toBeDisabled();
 
   await work.getByLabel("資産の予想").selectOption("none");
@@ -48,7 +48,7 @@ test("途中経過の予想と仕分けに選択肢に無い値があっても�
   const board = work.getByRole("group", { name: "仕分けボード" });
   await expect(board).toBeVisible();
   await tamper(page, { placed: { cash: "bogus", sales: "toString" } });
-  await expect(page.getByText("ステップ7 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ7 / 11")).toBeVisible();
   await expect(board.getByRole("button", { name: /^現金/ })).toBeVisible();
   await expect(board.getByRole("button", { name: /^売上/ })).toBeVisible();
 });

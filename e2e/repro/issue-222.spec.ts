@@ -6,7 +6,7 @@ test("進捗の読み込みに失敗したら、その旨を画面で知らせ�
   await page.goto("/units/bookkeeping-basics/five-elements");
   const work = page.getByRole("region", { name: "ワークスペース" });
   await page.getByRole("button", { name: "次へ →" }).first().click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await work.getByLabel("借方の科目1").fill("現金");
   await work.getByLabel("借方の金額1").fill("1000000");
   await work.getByLabel("貸方の科目1").fill("資本金");
@@ -21,7 +21,7 @@ test("進捗の読み込みに失敗したら、その旨を画面で知らせ�
   await page.evaluate(() => sessionStorage.clear());
   await page.reload();
   await failed;
-  await expect(page.getByText("ステップ1 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ1 / 11")).toBeVisible();
   await expect(page.getByRole("alert").filter({ hasText: /読み込|進捗/ })).toBeVisible({ timeout: 5000 });
 
   // 障害が戻れば案内は消え、「続きから」が出る

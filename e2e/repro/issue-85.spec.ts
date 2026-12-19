@@ -77,7 +77,7 @@ test("「今はしない」「続きから」はステップの見出しへ、�
 
   const next = page.getByRole("button", { name: "次へ →" });
   await next.click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   const hint = page.getByRole("button", { name: "ヒントを見る" });
   await hint.focus();
   await page.keyboard.press("Enter");
@@ -86,7 +86,7 @@ test("「今はしない」「続きから」はステップの見出しへ、�
 
   await post(page, "現金", "資本金", "1000000");
   await next.click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   await page.waitForTimeout(1000);
   await page.evaluate(() => sessionStorage.clear());
   await page.reload();
@@ -94,7 +94,7 @@ test("「今はしない」「続きから」はステップの見出しへ、�
   await resume.focus();
   await page.keyboard.press("Enter");
   await expect(resume).toHaveCount(0);
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   await expect(heading).toBeFocused();
 });
 
@@ -102,7 +102,7 @@ test("「行を削除」は同じ位置の行へ、「わかった」はワー�
   await page.goto(UNIT);
   const next = page.getByRole("button", { name: "次へ →" });
   await next.click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   const work = page.getByRole("region", { name: "ワークスペース" });
   const addDebit = work.getByRole("button", { name: "行を追加" }).first();
   const removeButtons = work.locator('[data-journal-line^="debit-"]').getByRole("button", { name: "行を削除" });
@@ -124,7 +124,7 @@ test("「行を削除」は同じ位置の行へ、「わかった」はワー�
 
   await post(page, "現金", "資本金", "1000000");
   await next.click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   const understood = page.getByRole("button", { name: "わかった" });
   await understood.focus();
   await page.keyboard.press("Enter");

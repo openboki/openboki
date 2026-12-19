@@ -16,7 +16,7 @@ test("別タブの localStorage.clear で、学習途中のタブに初回バナ
   await work.getByRole("button", { name: "記帳する", exact: true }).click();
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   await expect(banner).toHaveCount(0);
 
   const other = await context.newPage();
@@ -24,6 +24,6 @@ test("別タブの localStorage.clear で、学習途中のタブに初回バナ
   await other.evaluate(() => localStorage.clear());
 
   await page.waitForTimeout(1000);
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   await expect(banner).toHaveCount(0);
 });

@@ -40,15 +40,15 @@ test("続きから → ← 前へ: 正解済みのpostステップが入力と�
   await post(page, ["現金", "1000000"], ["資本金", "1000000"]);
   await expect(done).toBeVisible();
   await nextAndSave(page);
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
 
-  await resumeAfterReload(page, "ステップ3 / 10");
+  await resumeAfterReload(page, "ステップ3 / 11");
   const attempts: string[] = [];
   page.on("request", (r) => {
     if (r.url().includes("/attempts") && r.method() === "POST") attempts.push(r.url());
   });
   await prev.click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
 
   await expect(work.getByLabel("借方の科目1")).toHaveValue("現金");
   await expect(done).toBeVisible();
@@ -64,31 +64,31 @@ test("続きから → 前へを重ねても、ステップごとの答えが戻
   await post(page, ["現金", "1000000"], ["資本金", "1000000"]);
   await expect(done).toBeVisible();
   await next.click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   for (const [el, v] of [["資産", "decrease"]])
     await work.getByLabel(`${el}の予想`, { exact: true }).selectOption(v);
   await work.getByRole("button", { name: /予想/ }).click();
   await expect(page.getByRole("status").filter({ hasText: "もう一歩" })).toBeVisible();
   await next.click();
-  await expect(page.getByText("ステップ4 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ4 / 11")).toBeVisible();
   await post(page, ["現金", "300000"], ["借入金", "300000"]);
   await expect(done).toBeVisible();
   await nextAndSave(page);
-  await expect(page.getByText("ステップ5 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ5 / 11")).toBeVisible();
 
-  await resumeAfterReload(page, "ステップ5 / 10");
+  await resumeAfterReload(page, "ステップ5 / 11");
   await prev.click();
-  await expect(page.getByText("ステップ4 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ4 / 11")).toBeVisible();
   await expect(work.getByLabel("借方の金額1")).toHaveValue("300,000");
   await expect(done).toBeVisible();
 
   await prev.click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   await expect(work.getByLabel("資産の予想", { exact: true })).toHaveValue("decrease");
   await expect(page.getByRole("status").filter({ hasText: "もう一歩" })).toBeVisible();
 
   await prev.click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await expect(work.getByLabel("借方の金額1")).toHaveValue("1,000,000");
   await expect(done).toBeVisible();
 });
@@ -108,12 +108,12 @@ test("正解したあとに誤答を重ねたステップは、最後の誤答�
   await other.goto(UNIT);
   await expect(other.getByRole("button", { name: "続きから" })).toBeVisible();
   await ide(other).next.click();
-  await expect(other.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(other.getByText("ステップ2 / 11")).toBeVisible();
 
   await post(page, ["現金", "1000000"], ["資本金", "1000000"]);
   await expect(done).toBeVisible();
   await nextAndSave(page);
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
 
   // 別タブは最後の誤答(売上)を引き継ぐので、同じ答えでは採点されない(Issue #367)。別の誤答で記録する
   await Promise.all([
@@ -122,9 +122,9 @@ test("正解したあとに誤答を重ねたステップは、最後の誤答�
   ]);
   await expect(other.getByRole("status").filter({ hasText: "もう一歩" })).toBeVisible();
 
-  await resumeAfterReload(page, "ステップ3 / 10");
+  await resumeAfterReload(page, "ステップ3 / 11");
   await prev.click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await expect(work.getByLabel("貸方の科目1")).toHaveValue("資本金");
   await expect(done).toBeVisible();
 });

@@ -17,7 +17,7 @@ test("2回誤答後に再訪しても答えを見るが使える", async ({ page
 
   await page.goto("/units/bookkeeping-basics/five-elements");
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   // 同じ答えの押し直しは1回と数える(Issue #15)ので、2回目は答えを変える
   await wrong("1000000");
   await wrong("100000");
@@ -27,6 +27,6 @@ test("2回誤答後に再訪しても答えを見るが使える", async ({ page
 
   await page.reload();
   await page.getByRole("button", { name: "続きから" }).click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await expect(page.getByRole("button", { name: "答えを見る" })).toBeVisible();
 });

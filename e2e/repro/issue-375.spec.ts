@@ -15,7 +15,7 @@ test("トップの「続きから」で前回のステップが開く", async ({
   await work.getByRole("button", { name: "記帳する" }).click();
   await expect(page.getByRole("status").filter({ hasText: "できました" })).toBeVisible();
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   const state = await first.storageState();
   await first.close();
 
@@ -25,7 +25,7 @@ test("トップの「続きから」で前回のステップが開く", async ({
   await top.goto("/");
   await top.getByRole("link", { name: "続きから: 5つの要素と仕訳" }).click();
   await expect(top).toHaveURL(/five-elements/);
-  await expect(top.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(top.getByText("ステップ3 / 11")).toBeVisible();
   // 一度きりの指示なので、再読み込みで繰り返さないようURLから消す
   await expect(top).not.toHaveURL(/resume=/);
   await second.close();
@@ -35,6 +35,6 @@ test("トップの「続きから」で前回のステップが開く", async ({
   const direct = await third.newPage();
   await direct.goto("/units/bookkeeping-basics/five-elements");
   await expect(direct.getByText("前回はステップ3まで進みました。")).toBeVisible();
-  await expect(direct.getByText("ステップ1 / 10")).toBeVisible();
+  await expect(direct.getByText("ステップ1 / 11")).toBeVisible();
   await third.close();
 });

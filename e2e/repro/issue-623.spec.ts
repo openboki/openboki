@@ -53,7 +53,9 @@ test("歴史パスから来た5つの要素と仕訳の最後に、歴史パス�
   await amount.fill("680000");
   await work.getByRole("button", { name: "確認する" }).click();
   await next();
-  await expect(page.getByText("ステップ10 / 10")).toBeVisible();
+  await post("借入金", "現金", 100000);
+  await next();
+  await expect(page.getByText("ステップ11 / 11")).toBeVisible();
 
   // 本文は3級パスの次の単元を名指ししない
   await expect(guide).not.toContainText("次の単元「仕入と売上」");

@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
 async function openFirstJournal(page: Page) {
   await page.goto("/units/bookkeeping-basics/five-elements");
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   return page.getByRole("region", { name: "ワークスペース" }).getByLabel("借方の科目1");
 }
 

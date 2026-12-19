@@ -7,7 +7,7 @@ test("「次へ →」の進捗の保存に失敗したあと回答が保存さ�
   const work = page.getByRole("region", { name: "ワークスペース" });
   const next = page.getByRole("button", { name: "次へ →" }).first();
   await next.click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await work.getByLabel("借方の科目1").fill("現金");
   await work.getByLabel("借方の金額1").fill("1000000");
   await work.getByLabel("貸方の科目1").fill("資本金");
@@ -21,7 +21,7 @@ test("「次へ →」の進捗の保存に失敗したあと回答が保存さ�
   // 「次へ →」の進捗の保存だけ失敗させる
   await page.route("**/rest/v1/unit_progress**", (route) => (route.request().method() === "POST" ? route.abort() : route.continue()));
   await next.click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   await expect(page.getByRole("alert").filter({ hasText: "保存エラー" })).toBeVisible();
   await page.unroute("**/rest/v1/unit_progress**");
 

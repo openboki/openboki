@@ -15,7 +15,7 @@ async function reachStep3(page: Page) {
   const work = page.getByRole("region", { name: "ワークスペース" });
   await page.goto("/units/bookkeeping-basics/five-elements");
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await work.getByLabel("借方の科目1").fill("現金");
   await work.getByLabel("借方の金額1").fill("1000000");
   await work.getByLabel("貸方の科目1").fill("資本金");
@@ -23,7 +23,7 @@ async function reachStep3(page: Page) {
   await work.getByRole("button", { name: "記帳する" }).click();
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
 }
 
 test("達成済みのステップに前へで戻っても次へは有効で、保存されるstepは戻らない", async ({ page }) => {
@@ -32,13 +32,13 @@ test("達成済みのステップに前へで戻っても次へは有効で、�
   await expect.poll(() => saved.at(-1)).toBe(2);
 
   await page.getByRole("button", { name: "← 前へ" }).click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await expect.poll(() => saved.length).toBe(3);
   expect(saved.at(-1)).toBe(2);
   const next = page.getByRole("button", { name: "次へ →" });
   await expect(next).not.toHaveAttribute("aria-disabled", "true");
   await next.click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
 });
 
 test("開き直して案内を押さずに次へを押しても、保存されるstepは戻らず、最初のステップに戻れば続きからが使える", async ({ page }) => {
@@ -53,13 +53,13 @@ test("開き直して案内を押さずに次へを押しても、保存され�
   await expect(page.getByRole("button", { name: "続きから" })).toBeVisible();
   const before = saved.length;
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await expect.poll(() => saved.length).toBe(before + 1);
   expect(saved.at(-1)).toBe(2);
   // 進み始めたら案内は消え(学習中の表示領域を圧迫しない)、最初のステップに戻ると再び出る
   await expect(page.getByRole("button", { name: "続きから" })).toHaveCount(0);
   await page.getByRole("button", { name: "← 前へ" }).click();
-  await expect(page.getByText("ステップ1 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ1 / 11")).toBeVisible();
   await page.getByRole("button", { name: "続きから" }).click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
 });

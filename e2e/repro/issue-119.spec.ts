@@ -44,7 +44,8 @@ test("単元の最後のステップに着くと、単元完了の札が1枚だ�
     await next();
   }
 
-  await expect(page.getByText("ステップ10 / 10")).toBeVisible();
+  await post("借入金", "現金", "100000");
+  await expect(page.getByText("ステップ11 / 11")).toBeVisible();
   const burst = page.locator("[data-celebration]");
   await expect(burst.getByText("この単元を最後までやりきりました")).toHaveCount(1, { timeout: 4000 });
   await expect(burst.getByText("次のステップへ進めます")).toHaveCount(0);
@@ -53,7 +54,7 @@ test("単元の最後のステップに着くと、単元完了の札が1枚だ�
   await expect(burst).toHaveCount(0, { timeout: 5000 });
   await page.getByRole("button", { name: "← 前へ" }).click();
   await nextButton.click();
-  await expect(page.getByText("ステップ10 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ11 / 11")).toBeVisible();
   await page.waitForTimeout(300);
   await expect(burst).toHaveCount(0);
 });

@@ -8,7 +8,7 @@ test("導入が帳簿をつける目的に、ステップ2が原因と結果の�
   await expect(guide.locator("p", { hasText: "帳簿をつけるのは" })).toContainText("いつでも確かめられる");
 
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   const reason = guide.locator("p", { hasText: "2つの面" });
   await expect(reason).toContainText("原因");
   await expect(reason).toContainText("結果");

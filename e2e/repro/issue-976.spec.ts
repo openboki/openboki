@@ -69,5 +69,8 @@ test("ステップ8・9は、結果の表に出ている金額を写しても正
   await calc("680000");
   await expect(status).toContainText("できました");
   await next.click();
-  await expect(page.getByText("ステップ10 / 10")).toBeVisible();
+  // ステップ10は本文が科目と左右を示さない記帳(#977)
+  await expect(page.getByText("ステップ10 / 11")).toBeVisible();
+  await post("借入金", "現金", "100000");
+  await expect(page.getByText("ステップ11 / 11")).toBeVisible();
 });

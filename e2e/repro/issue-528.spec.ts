@@ -12,7 +12,7 @@ const userIdOf = async (context: BrowserContext) => {
 
 const progressOf = (userId: string) => db(`select status, step, reset_at is not null from unit_progress where user_id='${userId}' and unit_id='${UNIT}'`);
 
-// ステップ2を解いて進捗を作り、最後(index 9)まで終えた学習者にする
+// ステップ2を解いて進捗を作り、最後(index 10)まで終えた学習者にする
 const completeUnit = async (page: Page, context: BrowserContext) => {
   await page.addInitScript(() => localStorage.setItem("tutorial-state", JSON.stringify({ status: "done", enabled: true })));
   await page.goto(`/units/${UNIT}`);
@@ -28,7 +28,7 @@ const completeUnit = async (page: Page, context: BrowserContext) => {
   await page.getByRole("button", { name: "次へ →" }).click();
   await saved;
   const userId = await userIdOf(context);
-  db(`update unit_progress set status='completed', step=9 where user_id='${userId}' and unit_id='${UNIT}'`);
+  db(`update unit_progress set status='completed', step=10 where user_id='${userId}' and unit_id='${UNIT}'`);
   return userId;
 };
 
@@ -51,7 +51,7 @@ const expectFreshStart = async (page: Page) => {
   const loaded = page.waitForResponse((r) => r.url().includes("/rest/v1/unit_progress") && r.request().method() === "GET");
   await page.reload();
   await loaded;
-  await expect(page.getByText("ステップ1 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ1 / 11")).toBeVisible();
   await page.waitForTimeout(500);
   await expect(page.getByText("この単元は完了しています。")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "最後のステップを見る" })).toHaveCount(0);
@@ -63,7 +63,7 @@ test("別のタブで未完了に戻した単元は、古いタブで最後の�
   expect(progressOf(userId)).toEqual([["started", "0", "t"]]);
 
   await b.getByRole("button", { name: "最後のステップを見る" }).click();
-  await expect(b.getByText("ステップ10 / 10")).toBeVisible();
+  await expect(b.getByText("ステップ11 / 11")).toBeVisible();
   await expect(b.getByRole("alert").filter({ hasText: STALE })).toBeVisible();
   expect(progressOf(userId)).toEqual([["started", "0", "t"]]);
 
@@ -78,14 +78,14 @@ test("最後のステップを開いたままの古いタブで「← 前へ」�
   const b = await context.newPage();
   await b.goto(`/units/${UNIT}`);
   await b.getByRole("button", { name: "最後のステップを見る" }).click();
-  await expect(b.getByText("ステップ10 / 10")).toBeVisible();
+  await expect(b.getByText("ステップ11 / 11")).toBeVisible();
   await resetInA(context);
   expect(progressOf(userId)).toEqual([["started", "0", "t"]]);
 
   await b.getByRole("button", { name: "← 前へ" }).click();
-  await expect(b.getByText("ステップ9 / 10")).toBeVisible();
+  await expect(b.getByText("ステップ10 / 11")).toBeVisible();
   await expect(b.getByRole("alert").filter({ hasText: STALE })).toBeVisible();
   await b.getByRole("button", { name: "← 前へ" }).click();
-  await expect(b.getByText("ステップ8 / 10")).toBeVisible();
+  await expect(b.getByText("ステップ9 / 11")).toBeVisible();
   expect(progressOf(userId)).toEqual([["started", "0", "t"]]);
 });

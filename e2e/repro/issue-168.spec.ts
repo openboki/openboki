@@ -31,7 +31,7 @@ test("「← 前へ」で戻ったステップの財務諸表は、そのステ�
   await post(page, "支払家賃", "現金", 50000);
 
   await page.getByRole("button", { name: "← 前へ" }).click();
-  await expect(page.getByText("ステップ5 / 10").first()).toBeVisible();
+  await expect(page.getByText("ステップ5 / 11").first()).toBeVisible();
 
   const income = page.getByRole("region", { name: "損益計算書" });
   await expect(income).toContainText("売上");
@@ -51,7 +51,7 @@ test("「← 前へ」で戻ったステップの財務諸表は、そのステ�
 
   // 「次へ →」で進み直すと、後の仕訳は失われず元の残高に戻る
   await next(page);
-  await expect(page.getByText("ステップ6 / 10").first()).toBeVisible();
+  await expect(page.getByText("ステップ6 / 11").first()).toBeVisible();
   await expect(income).toContainText("支払家賃");
   await expect(page.getByRole("region", { name: "貸借対照表" })).toContainText("730,000");
 });
