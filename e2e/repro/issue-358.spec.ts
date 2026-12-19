@@ -2,12 +2,14 @@ import { expect, test } from "@playwright/test";
 import fs from "node:fs";
 
 const THEMES = ["town-shop", "ai-shu", "ledger-paper", "workbench"];
-const CHIPS = ["貸付金", "借入金", "受取利息", "支払利息"];
+// 4文字の科目名が2つある「当座預金と当座借越」の仕分けで確かめる(「貸したお金、借りたお金」の仕分けはIssue #911で記帳に変わった)
+const UNIT = "cash-and-deposits/checking-account";
+const PLACES: [string, string][] = [["当座預金", "資産"], ["当座借越", "負債"], ["現金", "資産"], ["買掛金", "負債"]];
 
 // 1280幅の仕分けボードで、箱に入れた科目のチップが科目名の途中で2行に折れていた
 test("箱に入れた科目名は1行で読める(1280幅、全テーマ)", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/units/receivables-and-payables/loans");
+  await page.goto(`/units/${UNIT}`);
   const banner = page.getByRole("button", { name: "今はしない" });
   if (await banner.isVisible()) await banner.click();
   const work = page.getByRole("region", { name: "ワークスペース" });
@@ -18,24 +20,14 @@ test("箱に入れた科目名は1行で読める(1280幅、全テーマ)", asyn
     await work.getByLabel("貸方の科目1").fill(c);
     await work.getByLabel("貸方の金額1").fill(amount);
     await work.getByRole("button", { name: "記帳する" }).click();
-    await expect(page.getByText("できました", { exact: true }).first()).toBeVisible();
   };
-  await next();
-  await post("貸付金", "普通預金", "100000");
-  await next();
-  for (const [el, v] of [["資産", "increase"], ["負債", "none"], ["純資産", "increase"], ["収益", "increase"], ["費用", "none"]]) await work.getByLabel(`${el}の予想`, { exact: true }).selectOption(v);
-  await work.getByRole("button", { name: "予想して記帳する" }).click();
-  await expect(page.getByText("できました", { exact: true }).first()).toBeVisible();
-  await next();
-  await post("支払利息", "普通預金", "3000");
-  await next();
-  await expect(page.getByText(/ステップ5 \/ 9/)).toBeVisible();
-  // ステップ5〜7は単元の答えに合わせて進める
-  const unit = JSON.parse(fs.readFileSync(".velite/units.json", "utf8")).find((u: { id: string }) => u.id === "receivables-and-payables/loans");
+  // 仕分けの前のステップは単元の答えに合わせて進める
+  const unit = JSON.parse(fs.readFileSync(".velite/units.json", "utf8")).find((u: { id: string }) => u.id === UNIT);
   const accounts: { id: string; name: string }[] = JSON.parse(fs.readFileSync(".velite/accounts.json", "utf8")).accounts;
   const nameOf = (id: string) => accounts.find((a) => a.id === id)!.name;
   const ELEMENT_LABELS: Record<string, string> = { asset: "資産", liability: "負債", equity: "純資産", revenue: "収益", expense: "費用" };
-  for (let i = 4; i < 7; i++) {
+  const classifyIndex = unit.steps.findIndex((s: { task: { type: string } }) => s.task.type === "classify");
+  for (let i = 0; i < classifyIndex; i++) {
     const t = unit.steps[i].task;
     if (t.type === "post") await post(nameOf(t.answer.debit[0].account), nameOf(t.answer.credit[0].account), String(t.answer.debit[0].amount));
     else if (t.type === "calc") {
@@ -45,11 +37,12 @@ test("箱に入れた科目名は1行で読める(1280幅、全テーマ)", asyn
       for (const [el, v] of Object.entries(t.answer)) await work.getByLabel(`${ELEMENT_LABELS[el]}の予想`, { exact: true }).selectOption(v as string);
       await work.getByRole("button", { name: "予想して記帳する" }).click();
     }
-    await expect(page.getByText("できました", { exact: true }).first()).toBeVisible();
+    if (t.type !== "observe") await expect(page.getByText("できました", { exact: true }).first()).toBeVisible();
     await next();
   }
+  await expect(page.getByText(new RegExp(`ステップ${classifyIndex + 1} /`))).toBeVisible();
   const board = work.getByRole("group", { name: "仕分けボード" });
-  for (const [chip, box] of [["貸付金", "資産"], ["借入金", "負債"], ["受取利息", "収益"], ["支払利息", "費用"]]) {
+  for (const [chip, box] of PLACES) {
     await board.getByRole("button", { name: chip, exact: true }).click();
     await board.getByRole("button", { name: `${box} ← ここに入れる`, exact: true }).click();
   }
@@ -57,7 +50,7 @@ test("箱に入れた科目名は1行で読める(1280幅、全テーマ)", asyn
     await page.evaluate((t) => {
       document.documentElement.dataset.theme = t;
     }, theme);
-    for (const chip of CHIPS) {
+    for (const [chip] of PLACES) {
       const { lines, overflow } = await board.getByRole("button", { name: chip, exact: true }).evaluate((el) => {
         const r = document.createRange();
         r.selectNodeContents(el);
