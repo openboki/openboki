@@ -3,7 +3,8 @@ import { units } from "#content";
 import { expect, it } from "vitest";
 import { coverageFindings } from "../../src/lib/answer-coverage";
 import { unitAccountList, unitsOfTopic } from "../../src/lib/content";
-import { givenAwayAnswers, openingGaps } from "../../src/lib/unit-review";
+import { computeBalances } from "../../src/lib/ledger";
+import { givenAwayAnswers, openingGaps, unitEntries } from "../../src/lib/unit-review";
 
 // UNIT=<単元ID>(カンマ区切り)で対象を絞る。指定が無ければ全単元
 // vitestは通ったテストのconsole.logを出さないことがあるので、標準出力へ直接書く
@@ -34,6 +35,17 @@ it("誤答の網羅", () => {
     return list.length ? [`  ${u.id}(前の単元 ${prev.id})\n${list.map((g) => `    ${(accountsOf(u).get(g.account) ?? accountsOf(prev).get(g.account))?.name ?? g.account}: 前の終わり${g.before.toLocaleString("ja-JP")} → 開始${g.opening.toLocaleString("ja-JP")}`).join("\n")}`] : [];
   });
   out(`\n== 参考(前の単元の終わりと開始残高の差のうち、最初のステップの本文に金額が出てこないもの): ${gaps.length}単元 ==\n${gaps.join("\n")}`);
+  // 次の単元の開始残高にそのまま写せるよう、指定した単元を解き終えたときの残高を出す
+  if (only) {
+    for (const u of targets) {
+      const accounts = accountsOf(u);
+      const lines = [...computeBalances(u.scenario.opening, unitEntries(u), accounts)]
+        .filter(([, amount]) => amount !== 0)
+        // 評価勘定は残高を負で持つ。開始残高は科目自体が増える側の金額で書くので、符号を戻す
+        .map(([id, amount]) => `    - { account: ${id}, amount: ${accounts.get(id)?.contra ? -amount : amount} }  # ${accounts.get(id)?.name ?? id}`);
+      out(`\n== ${u.id}を解き終えたときの残高 ==\n${lines.join("\n")}`);
+    }
+  }
   const findings = all.filter((f) => !advisory(f));
   print("参考(前提の単元で誤解が付く取り違え。この取引に当てはまるものだけ足す)", all.filter(advisory));
   print("誤答の網羅漏れ", findings);
