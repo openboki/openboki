@@ -1,5 +1,5 @@
 import type { Progress } from "@/lib/progress";
-import { FIRST_UNIT_AFTER_TUTORIAL, TUTORIAL_UNIT_ID } from "@/lib/tutorial-store";
+import { FIRST_UNIT_AFTER_TUTORIAL, TUTORIAL_UNIT_ID, type TutorialStatus } from "@/lib/tutorial-store";
 
 export interface HomeStartUnit {
   title: string;
@@ -17,19 +17,21 @@ export interface HomeStartTarget {
 export function homeStartTarget(
   units: Record<string, HomeStartUnit>,
   progress: Progress["units"],
-  tourPending: boolean,
+  tourStatus: TutorialStatus,
   recorded: string[] = [],
 ): HomeStartTarget | "all-done" | null {
   // コンテンツから消えた単元の進捗は無視する。ツアーが済んでいないチュートリアルは
   // 開くとステップ0から始まり直す(#44)ので、「続きから」を約束しない(Issue #317)
   const tutorialStarted = ([id, u]: [string, { status: string }]) => id === TUTORIAL_UNIT_ID && u.status === "started";
+  const tourPending = tourStatus === "pending";
   let latest = Object.entries(progress)
     .filter((entry) => units[entry[0]] && !(tourPending && tutorialStarted(entry)))
     .sort(([, a], [, b]) => b.updatedAt.localeCompare(a.updatedAt));
   // ツアーを「閉じる」で抜けたチュートリアルはstartedのまま残るので、他の単元の進捗があればそちらを優先する(Issue #695)
   if (latest.some((entry) => !tutorialStarted(entry))) latest = latest.filter((entry) => !tutorialStarted(entry));
   const started = latest.find(([, u]) => u.status === "started");
-  if (started) return { label: "続きから", unitId: started[0] };
+  // ツアーを最後まで済ませたなら、残りは読むだけのステップなので完了と同じく次の単元を勧める(Issue #1049)
+  if (started && !(tourStatus === "done" && tutorialStarted(started))) return { label: "続きから", unitId: started[0] };
   const completedId = latest[0]?.[0];
   if (!completedId) {
     // 未完了に戻した単元はprogressから外れるが、記録のある学習者なので初めての人として扱わない(Issue #656)

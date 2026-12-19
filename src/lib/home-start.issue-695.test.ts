@@ -18,11 +18,11 @@ describe("ツアーが済んだ後のトップの最初の導線", () => {
       "tutorial/first-entry": tutorialStarted,
       "cash/a": { status: "completed", step: 7, updatedAt: "2026-12-08T21:30:00Z" },
     };
-    expect(homeStartTarget(units, progress, false)).toEqual({ label: "次の単元へ", unitId: "cash/b" });
+    expect(homeStartTarget(units, progress, "done")).toEqual({ label: "次の単元へ", unitId: "cash/b" });
   });
 
-  it("他の進捗が無ければ、チュートリアルの続きを勧める", () => {
+  it("ツアーをスキップして他の進捗が無ければ、チュートリアルの続きを勧める", () => {
     const progress: Progress["units"] = { "tutorial/first-entry": tutorialStarted };
-    expect(homeStartTarget(units, progress, false)).toEqual({ label: "続きから", unitId: "tutorial/first-entry" });
+    expect(homeStartTarget(units, progress, "skipped")).toEqual({ label: "続きから", unitId: "tutorial/first-entry" });
   });
 });
