@@ -57,6 +57,18 @@ wrong_patterns:
   - match: { debit: [{ account: shipping_expense }] }
     misconception: incidental_cost_separate
     feedback: この取引の運賃はお店が負担するので、豆の値段の一部です。発送費ではなく、仕入に含めて52,000にしましょう。
+  - match: { debit: [{ account: travel_expense }] }
+    misconception: incidental_cost_separate
+    feedback: この取引の運賃はお店が負担するので、豆の値段の一部です。別の費用に分けず、仕入に含めて52,000にしましょう。
+  - match: { debit: [{ account: communication_expense }] }
+    misconception: incidental_cost_separate
+    feedback: この取引の運賃はお店が負担するので、豆の値段の一部です。別の費用に分けず、仕入に含めて52,000にしましょう。
+  - match: { debit: [{ account: miscellaneous_loss }] }
+    misconception: incidental_cost_separate
+    feedback: この取引の運賃はお店が負担するので、豆の値段の一部です。別の費用に分けず、仕入に含めて52,000にしましょう。
+  - match: { debit: [{ account: supplies_expense }] }
+    misconception: incidental_cost_separate
+    feedback: この取引の運賃はお店が負担するので、豆の値段の一部です。別の費用に分けず、仕入に含めて52,000にしましょう。
   - match: { debit: [{ account: advances_paid }] }
     misconception: own_shipping_as_advance
     feedback: 立替金は、相手が負担する運賃を代わりに払い、後で返してもらうときの科目です。この取引の運賃2,000はお店が負担するので返ってこず、豆の値段の一部として仕入に含めます。仕入は52,000です。
@@ -263,6 +275,9 @@ wrong_patterns:
   - match: { debit: [{ account: accounts_payable }], credit: [{ account: purchases }] }
     misconception: purchase_sales_return_confused
     feedback: それは問屋に豆を返したときの形です。今度はお客さんに売った菓子が戻ってきたので、取り消すのは元の「左に売掛金、右に売上」の行です。左右を逆にして、左に売上5,000、右に売掛金5,000です。
+  - match: { debit: [{ account: shipping_expense }] }
+    misconception: return_as_new_transaction
+    feedback: 菓子が戻ってきても、運賃のような費用が新しく生まれたわけではありません。返品は元の売上を取り消す逆仕訳なので、左に売上5,000を書きます。
   - match: { debit: [{ account: purchases }] }
     misconception: return_as_new_transaction
     feedback: お客さんから戻ってきた菓子を「仕入れた」わけではありません。元の売上を取り消すので、左に売上を書きます。
@@ -272,6 +287,9 @@ wrong_patterns:
   - match: { debit: [{ account: bad_debt_loss }] }
     misconception: return_as_bad_debt
     feedback: 貸倒損失は、売ったままお客さんから代金を回収できなくなったときの損です。菓子が返されたのは売ったこと自体の取り消しなので、損ではなく元の売上を逆に書いて消します。左は売上5,000です。
+  - match: { credit: [{ account: purchases }] }
+    misconception: purchase_sales_return_confused
+    feedback: 戻ってきたのはお客さんに売った菓子で、問屋から仕入れた豆ではないので、仕入は動きません。売上の返品は、売ったときに書いた売掛金(受け取る権利)を減らします。左は売上5,000、右は売掛金5,000です。
   - match: { credit: [{ account: cash }] }
     misconception: receivable_is_cash
     feedback: 掛けで売った菓子なので、代金はまだ受け取っておらず、返されても現金は動きません。減るのは売掛金(受け取る権利)です。
@@ -338,6 +356,7 @@ type: classify
 accounts: [shipping_expense, purchases, accounts_payable, accounts_receivable]
 misconceptions:
   shipping_expense:
+    asset: expense_as_asset
     liability: expense_as_liability
   purchases:
     asset: purchase_is_asset
