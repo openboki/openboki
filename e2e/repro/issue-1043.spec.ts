@@ -28,7 +28,7 @@ test("ヴェネツィア式とパチョーリ ステップ6で胡椒の損の振
   // 次のステップの振替(利益と損失 10 / 胡椒 10)だけを先に書く
   await work.getByLabel("借方の科目1").fill("利益と損失");
   await work.getByLabel("借方の金額1").fill("10");
-  await work.getByLabel("貸方の科目1").fill("胡椒(アレクサンドリア航海)");
+  await work.getByLabel("貸方の科目1").fill("胡椒(ベイルート航海)");
   await work.getByLabel("貸方の金額1").fill("10");
   await work.getByRole("button", { name: "記帳する" }).click();
   await expect(status).toBeVisible();
@@ -37,7 +37,7 @@ test("ヴェネツィア式とパチョーリ ステップ6で胡椒の損の振
   await expect(status).not.toContainText("航海の口を取り違える");
 
   // 逆向き(胡椒 10 / 利益と損失 10)は、左に残っている損を左に重ねる誤り
-  await work.getByLabel("借方の科目1").fill("胡椒(アレクサンドリア航海)");
+  await work.getByLabel("借方の科目1").fill("胡椒(ベイルート航海)");
   await work.getByLabel("貸方の科目1").fill("利益と損失");
   await work.getByRole("button", { name: "記帳する" }).click();
   await expect(status).not.toContainText("左に30を書くのは胡椒ではなく絹のページです");

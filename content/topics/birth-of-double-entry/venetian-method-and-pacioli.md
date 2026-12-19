@@ -28,7 +28,7 @@ scenario:
     - { id: giovanni, name: ジョヴァンニ, reading: [じょばんに], element: asset, why: 彼がこちらに負う残高を置く人名勘定です。, concepts: [personal_account] }
     - { id: niccolo, name: ニッコロ, reading: [にころ], element: liability, why: こちらが彼に負う残高を置く人名勘定です。, concepts: [personal_account] }
     - { id: cloth_venture, name: 絹(フランドル航海), reading: [きぬ], element: asset, mixed: true, why: 航海1口にかかった額と売った額を集める口別の勘定です。, concepts: [venture_accounting] }
-    - { id: pepper_voyage, name: 胡椒(アレクサンドリア航海), reading: [こしょう], element: asset, mixed: true, why: 航海1口にかかった額と売った額を集める口別の勘定です。, concepts: [venture_accounting] }
+    - { id: pepper_voyage, name: 胡椒(ベイルート航海), reading: [こしょう], element: asset, mixed: true, why: 航海1口にかかった額と売った額を集める口別の勘定です。, concepts: [venture_accounting] }
     - { id: profit_and_loss, name: 利益と損失, reading: [りえきとそんしつ], element: equity, why: 口ごとのもうけと損を1つのページに集め、帳簿を閉じるときに元手へ移します。, concepts: [profit_and_loss_account] }
     - { id: owner_capital, name: 元手, reading: [もとで], element: equity, why: 商人が店に入れた財産と、そこに積み上がったもうけです。, concepts: [equity] }
   opening:
@@ -51,7 +51,7 @@ book
 
 この単元では、『スンマ』が書いた「ヴェネツィア式」の手順で、覚え書きの今年の行を仕訳帳と元帳へ写し、1年の終わりに帳簿を閉じるところまでを体験します。
 
-結果の元帳には、先祖の時代と同じく胡椒の航海のページがあります。こちらは売れ残った最後の袋が倉庫で傷んで売り物にならず、今年口を閉じて10[[ducat]]の損になっています。
+結果の元帳には、絹のほかに胡椒(ベイルート航海)のページがあり、左に10残っています。先祖の代のアレクサンドリア航海とは別の口で、この主人が去年ベイルートへ送った航海です。袋のほとんどは去年のうちに売れましたが、売れ残った最後の袋が倉庫で傷んで売り物にならず、今年この口を閉じて10[[ducat]]の損になります。
 
 取引相手のジョヴァンニとニッコロは、先祖の代から付き合いのある家です。どちらの家も当主が代々同じ名を継いでいるので、[[personal_account|人名勘定]]のページは1385年と同じ名前のままです。
 
@@ -100,7 +100,7 @@ wrong_patterns:
     feedback: 絹を買った相手はニッコロです。ジョヴァンニのページは彼との貸し借りだけを書く場所です。この取引では左が絹、右がニッコロです。
   - match: { debit: [{ account: pepper_voyage }] }
     misconception: venture_account_mixed
-    feedback: 買ったのは絹で、フランドルへ送る口です。かかった額はその商品の口の左に書くので、左は胡椒ではなく絹(フランドル航海)のページです。胡椒のページには、アレクサンドリア航海の分だけを書きます。
+    feedback: 買ったのは絹で、フランドルへ送る口です。かかった額はその商品の口の左に書くので、左は胡椒ではなく絹(フランドル航海)のページです。胡椒のページには、ベイルート航海の分だけを書きます。
   - match: { unbalanced: true }
     feedback: 借方と貸方には同じ額を書きます。どちらも100にしましょう。
 hint: 「Per 絹 // A ニッコロ、100」。Perが左、Aが右です。
@@ -224,7 +224,7 @@ success: 絹のページが0になり、利益と損失の右に30が入りま�
 ```illustration
 pepper-sack
 ```
-胡椒の口は、売れ残っていた最後の袋が倉庫で傷み、売り物になりませんでした。もう売る物が無いので、この口は今年閉じます。ページは左に10残ったままで、これがこの口の損です。
+胡椒(ベイルート航海)の口は、去年売れ残った最後の袋が倉庫で傷み、売り物になりませんでした。もう売る物が無いので、この口は今年閉じます。ページは左に10残ったままで、これがこの口の損です。
 
 損は利益と損失のページの左へ集めます。「Per 利益と損失 // A 胡椒、10」と仕訳帳に書き、元帳へ写しました。利益と損失のページは右30、左10で、右に20残っています。
 

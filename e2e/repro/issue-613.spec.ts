@@ -25,7 +25,7 @@ test("口の取り違えとかかった額の振替に誤解の説明が付く",
   await next.click();
 
   // ステップ3: 胡椒の口に書く
-  await post(page, ["胡椒(アレクサンドリア航海)", "100"], ["ニッコロ", "100"]);
+  await post(page, ["胡椒(ベイルート航海)", "100"], ["ニッコロ", "100"]);
   await expect(miss).toBeVisible();
   await expect(miss).toContainText("航海の口を取り違える");
   await post(page, ["絹(フランドル航海)", "100"], ["ニッコロ", "100"]);
@@ -41,7 +41,7 @@ test("口の取り違えとかかった額の振替に誤解の説明が付く",
   await next.click();
 
   // ステップ6: 胡椒の口から移す / かかった額100を移す
-  await post(page, ["胡椒(アレクサンドリア航海)", "30"], ["利益と損失", "30"]);
+  await post(page, ["胡椒(ベイルート航海)", "30"], ["利益と損失", "30"]);
   await expect(miss).toContainText("航海の口を取り違える");
   await post(page, ["絹(フランドル航海)", "100"], ["利益と損失", "100"]);
   await expect(miss).toContainText("かかった額がもうけ");
