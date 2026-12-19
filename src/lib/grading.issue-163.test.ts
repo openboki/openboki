@@ -43,13 +43,13 @@ describe("仕訳の取り違えに、誤解と説明が付く", () => {
 });
 
 describe("loansのpost以外の取り違え", () => {
-  it("ステップ5: 月数をそのまま掛けた36000に、÷12を指す説明が出る", () => {
+  it("ステップ5: 月数をそのまま掛けた18000に、÷12を指す説明が出る", () => {
     const t = task(LOANS, 4);
     if (t.type !== "calc") throw new Error("calcではない");
-    const result = gradeCalc(t, 36000);
+    const result = gradeCalc(t, 18000);
     expect(result.correct).toBe(false);
     expect(result.misconception).toBe("interest_months_not_divided");
-    expect(result.feedback).toContain("6/12");
+    expect(result.feedback).toContain("3/12");
   });
 
   it("ステップ7: 資産だけ「変わらない」にすると、資産が減る説明が出る", () => {

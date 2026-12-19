@@ -30,7 +30,7 @@ test("貸付金を正しく減らし受取利息も足した仕訳に「受取�
   await post();
   await ok();
   await next.click();
-  await work.getByPlaceholder("金額(円)").fill("3000");
+  await work.getByPlaceholder("金額(円)").fill("1500");
   await work.getByRole("button", { name: "確認する" }).click();
   await ok();
   await next.click();

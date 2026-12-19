@@ -58,7 +58,7 @@ test("仕分けで貸付金を費用に入れる、受取利息と支払利息�
   await post(page, ["支払利息", "3000"], ["普通預金", "3000"]);
   await expect(done).toBeVisible();
   await next.click();
-  await work.getByPlaceholder("金額(円)").fill("3000");
+  await work.getByPlaceholder("金額(円)").fill("1500");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(done).toBeVisible();
   await next.click();
