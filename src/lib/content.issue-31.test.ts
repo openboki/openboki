@@ -7,7 +7,8 @@ describe("nextUnit", () => {
     ["merchandise/three-account-method", "merchandise/credit-transactions"],
     ["cash-and-deposits/petty-cash", "receivables-and-payables/loans"],
     ["receivables-and-payables/temporary-and-deposits", "receivables-and-payables/promissory-notes"],
-    ["receivables-and-payables/promissory-notes", "depreciation/what-is-depreciation"],
+    ["receivables-and-payables/promissory-notes", "receivables-and-payables/electronic-records"],
+    ["receivables-and-payables/electronic-records", "depreciation/what-is-depreciation"],
   ])("%sの次は%s", (from, to) => {
     expect(nextUnit(unitMap.get(from)!)?.id).toBe(to);
   });
