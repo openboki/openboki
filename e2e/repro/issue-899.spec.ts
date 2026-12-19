@@ -29,7 +29,7 @@ test("ヴェネツィア式とパチョーリ ステップ6で絹30に胡椒の�
   await work.getByLabel("借方の科目1").fill("絹(フランドル航海)");
   await work.getByLabel("借方の金額1").fill("30");
   await work.getByRole("button", { name: "行を追加" }).first().click();
-  await work.getByLabel("借方の科目2").fill("胡椒(アレクサンドリア航海)");
+  await work.getByLabel("借方の科目2").fill("胡椒(ベイルート航海)");
   await work.getByLabel("借方の金額2").fill("10");
   await work.getByLabel("貸方の科目1").fill("利益と損失");
   await work.getByLabel("貸方の金額1").fill("40");
@@ -43,7 +43,7 @@ test("ヴェネツィア式とパチョーリ ステップ6で絹30に胡椒の�
   await work.getByLabel("借方の科目2").fill("利益と損失");
   await work.getByLabel("貸方の金額1").fill("30");
   await work.getByRole("button", { name: "行を追加" }).nth(1).click();
-  await work.getByLabel("貸方の科目2").fill("胡椒(アレクサンドリア航海)");
+  await work.getByLabel("貸方の科目2").fill("胡椒(ベイルート航海)");
   await work.getByLabel("貸方の金額2").fill("10");
   await work.getByRole("button", { name: "記帳する" }).click();
   await expect(status).toContainText("胡椒の行と利益と損失の左の行は消しましょう");
