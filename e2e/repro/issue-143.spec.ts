@@ -22,13 +22,13 @@ test("仕入と売上 ステップ4・5: 売上と仕入の差の金額が食い
   await next.click();
   await post("仕入", "現金", "30000");
   await next.click();
-  for (const [label, value] of [["資産", "減る"], ["負債", "変わらない"], ["純資産", "減る"], ["収益", "変わらない"], ["費用", "増える"]]) {
+  await post("仕入", "現金", "20000");
+  await next.click();
+  for (const [label, value] of [["資産", "増える"], ["負債", "変わらない"], ["純資産", "増える"], ["収益", "増える"], ["費用", "変わらない"]]) {
     await work.getByLabel(`${label}の予想`, { exact: true }).locator("visible=true").selectOption({ label: value });
   }
   await work.getByRole("button", { name: "予想して記帳する" }).click();
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
-  await next.click();
-  await post("現金", "売上", "90000");
   await expect(status.filter({ hasText: "この差が商品のもうけ" }).filter({ hasText: "今月の豆と菓子の売上90,000" })).toBeVisible();
   await expect(status.filter({ hasText: "170,000と仕入50,000" })).toHaveCount(0);
 

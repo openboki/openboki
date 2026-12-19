@@ -27,13 +27,13 @@ test("390pxで下段の箱へ長押しドラッグすると、ページが動か
   await next();
   await post("仕入", "現金", "30000");
   await next();
-  for (const [name, v] of [["資産", "decrease"], ["負債", "none"], ["純資産", "decrease"], ["収益", "none"], ["費用", "increase"]]) {
+  await post("仕入", "現金", "20000");
+  await next();
+  for (const [name, v] of [["資産", "increase"], ["負債", "none"], ["純資産", "increase"], ["収益", "increase"], ["費用", "none"]]) {
     await page.getByLabel(`${name}の予想`, { exact: true }).selectOption(v);
   }
   await page.getByRole("button", { name: "予想して記帳する" }).click();
   await done();
-  await next();
-  await post("現金", "売上", "90000");
   await next();
   await page.getByPlaceholder("金額(円)").fill("40000");
   await page.getByRole("button", { name: "確認する" }).click();

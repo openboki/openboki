@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import { accountMap, unitMap } from "./content";
 import { gradePost } from "./grading";
 
-// Issue #995: 「仕入と売上」のステップ4(現金で売る)で借方の現金を普通預金と書くと、5要素の動きが合うので汎用文だけが出ていた。
-// ステップ2(現金で仕入れる)の貸方には同じ取り違えの誤解deposit_is_cashが付くので、ステップ4の借方にも同じ誤解を付ける
+// Issue #995: 「仕入と売上」で現金を普通預金と書くと、5要素の動きが合うので汎用文だけが出ていた。
+// 現金の記帳にはすべて現金と普通預金の取り違えの誤解deposit_is_cashを付ける
+// (売上の記帳は#980で予想に変わったので、2つの仕入の記帳で見る)
 const unit = unitMap.get("merchandise/three-account-method")!;
 
 function postTask(prefix: string) {
@@ -12,35 +13,17 @@ function postTask(prefix: string) {
   return t;
 }
 
-const sell = () => postTask("コーヒー豆と焼き菓子");
-
-describe("仕入と売上 ステップ4: 豆と菓子が売れる", () => {
-  it("普通預金90,000 / 売上90,000に、現金と普通預金の取り違えの誤解が付く", () => {
-    const r = gradePost(sell(), { debit: [{ account: "bank_deposit", amount: 90000 }], credit: [{ account: "sales", amount: 90000 }] }, accountMap);
+describe("仕入と売上: 現金の記帳", () => {
+  it("ステップ3の仕入20,000 / 普通預金20,000に、現金と普通預金の取り違えの誤解が付く", () => {
+    const r = gradePost(postTask("焼き菓子"), { debit: [{ account: "purchases", amount: 20000 }], credit: [{ account: "bank_deposit", amount: 20000 }] }, accountMap);
     expect(r.correct).toBe(false);
     expect(r.misconception).toBe("deposit_is_cash");
-    expect(r.feedback).toContain("現金で受け取");
+    expect(r.feedback).toContain("現金で支払");
   });
 
-  it("現金45,000・普通預金45,000 / 売上90,000にも同じ誤解が付く", () => {
-    const r = gradePost(
-      sell(),
-      {
-        debit: [
-          { account: "cash", amount: 45000 },
-          { account: "bank_deposit", amount: 45000 },
-        ],
-        credit: [{ account: "sales", amount: 90000 }],
-      },
-      accountMap,
-    );
-    expect(r.correct).toBe(false);
-    expect(r.misconception).toBe("deposit_is_cash");
-  });
-
-  it("貸借が逆の売上90,000 / 現金90,000は、これまでどおり貸借逆の誤解を返す", () => {
-    const r = gradePost(sell(), { debit: [{ account: "sales", amount: 90000 }], credit: [{ account: "cash", amount: 90000 }] }, accountMap);
-    expect(r.misconception).toBe("debit_means_increase");
+  it("ステップ3の貸借が逆の現金20,000 / 仕入20,000は、これまでどおり貸借逆の誤解を返す", () => {
+    const r = gradePost(postTask("焼き菓子"), { debit: [{ account: "cash", amount: 20000 }], credit: [{ account: "purchases", amount: 20000 }] }, accountMap);
+    expect(r.misconception).toBe("outflow_on_debit");
   });
 
   it("ステップ2の仕入30,000 / 普通預金30,000は、これまでどおり同じ誤解を返す", () => {

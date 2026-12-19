@@ -19,14 +19,14 @@ test("利益と損失をまたいだ行の増減は純資産の向きで読め�
   await journal("仕入", "現金", "30000");
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await next.click();
-  const picks: [string, string][] = [["資産", "減る"], ["負債", "変わらない"], ["純資産", "減る"], ["収益", "変わらない"], ["費用", "増える"]];
-  for (const [element, label] of picks) await work.getByLabel(`${element}の予想`, { exact: true }).selectOption({ label });
-  await work.getByRole("button", { name: "予想して記帳する" }).click();
+  await journal("仕入", "現金", "20000");
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await next.click();
 
-  // 損失 → 利益
-  await journal("現金", "売上", "90000");
+  // 損失 → 利益(売上は予想して記帳する)
+  const picks: [string, string][] = [["資産", "増える"], ["負債", "変わらない"], ["純資産", "増える"], ["収益", "増える"], ["費用", "変わらない"]];
+  for (const [element, label] of picks) await work.getByLabel(`${element}の予想`, { exact: true }).selectOption({ label });
+  await work.getByRole("button", { name: "予想して記帳する" }).click();
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   const profit = netIncomeRow("当期純利益");
   await expect(profit).toContainText("70,000");

@@ -16,12 +16,12 @@ test("仕分けで売上を負債に入れた誤答に誤解の説明が付く",
   };
   await post("仕入", "現金", "30000");
   await next.click();
-  for (const [k, v] of Object.entries({ 資産: "減る", 負債: "変わらない", 純資産: "減る", 収益: "変わらない", 費用: "増える" })) {
+  await post("仕入", "現金", "20000");
+  await next.click();
+  for (const [k, v] of Object.entries({ 資産: "増える", 負債: "変わらない", 純資産: "増える", 収益: "増える", 費用: "変わらない" })) {
     await work.getByRole("combobox", { name: `${k}の予想`, exact: true }).selectOption({ label: v });
   }
   await work.getByRole("button", { name: "予想して記帳する" }).click();
-  await next.click();
-  await post("現金", "売上", "90000");
   await next.click();
   await work.getByPlaceholder(/金額/).fill("40000");
   await work.getByRole("button", { name: "確認する" }).click();

@@ -29,26 +29,26 @@ test("ステップ4の本文が売上を右と先に言わず、仕入を減ら�
   await expect(status).toContainText("できました");
   await next.click();
 
-  // ステップ3: 予想の課題
+  // ステップ3: 焼き菓子の仕入の記帳(#980で予想から記帳に変わった)。本文は科目と左右を先に言わない
   await expect(page.getByText(/ステップ3 \//)).toBeVisible();
-  await work.getByRole("button", { name: "わかった" }).click({ timeout: 3000 }).catch(() => {});
-  for (const [k, v] of [["資産", "減る"], ["負債", "変わらない"], ["純資産", "減る"], ["収益", "変わらない"], ["費用", "増える"]]) {
-    await work.getByLabel(`${k}の予想`, { exact: true }).selectOption({ label: v });
-  }
-  await work.getByRole("button", { name: "予想して記帳する" }).click();
+  await expect(guide).not.toContainText("仕入を左に");
+  await post("仕入", "現金", 20000);
   await expect(status).toContainText("できました");
   await next.click();
 
-  // ステップ4: 仕入を減らさないことと売上の左右を本文が先に言わない。ヒントには残す
+  // ステップ4: 売上の予想(#980で記帳から予想に変わった)。仕入を減らさないことを本文が先に言わない。ヒントには残す
   await expect(page.getByText(/ステップ4 \//)).toBeVisible();
+  await work.getByRole("button", { name: "わかった" }).click({ timeout: 3000 }).catch(() => {});
   await expect(guide).not.toContainText("「売上」を右に書くだけです");
   await expect(guide).not.toContainText("仕入を減らしたりはしません");
+  await expect(guide).not.toContainText("仕入は動かしません");
   await expect(guide).toContainText("仕入を減らす必要はあるでしょうか");
-  await post("現金", "仕入", 90000);
+  for (const [k, v] of [["資産", "増える"], ["負債", "変わらない"], ["純資産", "増える"], ["収益", "増える"], ["費用", "減る"]]) {
+    await work.getByLabel(`${k}の予想`, { exact: true }).selectOption({ label: v });
+  }
+  await work.getByRole("button", { name: "予想して記帳する" }).click();
   await expect(status).toContainText("もう一歩");
   await expect(status).toContainText("よくある思い込み: 仕入は資産");
   await guide.getByRole("button", { name: "ヒントを見る" }).click();
-  await expect(guide).toContainText("左に現金90,000、右に売上90,000");
-  await post("現金", "売上", 90000);
-  await expect(status).toContainText("できました");
+  await expect(guide).toContainText("仕入は動かしません");
 });

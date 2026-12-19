@@ -27,11 +27,11 @@ function ide(page: Page) {
     await expect(status).toContainText(phrase);
     await expect(status).not.toContainText("結果の表で何が動くはずかを考えて");
   };
-  return { next, post, passed, predict, calc, specific };
+  return { next, post, passed, predict, calc, specific, status };
 }
 
 test("最初の単元・三分法・現金過不足の自然な誤答に、汎用文でない説明を返す", async ({ page }) => {
-  const { next, post, passed, predict, calc, specific } = ide(page);
+  const { next, post, passed, predict, calc, specific, status } = ide(page);
   await page.goto("/units/bookkeeping-basics/five-elements");
   await next.click();
   await post("現金", "資本金", "1000000");
@@ -55,10 +55,15 @@ test("最初の単元・三分法・現金過不足の自然な誤答に、汎�
   await post("仕入", "現金", "30000");
   await passed();
   await next.click();
-  await predict(["減る", "変わらない", "減る", "変わらない", "増える"]);
+  await post("仕入", "現金", "20000");
+  await passed();
   await next.click();
-  await specific("現金", "資本金", "90000", "あなたが出した元手");
-  await specific("現金", "借入金", "90000", "返す必要のないお金");
+  // 売上の予想で、受け取った代金を借入金のように負債と見る・収益と見ない誤答(#980で記帳から予想に変わった)
+  await predict(["増える", "増える", "増える", "変わらない", "変わらない"]);
+  await expect(status.getByText("もう一歩", { exact: true })).toBeVisible();
+  await expect(status).toContainText("返す必要のないお金");
+  await expect(status).toContainText("あなたが出した元手");
+  await expect(status).not.toContainText("結果の表で何が動くはずかを考えて");
 
   await page.goto("/units/cash-and-deposits/cash-over-and-short");
   await next.click();
