@@ -10,10 +10,10 @@ const units: Record<string, HomeStartUnit> = {
 
 describe("未完了に戻した単元だけが記録の学習者", () => {
   it("チュートリアルではなく、戻した単元を出す", () => {
-    expect(homeStartTarget(units, {}, false, ["basics/b"])).toEqual({ label: "続きから", unitId: "basics/b" });
+    expect(homeStartTarget(units, {}, "done", ["basics/b"])).toEqual({ label: "続きから", unitId: "basics/b" });
   });
 
   it("記録がチュートリアルだけなら、これまでどおりチュートリアルを勧める", () => {
-    expect(homeStartTarget(units, {}, true, ["tutorial/first-entry"])).toBeNull();
+    expect(homeStartTarget(units, {}, "pending", ["tutorial/first-entry"])).toBeNull();
   });
 });

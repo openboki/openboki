@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 export function HomeStart({ units }: { units: Record<string, HomeStartUnit> }) {
   // nullは進捗なし(チュートリアル)。読み込む前にチュートリアルを押せると、学習中の人もツアーへ飛ぶ(Issue #441)
   const [target, setTarget] = useState<HomeStartTarget | "all-done" | "loading" | null>("loading");
-  const tourPending = useTutorialState().status === "pending";
+  const tourStatus = useTutorialState().status;
 
   useEffect(() => {
     // 水和の直後はtutorialがサーバーの値(done)なので、その回の結果は捨てる
@@ -20,7 +20,7 @@ export function HomeStart({ units }: { units: Record<string, HomeStartUnit> }) {
     fetchProgress()
       .then((p) => {
         if (cancelled) return;
-        setTarget(p ? homeStartTarget(units, p.units, tourPending, p.recorded) : null);
+        setTarget(p ? homeStartTarget(units, p.units, tourStatus, p.recorded) : null);
       })
       .catch((e: Error) => {
         console.error(e);
@@ -29,7 +29,7 @@ export function HomeStart({ units }: { units: Record<string, HomeStartUnit> }) {
     return () => {
       cancelled = true;
     };
-  }, [units, tourPending]);
+  }, [units, tourStatus]);
 
   return (
     <div className="space-y-2">
