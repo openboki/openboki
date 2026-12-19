@@ -12,7 +12,7 @@ test("ステップ3の予想は資産だけで記帳できる", async ({ page })
   await work.getByRole("button", { name: "記帳する" }).click();
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   await expect(work.getByLabel("資産の予想", { exact: true })).toBeVisible();
   for (const el of ["負債", "純資産", "収益", "費用"]) await expect(work.getByLabel(`${el}の予想`, { exact: true })).toHaveCount(0);
   await work.getByLabel("資産の予想", { exact: true }).selectOption({ label: "変わらない" });

@@ -21,8 +21,8 @@ test("完了済みで範囲外のstepでも「この単元は完了していま�
 
   const token = (await context.cookies()).filter((c) => c.name.includes("auth-token")).sort((a, b) => (a.name < b.name ? -1 : 1)).map((c) => c.value).join("");
   const userId = JSON.parse(Buffer.from(decodeURIComponent(token).replace(/^base64-/, ""), "base64url").toString()).user.id;
-  // 最後まで終えた学習者を模す(10ステップの単元の最後はindex 9)
-  db(`update unit_progress set status='completed', step=9 where user_id='${userId}' and unit_id='${UNIT}'`);
+  // 最後まで終えた学習者を模す(11ステップの単元の最後はindex 10)
+  db(`update unit_progress set status='completed', step=10 where user_id='${userId}' and unit_id='${UNIT}'`);
   await page.evaluate(() => sessionStorage.clear());
   await page.reload();
   await expect(page.getByText("この単元は完了しています。")).toBeVisible();
@@ -37,5 +37,5 @@ test("完了済みで範囲外のstepでも「この単元は完了していま�
     await expect(page.getByRole("button", { name: "最後のステップを見る" })).toBeVisible();
   }
   // DBも最後の位置に直っている
-  await expect.poll(() => db(`select status, step from unit_progress where user_id='${userId}' and unit_id='${UNIT}'`)).toEqual([["completed", "9"]]);
+  await expect.poll(() => db(`select status, step from unit_progress where user_id='${userId}' and unit_id='${UNIT}'`)).toEqual([["completed", "10"]]);
 });

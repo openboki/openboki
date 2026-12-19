@@ -23,7 +23,7 @@ const completeUnit = async (page: Page, context: BrowserContext) => {
   await work.getByRole("button", { name: "記帳する", exact: true }).click();
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await saved;
-  db(`update unit_progress set status='completed', step=9 where user_id='${await userIdOf(context)}' and unit_id='${UNIT}'`);
+  db(`update unit_progress set status='completed', step=10 where user_id='${await userIdOf(context)}' and unit_id='${UNIT}'`);
 };
 
 test("一覧の「未完了に戻す」をEsc・キャンセルで閉じるとボタンにフォーカスが戻る", async ({ page, context }) => {

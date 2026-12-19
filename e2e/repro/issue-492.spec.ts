@@ -22,7 +22,7 @@ const userIdOf = async (context: BrowserContext) => {
 
 const savedProgress = (page: Page) => page.waitForResponse((r) => r.url().includes("/rest/v1/unit_progress") && r.request().method() === "POST");
 
-// ステップ2を解いて3へ進む。completeなら最後まで終えた学習者を模す(10ステップの単元の最後はindex 9)
+// ステップ2を解いて3へ進む。completeなら最後まで終えた学習者を模す(11ステップの単元の最後はindex 10)
 const study = async (page: Page, context: BrowserContext, complete: boolean) => {
   await page.addInitScript(() => localStorage.setItem("tutorial-state", JSON.stringify({ status: "done", enabled: true })));
   await page.goto(`/units/${UNIT}`);
@@ -32,7 +32,7 @@ const study = async (page: Page, context: BrowserContext, complete: boolean) => 
   await page.getByRole("button", { name: "次へ →" }).click();
   await saved;
   const userId = await userIdOf(context);
-  if (complete) db(`update unit_progress set status='completed', step=9 where user_id='${userId}' and unit_id='${UNIT}'`);
+  if (complete) db(`update unit_progress set status='completed', step=10 where user_id='${userId}' and unit_id='${UNIT}'`);
   return userId;
 };
 
@@ -54,7 +54,7 @@ test("一覧の「未完了に戻す」で完了が消え、単元は未回答�
   await main.getByRole("button", { name: TITLE }).click();
   await page.getByRole("dialog").getByRole("button", { name: "キャンセル" }).click();
   await expect(main.getByText("完了", { exact: true })).toBeVisible();
-  expect(progressOf(userId)).toEqual([["completed", "9", "f"]]);
+  expect(progressOf(userId)).toEqual([["completed", "10", "f"]]);
 
   await main.getByRole("button", { name: TITLE }).click();
   await page.getByRole("dialog").getByRole("button", { name: "未完了に戻す" }).click();
@@ -71,10 +71,10 @@ test("一覧の「未完了に戻す」で完了が消え、単元は未回答�
   // 戻した単元は、同じタブでも完了の案内も前回の答えも出ない
   const next = page.getByRole("button", { name: "次へ →" });
   await page.goto(`/units/${UNIT}`);
-  await expect(page.getByText("ステップ1 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ1 / 11")).toBeVisible();
   await expect(page.getByText("この単元は完了しています。")).toHaveCount(0);
   await next.click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await expect(page.getByText("できました", { exact: true })).toHaveCount(0);
   await expect(next).toHaveAttribute("aria-disabled", "true");
   await postCapital(page);
@@ -86,7 +86,7 @@ test("一覧の「未完了に戻す」で完了が消え、単元は未回答�
   await reopen(page);
   await expect(page.getByText("前回はステップ3まで進みました。")).toBeVisible();
   await page.getByRole("button", { name: "続きから" }).click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   await expect(next).toHaveAttribute("aria-disabled", "true");
   expect(progressOf(userId)).toEqual([["started", "2", "t"]]);
   expect(db(`select count(*) from attempts where user_id='${userId}' and exercise_id='${UNIT}#1' and correct`)).toEqual([["2"]]);
@@ -110,19 +110,19 @@ test("完了の案内の「未完了に戻してやり直す」で、その場�
 
   const next = page.getByRole("button", { name: "次へ →" });
   await next.click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await expect(page.getByText("できました", { exact: true })).toHaveCount(0);
   await expect(next).toHaveAttribute("aria-disabled", "true");
 
   // 同じタブのreloadでも完了時の答えに戻らない
   await page.reload();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await expect(next).toHaveAttribute("aria-disabled", "true");
   await page.goto("/topics/bookkeeping-basics");
   await expect(page.getByRole("main").getByText("学習中", { exact: true })).toBeVisible();
 
   // 最後まで解き直したときの書き込みは、後退防止のトリガーを通ってまた完了になる
-  db(`update unit_progress set status='completed', step=9 where user_id='${userId}' and unit_id='${UNIT}'`);
+  db(`update unit_progress set status='completed', step=10 where user_id='${userId}' and unit_id='${UNIT}'`);
   await page.reload();
   await expect(page.getByRole("main").getByText("完了", { exact: true })).toBeVisible();
 });

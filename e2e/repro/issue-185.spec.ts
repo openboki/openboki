@@ -19,7 +19,7 @@ async function solveStep2WithoutResume(page: Page) {
   const next = page.getByRole("button", { name: "次へ →" });
   // 回答前の進捗は保存しない(Issue #214)ので、誤答してステップ2を保存する
   await next.click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await Promise.all([
     page.waitForResponse((r) => r.url().includes("/unit_progress") && r.request().method() === "POST"),
     post(page, ["現金", "1000000"], ["借入金", "1000000"]),
@@ -52,23 +52,23 @@ test("手で解いて先へ進んでから「続きから」で戻っても、�
   const next = page.getByRole("button", { name: "次へ →" });
   const prev = page.getByRole("button", { name: "← 前へ" });
   await next.click();
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   const work = page.getByRole("region", { name: "ワークスペース" });
   for (const el of ["資産"]) await work.getByLabel(`${el}の予想`, { exact: true }).selectOption("none");
   await work.getByRole("button", { name: "予想して記帳する" }).click();
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await next.click();
-  await expect(page.getByText("ステップ4 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ4 / 11")).toBeVisible();
   await prev.click();
   await prev.click();
   await prev.click();
-  await expect(page.getByText("ステップ1 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ1 / 11")).toBeVisible();
 
   await page.getByRole("button", { name: "続きから" }).click();
-  await expect(page.getByText("ステップ2 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 11")).toBeVisible();
   await next.click();
   await next.click();
-  await expect(page.getByText("ステップ4 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ4 / 11")).toBeVisible();
   await post(page, ["現金", "300000"], ["借入金", "300000"]);
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   // 現金は1,000,000 - 600,000 + 300,000。手で解いた出資と備品の購入が欠けると300,000になる

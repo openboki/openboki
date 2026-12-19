@@ -18,12 +18,12 @@ test("Cookieが消えてreloadした後の最初の回答で、新しいゲス�
   const saved = page.waitForResponse((r) => r.request().method() === "POST" && r.url().includes("/rest/v1/unit_progress"));
   await page.getByRole("button", { name: "次へ →" }).click();
   await saved;
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
 
   await context.clearCookies();
   await page.reload();
   // 途中経過はsessionStorageに残るので、同じタブはステップ3のまま開く
-  await expect(page.getByText("ステップ3 / 10")).toBeVisible();
+  await expect(page.getByText("ステップ3 / 11")).toBeVisible();
   const selects = work.locator("select");
   for (let i = 0; i < (await selects.count()); i++) await selects.nth(i).selectOption("none");
   const attempt = page.waitForResponse((r) => r.request().method() === "POST" && r.url().includes("/rest/v1/attempts"));
