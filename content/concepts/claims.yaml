@@ -81,10 +81,10 @@ concepts:
     aliases: [貸し倒れ, 貸倒]
     reading: [かしだおれ]
     short: 売掛金などの「受け取る権利」が、相手の倒産などで回収できなくなること
-    summary: 掛けで売った代金は、相手が倒産すると受け取れなくなることがある。回収できないと決まった売掛金は、もう財産ではないので帳簿から消し、その分を貸倒損失という費用にする。売った事実は変わらないので、売上は取り消さない。
+    summary: 掛けで売った代金は、相手が倒産すると受け取れなくなることがある。回収できないと決まった売掛金は、もう財産ではないので帳簿から消し、その分を貸倒損失という費用にする。前の期末に見積もって貸倒引当金を積んであれば、先にそれを取り崩し、足りない分だけを貸倒損失にする。売った事実は変わらないので、売上は取り消さない。
     example: 30,000円分の豆を掛けで納めた事務所が倒産したら、売掛金30,000円を消して、貸倒損失30,000円を記録する。
     requires: [accounts_receivable, expense]
-    related: [credit_transaction]
+    related: [credit_transaction, allowance_for_doubtful_accounts]
     contrasts: [returns]
   - id: allowance_for_doubtful_accounts
     name: 貸倒引当金
