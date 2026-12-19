@@ -1,7 +1,7 @@
 ---
 id: merchandise/credit-transactions
 title: 掛けで売る、掛けで買う
-summary: カフェ3か月目、近所の会社への納品と問屋からの仕入を「代金は後で」の掛け取引で記帳しながら、売掛金と買掛金の正体を身につける
+summary: 掛売り・掛買い(掛け取引)は、商品を先に渡し、代金を後で受け払いする取引。カフェ3か月目の納品と仕入を記帳しながら、売掛金と買掛金の正体を身につける
 level: 1
 order: 2
 introduces: [credit_transaction, accounts_receivable, accounts_payable]
@@ -86,6 +86,9 @@ wrong_patterns:
   - match: { credit: [{ account: bank_deposit }] }
     misconception: credit_purchase_paid_in_cash
     feedback: 代金はまだ払っていないので、口座からもお金は出ていきません。「後で払う義務」を右に書きます。
+  - match: { credit: [{ account: checking_account }] }
+    no_misconception: まだ学んでいない当座預金を置いた科目の取り違えで、掛け取引の考え方の誤りとは決められない(Issue #912)
+    feedback: 代金はまだ払っていないので、この取引でお金は動きません。当座預金は後の単元で扱う別の口座の科目で、ここでは使いません。右には「後で払う義務」の買掛金を書きます。
   - match: { credit: [{ account: loans_payable }] }
     misconception: payable_as_loan
     feedback: 借入金は銀行から借りたお金です。商品の代金を後で払う義務は買掛金を使います。
@@ -218,6 +221,9 @@ wrong_patterns:
   - match: { debit: [{ account: checking_account }] }
     misconception: deposit_kinds_confused
     feedback: 振り込まれた先は普通預金の口座です。当座預金は別の種類の口座で科目も別なので、左は普通預金です。
+  - match: { credit: [{ account: checking_account }] }
+    no_misconception: 普通預金は合っていて、消える売掛金の代わりにまだ学んでいない当座預金を置いた科目の取り違えで、売掛金の意味の誤解とは決められない(Issue #912)
+    feedback: この取引で動いたのは普通預金と売掛金です。当座預金は後の単元で扱う別の口座の科目で、ここでは使いません。消えるのは「後で受け取る権利」の売掛金なので、右は売掛金です。
   - match: { credit: [{ account: accounts_receivable_other }] }
     misconception: trade_as_nontrade
     feedback: 未収入金は商品以外の物を売ったときの権利です。商品の代金を受け取る権利は売掛金なので、右は売掛金です。
@@ -266,6 +272,9 @@ wrong_patterns:
   - match: { credit: [{ account: bank_deposit }] }
     misconception: deposit_is_cash
     feedback: 問屋には手元の現金で払ったので、銀行の口座は動いていません。右は現金です。
+  - match: { credit: [{ account: checking_account }] }
+    no_misconception: 買掛金は合っていて、払った現金の代わりにまだ学んでいない当座預金を置いた科目の取り違えで、現金と普通預金の取り違え(deposit_is_cash)とは決められない(Issue #912)
+    feedback: 問屋には手元の現金で払ったので、この取引で動いたのは現金です。当座預金は後の単元で扱う別の口座の科目で、ここでは使いません。右は現金です。
   - match: { credit: [{ account: accounts_receivable }] }
     no_misconception: 買掛金は合っていて、払ったお金の代わりに売掛金を置いた科目の取り違えで、売掛金・買掛金の意味の誤解ではない
     feedback: 売掛金は別の会社から後で受け取る権利で、問屋への支払いには使えません。問屋にはお金で払ったので、右は現金です。
