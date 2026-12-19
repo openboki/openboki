@@ -50,6 +50,28 @@ describe("売上の返品の誤答(返品と運賃 ステップ5)", () => {
     expect(result.misconception).toBe("return_as_new_transaction");
   });
 
+  it("「雑損 / 仕入」は左右とも違うが、従来どおり返品を新しい取引として記録する誤解が付く", () => {
+    const result = gradePost(
+      step5(),
+      { debit: [{ account: "miscellaneous_loss", amount: 5000 }], credit: [{ account: "purchases", amount: 5000 }] },
+      accountMap,
+    );
+    expect(result.correct).toBe(false);
+    expect(result.misconception).toBe("return_as_new_transaction");
+    expect(result.feedback).not.toContain("左の売上は合っています");
+  });
+
+  it("「貸倒損失 / 仕入」は左右とも違うが、従来どおり貸倒れとの取り違えの誤解が付く", () => {
+    const result = gradePost(
+      step5(),
+      { debit: [{ account: "bad_debt_loss", amount: 5000 }], credit: [{ account: "purchases", amount: 5000 }] },
+      accountMap,
+    );
+    expect(result.correct).toBe(false);
+    expect(result.misconception).toBe("return_as_bad_debt");
+    expect(result.feedback).not.toContain("左の売上は合っています");
+  });
+
   it("「買掛金 / 仕入」は従来どおり問屋に返した形として取り違えの誤解が付く", () => {
     const result = gradePost(
       step5(),
