@@ -57,6 +57,9 @@ wrong_patterns:
   - match: { debit: [{ account: shipping_expense }] }
     misconception: incidental_cost_separate
     feedback: この取引の運賃はお店が負担するので、豆の値段の一部です。発送費ではなく、仕入に含めて52,000にしましょう。
+  - match: { debit: [{ account: advances_paid }] }
+    misconception: own_shipping_as_advance
+    feedback: 立替金は、相手が負担する運賃を代わりに払い、後で返してもらうときの科目です。この取引の運賃2,000はお店が負担するので返ってこず、豆の値段の一部として仕入に含めます。仕入は52,000です。
   - match: { debit: [{ account: merchandise_inventory }] }
     misconception: purchase_is_asset
     feedback: 掛けで買っても、運賃を含めても、豆を買ったときは資産にしません。「仕入」という費用を左に書き、運賃込みの52,000にします。
@@ -185,6 +188,9 @@ wrong_patterns:
   - match: { debit: [{ account: purchases }] }
     misconception: shipping_in_purchases
     feedback: 売るときの運賃は仕入ではありません。発送費という費用を左に書きます。
+  - match: { debit: [{ account: advances_paid }] }
+    misconception: own_shipping_as_advance
+    feedback: 立替金は、お客さんが負担する運賃を代わりに払い、後で返してもらうときの科目です。この取引では、運賃はお店が負担するのでお客さんからは返ってこず、発送費1,500という費用にして左に書きます。
   - match: { credit: [{ account: sales, amount: 28500 }] }
     misconception: shipping_mixed_into_sale
     feedback: 売上から運賃を引きません。売上は焼き菓子の代金30,000のまま、お店が負担した運賃は発送費として別の行に書きます。
