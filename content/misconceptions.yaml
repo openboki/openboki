@@ -414,6 +414,12 @@ misconceptions:
     correct: 売上と売掛金は商品の代金のまま。お店が負担する運賃は発送費という費用にして、別の行に書く
     concepts: [incidental_costs, expense]
     remediation: merchandise/returns-and-costs
+  - id: own_shipping_as_advance
+    name: お店が負担する運賃を立替金にする
+    description: お店が負担する約束の運賃を、相手の代わりに払ったものとして立替金(資産)に記録してしまう
+    correct: 立替金は、相手が負担する運賃を代わりに払い、後で返してもらうときの科目。お店が負担する運賃は返ってこないので、仕入れるときは仕入に含め、売るときは発送費にする
+    concepts: [incidental_costs, advances_and_deposits]
+    remediation: merchandise/returns-and-costs
   - id: purchases_equal_cogs
     name: 仕入の合計がそのまま売上原価
     description: その期に仕入れた金額の全部が、売った商品の原価だと思っている
