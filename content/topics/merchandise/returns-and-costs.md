@@ -346,29 +346,107 @@ hint: 52,000 − 10,000。
 success: 今月の仕入は42,000円。運賃は足して、返品は引く。これが仕入の純額です。
 ```
 
-## 運賃と権利を分ける
-今月出てきた科目を5つの箱に分けてみましょう。発送費は費用ですが、仕入と同じ箱でも別の科目です。
+## 追加の豆と、また返品
+月の後半、問屋から追加の豆20,000円分を掛けで[[purchase|仕入れ]]ました。お店が負担する運賃800円は、運送会社に現金で払っています。届いた豆を検品すると、今度は4,000円分が傷んでいたので、その日のうちに問屋に[[returns|返品]]しました。問屋は「返した分は今回の代金から引く」と言っています。
 
-売掛金と買掛金は先月のとおり、権利は資産、義務は負債です。
+仕入れと返品と運賃が、ひとつの取引にまとまっています。この運賃はどの科目に入れるか、返品で減るのはどの科目か、払った運賃は豆を返せば戻るのか。この単元で決めてきたことを使って、1つの仕訳に書いてみましょう。仕入れた分と返した分を別々の行に書いても、同じ科目を差し引きして1行にまとめてもかまいません。
 
 ```task
-type: classify
-accounts: [shipping_expense, purchases, accounts_payable, accounts_receivable]
-misconceptions:
-  shipping_expense:
-    asset: expense_as_asset
-    liability: expense_as_liability
-  purchases:
-    asset: purchase_is_asset
-    liability: expense_as_liability
-  accounts_receivable:
-    revenue: receivable_is_cash
-    liability: receivable_payable_confused
-  accounts_payable:
-    expense: expense_as_liability
-    asset: receivable_payable_confused
-hint: 発送費と仕入は費用、買掛金は負債、売掛金は資産です。
-success: 発送費も仕入も費用の箱に入りますが、お店が負担する運賃のうち、仕入に含めるのは仕入れるときの分だけ。売るときの分は発送費として分けます。
+type: post
+transaction: 追加のコーヒー豆(商品)20,000円分を問屋から掛けで仕入れ、お店が負担する運賃800円は現金で支払った。届いた豆のうち傷んでいた4,000円分は、その日のうちに問屋に返品した
+answer:
+  debit: [{ account: purchases, amount: 20800 }, { account: accounts_payable, amount: 4000 }]
+  credit: [{ account: accounts_payable, amount: 20000 }, { account: cash, amount: 800 }, { account: purchases, amount: 4000 }]
+alternatives:
+  - debit: [{ account: purchases, amount: 16800 }]
+    credit: [{ account: accounts_payable, amount: 16000 }, { account: cash, amount: 800 }]
+  - debit: [{ account: purchases, amount: 16800 }, { account: accounts_payable, amount: 4000 }]
+    credit: [{ account: accounts_payable, amount: 20000 }, { account: cash, amount: 800 }]
+  - debit: [{ account: purchases, amount: 20800 }]
+    credit: [{ account: accounts_payable, amount: 16000 }, { account: cash, amount: 800 }, { account: purchases, amount: 4000 }]
+wrong_patterns:
+  - match: { debit: [{ account: shipping_expense }] }
+    misconception: incidental_cost_separate
+    feedback: この運賃はお店が負担する仕入れの運賃なので、豆の値段の一部です。発送費は売った商品を送るときの科目で、今回は使いません。仕入に含めて20,800にしましょう。
+  - match: { debit: [{ account: travel_expense }] }
+    misconception: incidental_cost_separate
+    feedback: この運賃はお店が負担する仕入れの運賃なので、豆の値段の一部です。別の費用に分けず、仕入に含めて20,800にしましょう。
+  - match: { debit: [{ account: miscellaneous_loss }] }
+    misconception: incidental_cost_separate
+    feedback: この運賃はお店が負担する仕入れの運賃なので、豆の値段の一部です。別の費用に分けず、仕入に含めて20,800にしましょう。
+  - match: { debit: [{ account: advances_paid }] }
+    misconception: own_shipping_as_advance
+    feedback: 立替金は、相手が負担する運賃を代わりに払い、後で返してもらうときの科目です。この運賃800はお店が負担するので返ってこず、豆の値段の一部として仕入に含めます。
+  - match: { debit: [{ account: merchandise_inventory }] }
+    misconception: purchase_is_asset
+    feedback: 豆を買ったときは資産にしません。「仕入」という費用を左に書き、運賃込みの金額にします。
+  - match: { debit: [{ account: cash }] }
+    misconception: return_reverses_whole_entry
+    feedback: 運賃800は運送会社に払い終えていて、豆を返しても戻ってきません。返品で取り消すのは返した豆の代金4,000の分だけで、現金が戻る行は書きません。
+  - match: { debit: [{ account: accounts_payable, amount: 4800 }] }
+    misconception: return_reverses_whole_entry
+    feedback: 問屋に払う義務から引いてもらえるのは、返した豆の代金4,000だけです。運賃800は運送会社に払ったもので問屋への義務ではないので、買掛金は4,800ではなく4,000減ります。
+  - match: { credit: [{ account: purchases, amount: 4800 }] }
+    misconception: return_reverses_whole_entry
+    feedback: 取り消すのは返した豆の代金4,000の分だけです。運賃800はすでに払っていて戻ってこないので、仕入から引く金額に含めません。
+  - match: { debit: [{ account: purchases, amount: 24800 }] }
+    misconception: return_as_new_transaction
+    feedback: 返品は元の仕入の一部を取り消すことなので、返した4,000は足さずに引きます。仕入れた分は運賃込みの20,800、返した分は右に仕入4,000です。
+  - match: { credit: [{ account: accounts_payable, amount: 24000 }] }
+    misconception: return_as_new_transaction
+    feedback: 返した豆の分は、問屋に払う義務から引いてもらえます。買掛金は足さずに、返した4,000の分だけ左に書いて減らします。
+  - match: { debit: [{ account: purchases, amount: 4000 }], credit: [{ account: accounts_payable, amount: 4000 }] }
+    misconception: return_as_new_transaction
+    feedback: それは4,000円分を新しく仕入れたときの形です。返品は取り消しなので、左右を逆にして左に買掛金4,000、右に仕入4,000です。
+  - match: { debit: [{ account: sales }] }
+    misconception: return_as_new_transaction
+    feedback: 問屋に返すのは「売る」ことではないので、売上は動きません。返品は元の仕入の取り消しで、左に買掛金4,000、右に仕入4,000です。
+  - match: { credit: [{ account: sales }] }
+    misconception: return_as_new_transaction
+    feedback: 問屋に返すのは「売る」ことではないので、売上は動きません。返品は元の仕入の取り消しで、左に買掛金4,000、右に仕入4,000です。
+  - match: { credit: [{ account: miscellaneous_gain }] }
+    misconception: return_as_new_transaction
+    feedback: 傷んだ豆を返しても、得を新しく記録するのではありません。返品は元の仕入を取り消す逆仕訳なので、右に仕入4,000を書きます。
+  - match: { credit: [{ account: accounts_receivable }] }
+    misconception: receivable_payable_confused
+    feedback: 売掛金はお客さんから受け取る権利です。問屋に豆の代金を後で払う義務ができたので、右は買掛金です。
+  - match: { credit: [{ account: accounts_payable_other }] }
+    misconception: trade_as_nontrade
+    feedback: 未払金は商品以外の物を買ったときの義務です。豆は売り物の商品なので、後で払う代金は買掛金です。
+  - match: { credit: [{ account: cash, amount: 20800 }] }
+    misconception: credit_purchase_paid_in_cash
+    feedback: 豆の代金20,000は掛け(買掛金)で、まだ払っていません。現金で払ったのは運賃の800だけです。
+  - match: { credit: [{ account: cash, amount: 16800 }] }
+    misconception: credit_purchase_paid_in_cash
+    feedback: 豆の代金は掛け(買掛金)で、まだ払っていません。現金で払ったのは運賃の800だけです。
+  - match: { credit: [{ account: cash, amount: 20000 }] }
+    misconception: credit_purchase_paid_in_cash
+    feedback: 豆の代金20,000は掛け(買掛金)で、まだ払っていません。現金で払ったのは運賃の800だけです。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: deposit_is_cash
+    feedback: 運賃800は運送会社に手元の現金で払いました。普通預金は動いていないので、右で減らすのは現金です。
+  - match: { debit: [{ account: purchases, amount: 20800 }], credit: [{ account: accounts_payable, amount: 20000 }, { account: cash, amount: 800 }] }
+    no_misconception: 仕入れた分は合っていて、返品の書き漏れ。返品を足してはいないので、新しい取引とみなす誤解は当てない
+    feedback: 仕入れた分の3行は合っています。同じ日に返した4,000円分も同じ取引なので、左に買掛金4,000、右に仕入4,000の行が要ります。
+  - match: { debit: [{ account: purchases, amount: 20000 }], credit: [{ account: accounts_payable, amount: 20000 }] }
+    no_misconception: 運賃を書かなかった書き漏れ。別の費用には書いていないので、仕入の運賃を別の費用にする誤解は当てない
+    feedback: 運賃800はお店が負担するので、豆の値段の一部として仕入に含めます。仕入れた分は仕入20,800で、右に現金800の行も要ります。
+  - match: { debit: [{ account: purchases, amount: 16000 }], credit: [{ account: accounts_payable, amount: 16000 }] }
+    no_misconception: 運賃を書かなかった書き漏れ。別の費用には書いていないので、仕入の運賃を別の費用にする誤解は当てない
+    feedback: 仕入と買掛金の差し引き16,000は合っています。運賃800はお店が負担するので仕入に含め、右に現金800の行も要ります。
+  - match: { debit: [{ account: purchases, amount: 16800 }], credit: [{ account: accounts_payable, amount: 16800 }] }
+    no_misconception: 運賃を運送会社に現金で払ったという条件の読み落としで、考え方の誤解ではない(仕入16,800は合っている)
+    feedback: 仕入16,800は合っています。運賃800は運送会社に現金で払ったので、右を買掛金16,000と現金800の2行に分けましょう。
+  - match: { debit: [{ account: purchases, amount: 20800 }], credit: [{ account: accounts_payable, amount: 20800 }] }
+    no_misconception: 運賃を運送会社に現金で払ったという条件の読み落としで、考え方の誤解ではない(仕入20,800は合っている)
+    feedback: 仕入20,800は合っています。掛けにしたのは豆の代金20,000だけで、運賃800は運送会社に現金で払いました。返した4,000円分の行も忘れずに。
+  - match: { swapped: true }
+    misconception: debit_means_increase
+    feedback: 仕入れた分は、費用の仕入が左、買掛金と減った現金が右です。返した分だけが左右逆になります。
+  - match: { unbalanced: true }
+    feedback: 左の合計と右の合計がそろっていません。仕入れた分と返した分のどちらも、左右が同じ金額になります。
+hint: 仕入れた分は左に仕入20,800、右に買掛金20,000と現金800。返した分は左に買掛金4,000、右に仕入4,000です。5行で書いても、仕入と買掛金を差し引きしてまとめてもかまいません。
+success: 運賃は仕入に含め、返した豆の分は買掛金と仕入から引き、払った運賃800はそのまま。この単元で決めてきたことを、1つの取引の中で全部使えました。
 ```
 
 ## ふりかえり
