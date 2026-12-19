@@ -316,27 +316,66 @@ hint: 借入金200,000 + 未払金80,000 + 買掛金30,000 + 前受金5,000。
 success: 負債の合計は315,000円。お金を払う義務が3種類と、商品を渡す義務が1種類並んでいます。
 ```
 
-## 箱に分ける
-未収入金、未払金、前払金、前受金。名前が似ていますが、権利か義務かで箱が分かれます。4つを5つの箱に分けてみましょう。
+## 予約の品を渡す
+```illustration
+calendar
+```
+イベント当日。注文どおりコーヒー50杯分(20,000円)を会社に届けました。前金の5,000円を差し引いた残りは、請求書を出して月末に振り込んでもらいます。
 
-未収入金はお金を、前払金は商品を受け取る権利。未払金はお金を払う義務、前受金は商品を渡す義務です。
+コーヒーを渡したので、今日が売上です。先に受け取った前金は「コーヒーを渡す義務」でしたから、渡した今日で役目を終えます。残りの代金は、後で受け取る権利になります。売上はいくらか、消える義務はどちら側に書くか、残りの代金は商品の代金なので何という科目になるかを決めて、記帳してみましょう。ステップ5で豆を受け取ったときの記帳と見比べると、形が見えてきます。
 
 ```task
-type: classify
-accounts: [accounts_receivable_other, accounts_payable_other, advance_payment, advance_received]
-misconceptions:
-  accounts_receivable_other:
-    liability: nontrade_receivable_payable_confused
-  accounts_payable_other:
-    asset: nontrade_receivable_payable_confused
-  advance_payment:
-    liability: advance_payment_received_confused
-    expense: advance_is_expense
-  advance_received:
-    asset: advance_payment_received_confused
-    revenue: advance_received_is_revenue
-hint: 未収入金と前払金は資産、未払金と前受金は負債です。
-success: 未収入金と前払金は資産、未払金と前受金は負債。どれも、まだ終わっていない取引の途中の姿です。
+type: post
+transaction: 注文を受けていたイベント用コーヒー(商品)50杯分20,000円を届けた。前金5,000円を差し引き、残額15,000円は月末に受け取る
+answer:
+  debit:
+    - { account: advance_received, amount: 5000 }
+    - { account: accounts_receivable, amount: 15000 }
+  credit: [{ account: sales, amount: 20000 }]
+wrong_patterns:
+  - match: { swapped: true }
+    misconception: debit_means_increase
+    feedback: 売上は収益なので右に書きます。役目を終えて消す前受金と、月末に受け取る権利の売掛金は左です。
+  - match: { credit: [{ account: advance_received }] }
+    misconception: advance_received_not_cleared_on_delivery
+    feedback: 前受金はコーヒーを渡したことで役目を終えます。左に書いて消します。右に書くと、渡す義務がもう一度増えてしまいます。
+  - match: { debit: [{ account: accounts_receivable_other }] }
+    misconception: trade_as_nontrade
+    feedback: 未収入金は商品以外の物を売った代金に使う科目です。コーヒーは売り物の商品なので、残りの代金を受け取る権利は売掛金です。
+  - match: { debit: [{ account: accounts_payable }] }
+    misconception: receivable_payable_confused
+    feedback: 買掛金は、商品を買って代金をあとで払う義務です。今回はコーヒーを売った側なので、残りの15,000円をあとで受け取る権利は売掛金です。
+  - match: { debit: [{ account: advance_payment }] }
+    misconception: advance_payment_received_confused
+    feedback: 前払金は手付金を払った側の科目です。ステップ6で受け取って預かっていたのは前受金なので、今日消すのも前受金です。
+  - match: { debit: [{ account: cash }] }
+    no_misconception: 残りは月末に受け取るという取引文の読み落としで、考え方の誤解ではない
+    feedback: 残りの代金は月末に振り込まれます。今日は受け取っていないので、増えるのは現金ではなく「後で受け取る権利」です。
+  - match: { debit: [{ account: bank_deposit }] }
+    no_misconception: 残りは月末に受け取るという取引文の読み落としで、考え方の誤解ではない
+    feedback: 残りの代金は月末に振り込まれます。今日は受け取っていないので、増えるのは普通預金ではなく「後で受け取る権利」です。
+  - match: { credit: [{ account: loans_payable }] }
+    misconception: sale_proceeds_as_capital_or_loan
+    feedback: 借入金は銀行などから借りて返す義務のあるお金です。今回はコーヒーを売って得た代金で、返す必要はありません。右は売上です。
+  - match: { credit: [{ account: capital_stock }] }
+    misconception: sale_proceeds_as_capital_or_loan
+    feedback: 資本金は持ち主が出した元手です。今回はコーヒーを売って得た代金なので、右は売上です。
+  - match: { debit: [{ account: advance_received, amount: 20000 }] }
+    misconception: order_amount_as_deposit
+    feedback: 20,000は注文の全額です。先に受け取っていた前金は5,000だけなので、消す前受金も5,000です。残りの15,000は月末に受け取る権利として、左に並べます。
+  - match: { credit: [{ account: sales, amount: 15000 }] }
+    misconception: advance_received_is_revenue
+    feedback: 売上はコーヒーの全額20,000です。前金の5,000は受け取った日には売上にせず前受金にしてあったので、渡した今日、その分も売上に変わります。
+  - match: { debit: [{ account: advance_received, amount: 5000 }], credit: [{ account: sales, amount: 5000 }] }
+    misconception: revenue_only_when_cash
+    feedback: 前受金を消す行は合っています。でも売上は、代金を受け取った分ではなく、渡したコーヒーの全額20,000です。残りの15,000は月末に受け取る権利として左に足します。
+  - match: { unbalanced: true }
+    feedback: 左の合計と右の合計がそろっていません。どちらも20,000にしましょう。
+  - match: { debit: [{ account: accounts_receivable, amount: 20000 }], credit: [{ account: sales, amount: 20000 }] }
+    misconception: advance_received_not_cleared_on_delivery
+    feedback: 先に受け取った前金5,000は前受金として負債に残っています。左に前受金5,000を書いて消し、売掛金は残りの15,000だけです。
+hint: 右に売上20,000。左に前受金5,000と売掛金15,000の2行です。「行を追加」で行を増やせます。
+success: 前受金が消えて売上20,000になり、残りの15,000は売掛金に並びました。ステップ5の前払金と左右対称の形です。
 ```
 
 ## ふりかえり
