@@ -16,9 +16,8 @@ function post(wrong_patterns: unknown[], answer = { debit: [line("purchases")], 
 const deposit = { match: { credit: [{ account: "bank_deposit" }] }, misconception: "deposit_is_cash", feedback: "普通預金ではなく現金です。" };
 
 describe("coverageFindings", () => {
-  it("同じ課題の取り違えを貸借逆にした形が汎用文に落ちると挙げる", () => {
-    const fs = coverageFindings([unit("a/one", [post([deposit])])], accountsOf);
-    expect(fs).toMatchObject([{ unit: "a/one", step: 1, scope: "task", expected: "deposit_is_cash" }]);
+  it("同じ課題の取り違えを貸借逆にした形は、採点が合成して説明するので挙げない(Issue #1125)", () => {
+    expect(coverageFindings([unit("a/one", [post([deposit])])], accountsOf)).toEqual([]);
   });
 
   it("貸借逆との組み合わせにパターンがあれば挙げない", () => {
