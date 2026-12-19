@@ -973,9 +973,9 @@ misconceptions:
     concepts: [venture_accounting]
     remediation: birth-of-double-entry/venture-profit-and-double-entry
   - id: cash_fills_missing_side
-    name: 空いた側を現金で埋める
-    description: 片方のページにしか写していない行の空いた側を、その取引で現金が動いていないのに現金のページで埋めている。右に現金を書けば、現金が出ていった記録になる
-    correct: 空いた側に書くのは、その取引で実際に動いたもう1つのページ。後払いで売ったなら現金は動かず、売った商品の口の右に書く。現金のページに書くのは、受け取った日か払った日だけ
+    name: 片方の側を現金で埋める
+    description: その取引で現金が動いていないのに、後払いで売った行の片方の側を現金のページで埋めている。新しく書く行でも、写し忘れた行の空いた側でも、右に現金を書けば現金が出ていった記録になる
+    correct: 現金の代わりに書くのは、その取引で実際に動いたもう1つのページ。後払いで売ったなら現金は動かず、売った商品の口の右に書く。現金のページに書くのは、受け取った日か払った日だけ
     concepts: [double_entry, venture_accounting]
     remediation: birth-of-double-entry/venture-profit-and-double-entry
   - id: venture_closed_before_end
