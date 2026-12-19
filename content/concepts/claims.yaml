@@ -104,3 +104,23 @@ concepts:
     requires: [allowance_for_doubtful_accounts]
     related: []
     contrasts: []
+  - id: promissory_note
+    name: 約束手形
+    aliases: [手形]
+    reading: [やくそくてがた]
+    short: 「いくらを、いつ払うか」を書いて相手に渡す紙。書いて渡すことを「振り出す」と言う
+    summary: 掛けの約束を1枚の紙にしたもの。振り出した側は満期日に払う義務を支払手形(負債)で、受け取った側は満期日に受け取る権利を受取手形(資産)で記録する。お金が動くのは満期日で、振り出した日や受け取った日には現金も預金も動かない。
+    example: 買掛金30,000円の支払いとして、満期日が来月25日の約束手形を振り出す。買掛金が消えて支払手形30,000円が残り、来月25日に当座預金から引き落とされる。
+    requires: [credit_transaction, checking_account]
+    related: [maturity_date]
+    contrasts: [check]
+  - id: maturity_date
+    name: 満期日
+    aliases: [支払期日]
+    reading: [まんきび]
+    short: 手形に書いた、お金を払う日。この日に振り出した側の当座預金から引き落とされる
+    summary: 約束手形のお金が実際に動く日。振り出した側はこの日に当座預金が減って支払手形が消え、受け取った側はこの日にお金が入って受取手形が消える。満期日に当座預金が足りないと手形のお金を払えないので、いつ、いくら要るかを帳簿から読めるようにしておく。
+    example: 満期日が来月25日の手形30,000円を振り出したら、来月25日には当座預金に30,000円以上を残しておく。
+    requires: [promissory_note]
+    related: []
+    contrasts: []

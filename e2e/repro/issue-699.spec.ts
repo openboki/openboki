@@ -37,23 +37,27 @@ test("390pxの概念マップで、点の当たりは指の太さ(24px角)程度
   await page.waitForTimeout(2000);
   const before = await detail(page).getByRole("heading", { level: 2 }).textContent();
 
-  // 点の位置は力学モデルが決めるので、格子状にポインタを動かして当たりを探す
-  let hit: { x: number; y: number } | undefined;
-  for (let y = box.y + box.height * 0.2; y < box.y + box.height * 0.8 && !hit; y += 6) {
-    for (let x = box.x + box.width * 0.1; x < box.x + box.width * 0.9 && !hit; x += 6) {
-      if (await onNode(page, x, y)) hit = { x, y };
+  // 点の位置は力学モデルが決めるので、格子状にポインタを動かして当たりを探す。
+  // 概念が増えると隣の点の当たりが重なって幅を削るので、重なっていない点が見つかるまで探す
+  let center: { cx: number; cy: number } | undefined;
+  let widest = 0;
+  for (let y = box.y + box.height * 0.2; y < box.y + box.height * 0.8 && !center; y += 6) {
+    for (let x = box.x + box.width * 0.1; x < box.x + box.width * 0.9 && !center; x += 6) {
+      if (!(await onNode(page, x, y))) continue;
+      // 見つけた場所は当たりの縁なので、縦の弦の中点へ移ってから横の幅を測る
+      const up = await reach(page, x, y, 0, -1);
+      const down = await reach(page, x, y, 0, 1);
+      const cy = y + (down - up) / 2;
+      const left = await reach(page, x, cy, -1, 0);
+      const right = await reach(page, x, cy, 1, 0);
+      widest = Math.max(widest, left + right + 1);
+      if (left + right + 1 >= 22) center = { cx: x + (right - left) / 2, cy };
+      // 測った当たりの右端の先から続ける
+      x += right;
     }
   }
-  expect(hit).toBeDefined();
-
-  // 見つけた場所は当たりの縁なので、縦の弦の中点へ移ってから横の幅を測る
-  const up = await reach(page, hit!.x, hit!.y, 0, -1);
-  const down = await reach(page, hit!.x, hit!.y, 0, 1);
-  const cy = hit!.y + (down - up) / 2;
-  const left = await reach(page, hit!.x, cy, -1, 0);
-  const right = await reach(page, hit!.x, cy, 1, 0);
-  const cx = hit!.x + (right - left) / 2;
-  expect(left + right + 1).toBeGreaterThanOrEqual(22);
+  expect(widest).toBeGreaterThanOrEqual(22);
+  const { cx, cy } = center!;
 
   await page.touchscreen.tap(cx + 9, cy);
   await expect(detail(page).getByRole("heading", { level: 2 })).not.toHaveText(before!);

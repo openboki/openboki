@@ -40,6 +40,7 @@ describe("貸借対照表の行順", () => {
       "cash_over_and_short",
       "checking_account",
       "bank_deposit",
+      "notes_receivable",
       "accounts_receivable",
       // 貸倒引当金は売掛金から差し引く評価勘定なので、売掛金の直後に並べる
       "allowance_for_doubtful_accounts",
@@ -58,6 +59,6 @@ describe("貸借対照表の行順", () => {
       "accumulated_depreciation_vehicle",
       "accumulated_depreciation",
     ]);
-    expect(of("liability")).toEqual(["accounts_payable", "accounts_payable_other", "advance_received", "deposits_received", "suspense_receipt", "bank_overdraft", "loans_payable"]);
+    expect(of("liability")).toEqual(["notes_payable", "accounts_payable", "accounts_payable_other", "advance_received", "deposits_received", "suspense_receipt", "bank_overdraft", "loans_payable"]);
   });
 });

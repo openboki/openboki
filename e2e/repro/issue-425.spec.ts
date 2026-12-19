@@ -20,8 +20,9 @@ test("科目欄に「借」と打つと、前方一致の借入金が先頭で�
   await expect(input).toHaveValue("借入金");
 });
 
-test("科目欄に「受」と打つと、受取利息が先頭に出る", async ({ page }) => {
+test("科目欄に「受」と打つと、前方一致の受取手形と受取利息が先頭に並ぶ", async ({ page }) => {
   const input = await openCreditAccount(page);
   await input.pressSequentially("受");
-  await expect(page.getByRole("option").first()).toContainText("受取利息");
+  await expect(page.getByRole("option").first()).toContainText("受取手形");
+  await expect(page.getByRole("option").nth(1)).toContainText("受取利息");
 });
