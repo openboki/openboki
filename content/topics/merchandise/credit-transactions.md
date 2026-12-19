@@ -68,6 +68,18 @@ wrong_patterns:
   - match: { swapped: true }
     misconception: debit_means_increase
     feedback: 仕入は費用なので左、払う義務である買掛金は右です。左右を入れ替えてみましょう。
+  - match: { debit: [{ account: loans_payable }], credit: [{ account: purchases }] }
+    misconception: payable_as_loan
+    feedback: 向きと科目の2つが違います。費用の仕入は左、増える「後で払う義務」は右です。その義務は銀行から借りたお金の借入金ではなく、商品の代金を後で払う買掛金です。
+  - match: { debit: [{ account: accounts_payable_other }], credit: [{ account: purchases }] }
+    misconception: trade_as_nontrade
+    feedback: 向きと科目の2つが違います。費用の仕入は左、増える「後で払う義務」は右です。その義務は商品以外の物を買ったときの未払金ではなく、商品の代金を後で払う買掛金です。
+  - match: { debit: [{ account: accounts_receivable }], credit: [{ account: purchases }] }
+    misconception: receivable_payable_confused
+    feedback: 向きと科目の2つが違います。費用の仕入は左、増える「後で払う義務」は右です。売掛金は商品を売って後で受け取る権利(資産)で、問屋に後で払う義務は買掛金(負債)です。
+  - match: { debit: [{ account: accounts_payable }], credit: [{ account: merchandise_inventory }] }
+    misconception: purchase_is_asset
+    feedback: 向きと科目の2つが違います。買った豆は左、増える「後で払う義務」の買掛金は右です。左に書くのは繰越商品ではありません。掛けでも、買ったときは仕入という費用で記録します。
   - match: { credit: [{ account: cash }] }
     misconception: credit_purchase_paid_in_cash
     feedback: 代金はまだ払っていないので、現金は減りません。「後で払う義務」を右に書きます。
@@ -186,6 +198,12 @@ wrong_patterns:
   - match: { swapped: true }
     misconception: outflow_on_debit
     feedback: 増えた預金は左、減った売掛金は右です。左右を入れ替えてみましょう。
+  - match: { debit: [{ account: accounts_receivable }], credit: [{ account: cash }] }
+    misconception: deposit_is_cash
+    feedback: 向きと科目の2つが違います。増えた預金は左、消える売掛金は右です。代金は銀行の口座に振り込まれたので、増えるのは手元の現金ではなく普通預金です。
+  - match: { debit: [{ account: sales }], credit: [{ account: bank_deposit }] }
+    misconception: receivable_collection_is_sale
+    feedback: 向きと科目の2つが違います。増えた普通預金は左、減る科目は右です。右に書くのは売上ではありません。売上は納品の日に記録済みで、ここでは売掛金(権利)が預金に変わっただけなので、右は売掛金です。
   - match: { credit: [{ account: sales }] }
     misconception: receivable_collection_is_sale
     feedback: 売上は納品の日に記録済みです。ここでは売掛金(権利)が預金に変わっただけなので、右は売掛金です。
@@ -225,6 +243,18 @@ wrong_patterns:
   - match: { swapped: true }
     misconception: debit_means_increase
     feedback: 負債は右で増え、左で減ります。義務が消えるので買掛金は左、減った現金は右です。
+  - match: { debit: [{ account: cash }], credit: [{ account: loans_payable }] }
+    misconception: payable_as_loan
+    feedback: 向きと科目の2つが違います。払って減る現金は右、消える義務は左です。その義務は銀行から借りたお金の借入金ではなく、問屋に代金を払う買掛金です。
+  - match: { debit: [{ account: bank_deposit }], credit: [{ account: accounts_payable }] }
+    misconception: deposit_is_cash
+    feedback: 向きと科目の2つが違います。消える買掛金は左、払って減るお金は右です。問屋には手元の現金で払ったので、減るのは普通預金ではなく現金です。
+  - match: { debit: [{ account: cash }], credit: [{ account: purchases }] }
+    misconception: payable_payment_is_purchase
+    feedback: 向きと科目の2つが違います。払って減る現金は右、消える科目は左です。左に書くのは仕入ではありません。仕入は豆を受け取った日に記録済みで、ここで減るのは買掛金(義務)です。
+  - match: { debit: [{ account: cash }], credit: [{ account: accounts_receivable }] }
+    misconception: receivable_payable_confused
+    feedback: 向きと科目の2つが違います。払って減る現金は右、消える科目は左です。売掛金は商品を売って後で受け取る権利(資産)で、ここで消えるのは問屋に払う義務の買掛金(負債)です。
   - match: { debit: [{ account: purchases }] }
     misconception: payable_payment_is_purchase
     feedback: 仕入は豆を受け取った日に記録済みです。ここでは買掛金(義務)が減るだけなので、左は買掛金です。
