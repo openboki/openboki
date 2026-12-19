@@ -292,6 +292,20 @@ const DRAWINGS: Record<IllustrationName, ReactNode> = {
       <path strokeWidth={THIN} d="M85 81l-6 6" />
     </>
   ),
+  "promissory-note": (
+    <>
+      <rect className="fill-card" x="8" y="26" width="92" height="56" rx="3" />
+      <path className="fill-primary" d="M11 26H26V82H11a3 3 0 0 1-3-3V29a3 3 0 0 1 3-3Z" />
+      <rect className={TINT} x="34" y="36" width="38" height="13" rx="2" />
+      <circle className="fill-brand-accent" cx="87" cy="42.500" r="7" />
+      <path strokeWidth={THIN} d="M34 59h30M34 69h22" />
+      <rect className="fill-card" x="70" y="70" width="38" height="36" rx="4" />
+      <path className="fill-primary" d="M74 70H104a4 4 0 0 1 4 4V82H70V74a4 4 0 0 1 4-4Z" />
+      <path strokeWidth={4} d="M80 65v9M98 65v9" />
+      <rect className={TINT} x="76" y="89" width="10" height="10" rx="2" />
+      <rect className="fill-brand-accent" x="92" y="89" width="10" height="10" rx="2" />
+    </>
+  ),
   passbook: (
     <>
       <rect className="fill-card" x="28" y="18" width="62" height="88" rx="5" />

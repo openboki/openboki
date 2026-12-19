@@ -43,6 +43,14 @@ accounts:
     why: 銀行に預けてある会社の財産で、いつでも引き出して使えるからです。
     example: 売上金を銀行の普通口座に入れておいた50万円。
     concepts: [asset]
+  - id: notes_receivable
+    name: 受取手形
+    reading: [うけとりてがた]
+    short: 受け取った約束手形の、満期日にお金を受け取る権利
+    element: asset
+    why: 満期日にお金を受け取る権利であり、将来お金に変わる財産だからです。満期日まではお金に換えられないので、現金ではありません。
+    example: 商品を6万円で売り、代金として相手が振り出した約束手形を受け取ったときの6万円。
+    concepts: [asset, promissory_note]
   - id: accounts_receivable
     name: 売掛金
     aliases: [売り掛け金]
@@ -180,6 +188,14 @@ accounts:
     why: 固定資産の勘定の金額(取得原価)を直接減らさず、取得原価と減価の累計を別々に見せるための「資産のマイナス」項目だからです。支払う義務ではないので負債ではありません。
     example: 100万円のトラックを毎年20万円ずつ償却して2年たったときの40万円。トラックの帳簿価額は60万円になる。
     concepts: [contra_account, depreciation, indirect_method]
+  - id: notes_payable
+    name: 支払手形
+    reading: [しはらいてがた]
+    short: 振り出した約束手形の、満期日にお金を払う義務
+    element: liability
+    why: 満期日に当座預金から払わなければならない義務だからです。手形を渡した日には、お金はまだ減っていません。
+    example: 買掛金3万円の支払いとして約束手形を振り出したときの3万円。
+    concepts: [liability, promissory_note]
   - id: accounts_payable
     name: 買掛金
     aliases: [買い掛け金]

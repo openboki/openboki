@@ -37,7 +37,7 @@ test("単元の最後のステップに着くと、単元完了の札が1枚だ�
   await page.getByRole("button", { name: "確認する" }).click();
   await ok();
   await next();
-  for (const v of ["30000", "1330000"]) {
+  for (const v of ["10000", "680000"]) {
     await page.getByPlaceholder("金額(円)").fill(v);
     await page.getByRole("button", { name: "確認する" }).click();
     await ok();

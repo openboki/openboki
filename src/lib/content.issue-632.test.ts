@@ -31,26 +31,25 @@ it("足した誤解がmisconceptions.yamlにあり、復習先がこの単元", 
   }
 });
 
-describe("ステップ8: この1か月の当期純利益", () => {
+// ステップ8は#976で「家賃が70,000だったら」と問う形に変えた。数字は変わるが、誤解の付き方は同じ
+describe("ステップ8: 家賃を変えた当期純利益", () => {
   it("売上の80000をそのまま答えると、売上がもうけという誤解が付き、家賃の引き忘れを伝える", () => {
     const r = gradeCalc(calc(7), 80000);
     expect(r.correct).toBe(false);
     expect(r.misconception).toBe("revenue_is_profit");
-    expect(r.feedback).toContain("家賃の50,000を引き忘れています");
+    expect(r.feedback).toContain("家賃の70,000を引き忘れています");
   });
-  it("130000は従来どおり費用を足す誤解が付く", () => {
-    expect(gradeCalc(calc(7), 130000).misconception).toBe("expense_added_to_profit");
+  it("150000は従来どおり費用を足す誤解が付く", () => {
+    expect(gradeCalc(calc(7), 150000).misconception).toBe("expense_added_to_profit");
   });
 });
 
-describe("ステップ9: 月末の資産の合計", () => {
-  it("純資産の1030000を答えると、資産と純資産の取り違えが付き、負債を引く前の金額だと伝える", () => {
-    const r = gradeCalc(calc(8), 1030000);
+// ステップ9は#976で「もう50,000払った後の現金の残高」を問う形に変えた。資産の合計1,330,000から引いた答えに、資産は現金だけの誤解が付く
+describe("ステップ9: 追加で払った後の現金の残高", () => {
+  it("資産の合計から引いた1280000を答えると、資産は現金だけの誤解が付き、資産の合計と現金の違いを伝える", () => {
+    const r = gradeCalc(calc(8), 1280000);
     expect(r.correct).toBe(false);
-    expect(r.misconception).toBe("equity_as_total_assets");
-    expect(r.feedback).toContain("純資産の金額です");
-  });
-  it("730000は従来どおり資産は現金だけの誤解が付く", () => {
-    expect(gradeCalc(calc(8), 730000).misconception).toBe("cash_is_only_asset");
+    expect(r.misconception).toBe("cash_is_only_asset");
+    expect(r.feedback).toContain("資産の合計で、現金の残高ではありません");
   });
 });
