@@ -256,8 +256,11 @@ misconceptions:
   purchases:
     asset: purchase_is_asset
     liability: expense_as_liability
+  sales:
+    liability: sale_proceeds_as_capital_or_loan
   accounts_receivable:
     revenue: receivable_is_cash
+    liability: receivable_payable_confused
 hint: 繰越商品と売掛金は資産、仕入は費用、売上は収益です。
 success: 仕入(費用)、売上(収益)、繰越商品(資産)、売掛金(資産)。売掛金は売ったときに増えますが、売上そのものではなく「あとで受け取る権利」なので資産です。三分法という名前は、仕入・売上・繰越商品の3つの科目で商品を記録することから来ています。
 ```
