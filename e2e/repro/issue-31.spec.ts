@@ -2,7 +2,8 @@ import { expect, test } from "@playwright/test";
 
 // Issue #31: テーマ最後の単元でも、ふりかえりから次のテーマの最初の単元へ進める。テーマ内の次はそのまま
 const cases = [
-  ["/units/receivables-and-payables/temporary-and-deposits", "/units/depreciation/what-is-depreciation"],
+  ["/units/receivables-and-payables/temporary-and-deposits", "/units/receivables-and-payables/promissory-notes"],
+  ["/units/receivables-and-payables/promissory-notes", "/units/depreciation/what-is-depreciation"],
   ["/units/cash-and-deposits/petty-cash", "/units/receivables-and-payables/loans"],
   ["/units/merchandise/three-account-method", "/units/merchandise/credit-transactions"],
 ] as const;

@@ -13,10 +13,10 @@ describe("groupAccountCandidates(Issue #425)", () => {
     expect(list).toContain("当座借越");
   });
 
-  it("「受」では別の要素の受取利息が負債の前受金より先に並ぶ", () => {
+  it("「受」では前方一致の受取手形と受取利息が、負債の前受金より先に並ぶ", () => {
     const groups = groupAccountCandidates(accounts, "受");
-    expect(groups[0].element).toBe("revenue");
-    expect(names("受")[0]).toBe("受取利息");
+    expect(groups.slice(0, 2).map((g) => g.element)).toEqual(["asset", "revenue"]);
+    expect(names("受").slice(0, 2)).toEqual(["受取手形", "受取利息"]);
     expect(names("受")).toContain("前受金");
   });
 
