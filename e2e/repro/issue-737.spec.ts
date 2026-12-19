@@ -58,7 +58,7 @@ test("返済の受け取りを借入金 / 貸付金と書く、支払利息を�
   await post(page, ["支払利息", "3000"], ["普通預金", "3000"]);
   await expect(done).toBeVisible();
   await next.click();
-  await work.getByPlaceholder("金額(円)").fill("3000");
+  await work.getByPlaceholder("金額(円)").fill("1500");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(done).toBeVisible();
   await next.click();

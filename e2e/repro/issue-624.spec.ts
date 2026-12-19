@@ -44,13 +44,13 @@ test("貸したお金の単元で、当座預金の取り違えと%の桁違い�
   await expect(done).toBeVisible();
   await next.click();
 
-  // ステップ5: 2%を0.002とした300にも%の桁違いの誤解
+  // ステップ5: 2%を0.002とした150にも%の桁違いの誤解
   const work = page.getByRole("region", { name: "ワークスペース" });
-  await work.getByRole("textbox").first().fill("300");
+  await work.getByRole("textbox").first().fill("150");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(status).toContainText("よくある思い込み");
   await expect(status).toContainText("%を小数に直すときの桁違い");
-  await work.getByRole("textbox").first().fill("3000");
+  await work.getByRole("textbox").first().fill("1500");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(done).toBeVisible();
   await next.click();

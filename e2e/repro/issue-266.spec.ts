@@ -23,8 +23,8 @@ async function calc(page: Page, value: string) {
 }
 
 for (const [value, phrase] of [
-  ["30000", "0.02"],
-  ["-3000", "符号"],
+  ["15000", "0.02"],
+  ["-1500", "符号"],
 ] as const) {
   test(`利息の計算で${value}と答えると、汎用文ではなく「${phrase}」を含む説明が出る`, async ({ page }) => {
     await page.goto("/units/receivables-and-payables/loans");

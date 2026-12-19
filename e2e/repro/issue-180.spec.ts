@@ -46,7 +46,7 @@ test("390pxの仕分けボードで誤答しても、間違えた科目がパネ
   await predict({ 資産: "increase", 負債: "none", 純資産: "increase", 収益: "increase", 費用: "none" });
   await post("支払利息", "普通預金", "3000");
   await toWork();
-  await page.getByPlaceholder("金額(円)").fill("3000");
+  await page.getByPlaceholder("金額(円)").fill("1500");
   await page.getByRole("button", { name: "確認する" }).click();
   await done();
   await post("普通預金", "貸付金", "100000");

@@ -31,7 +31,7 @@ test("計算課題の誤答の説明に正解の金額が出ない", async ({ pa
   await next(page);
   await post(page, ["支払利息", "3000"], ["普通預金", "3000"]);
   await next(page);
-  await calc(page, "1500");
+  await calc(page, "3000");
   await expect(page.getByRole("status").filter({ hasText: "もう一歩" })).toBeVisible();
-  await expect(page.getByRole("status").filter({ hasText: "3,000円になります" })).toHaveCount(0);
+  await expect(page.getByRole("status").filter({ hasText: /1,500円|1500/ })).toHaveCount(0);
 });

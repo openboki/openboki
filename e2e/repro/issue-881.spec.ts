@@ -25,7 +25,7 @@ test("貸付金の返済(普通預金への振り込み)の見出しに現金の
   await next.click();
   await post("支払利息", "普通預金", "3000");
   await next.click();
-  await ws.getByPlaceholder("金額(円)").fill("3000");
+  await ws.getByPlaceholder("金額(円)").fill("1500");
   await page.getByRole("button", { name: "確認する" }).click();
   await next.click();
 

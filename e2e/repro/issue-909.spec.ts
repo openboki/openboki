@@ -52,7 +52,7 @@ test("ステップ6の本文が左右を先に言わず、借入金を動かす�
   await next.click();
 
   // ステップ5: 利息の計算
-  await page.getByPlaceholder("金額(円)").fill("3000");
+  await page.getByPlaceholder("金額(円)").fill("1500");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(status).toContainText("できました");
   await next.click();

@@ -65,7 +65,7 @@ test("ステップ8で受取利息を資産に入れると、貸付金を減ら�
   await expect(done(page)).toBeVisible();
   await next(page).click();
   await page.getByRole("button", { name: "わかった" }).click({ timeout: 3000 }).catch(() => {});
-  await work.getByRole("textbox").first().fill("3000");
+  await work.getByRole("textbox").first().fill("1500");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(done(page)).toBeVisible();
   await next(page).click();

@@ -19,6 +19,6 @@ describe("借入金の年利率の初出(Issue #451)", () => {
 
   it("貸付金側と同じく、計算の前提は仕訳のステップで先に示し、計算のステップでは振り返る", () => {
     expect(sectionText("お金を貸す")).toContain("年利率]]は4%");
-    expect(sectionText("利息の計算")).toContain("年利率2%、半年分でした");
+    expect(sectionText("利息の計算")).toContain("年利率2%、半年分なので");
   });
 });
