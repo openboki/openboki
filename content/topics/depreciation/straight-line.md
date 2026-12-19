@@ -248,7 +248,7 @@ wrong_patterns:
     misconception: direct_writeoff_vs_contra
     feedback: 車両運搬具は軽バンの科目で、この問いはコーヒーマシンの減価償却です。それに間接法では、資産の科目を直接減らしません。
   - match: { debit: [{ account: equipment }] }
-    misconception: direct_writeoff_vs_contra
+    misconception: expense_as_asset
     feedback: 左に備品を書くと、マシンの金額が増えてしまいます。使った6か月分は費用なので、左には減価償却費を書きましょう。
   - match: { credit: [{ account: accounts_payable_other }] }
     misconception: expense_as_liability
