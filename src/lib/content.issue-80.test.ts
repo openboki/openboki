@@ -44,11 +44,11 @@ describe("誤答と誤解の対応", () => {
     expect(r.misconception).toBe("incidental_cost_separate");
   });
 
-  // 商品を資産と考えると、現金と商品の入れ替えで5つとも動かない予想になる
-  it("仕入の予想がすべて「変わらない」なら、仕入は資産の誤解のまま", () => {
-    const task = unitMap.get("merchandise/three-account-method")!.steps[2].task;
+  // 商品を資産と考えると、売ったときに商品と現金の入れ替えで資産が動かない予想になる(#980で仕入の予想は売上の予想に変わった)
+  it("売上の予想で資産を「変わらない」にすると、仕入は資産の誤解のまま", () => {
+    const task = unitMap.get("merchandise/three-account-method")!.steps[3].task;
     if (task?.type !== "predict") throw new Error("predictではない");
-    const r = gradePredict(task, { asset: "none", liability: "none", equity: "none", revenue: "none", expense: "none" });
+    const r = gradePredict(task, { asset: "none", liability: "none", equity: "increase", revenue: "increase", expense: "none" });
     expect(r.misconception).toBe("purchase_is_asset");
   });
 });

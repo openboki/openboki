@@ -20,16 +20,4 @@ describe("三分法の誤答文は商品そのものを資産でないと言わ�
       .map((p) => `step${p.step} ${JSON.stringify(p.match)}`);
     expect(offending).toEqual([]);
   });
-
-  it("仕入と売上 ステップ4で貸方を繰越商品にした説明は、帳簿の繰越商品が0であることを言う", () => {
-    const pattern = feedbacks("merchandise/three-account-method").find(
-      (p) =>
-        p.step === 4 &&
-        typeof p.match === "object" &&
-        "credit" in p.match &&
-        p.match.credit?.some((c) => c.account === "merchandise_inventory"),
-    );
-    expect(pattern?.feedback).toContain("繰越商品");
-    expect(pattern?.feedback).toContain("売上");
-  });
 });

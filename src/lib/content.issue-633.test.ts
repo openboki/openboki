@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { type TaskOf, gradeCalc, gradePost, gradePredict } from "./grading";
 import { accountMap, misconceptionMap, unitMap } from "./content";
 
-// Issue #633: 「仕入と売上」で、豆を消耗品費にする(ステップ2)・純資産を「変わらない」と予想する(ステップ3)・
-// 売ったときに右を仕入にする(ステップ4)と説明文だけが出て誤解が付かず、単元内に誤解IDもno_misconceptionも無い誤答パターンが7件あった
+// Issue #633: 「仕入と売上」で、豆を消耗品費にする(ステップ2)・純資産を「変わらない」と予想する・
+// 売ったときに仕入を減らす(ステップ4)と説明文だけが出て誤解が付かず、単元内に誤解IDもno_misconceptionも無い誤答パターンが7件あった
 const unit = unitMap.get("merchandise/three-account-method")!;
 
 function task<T extends "post" | "calc" | "predict">(step: number, type: T) {
@@ -35,21 +35,29 @@ describe("ステップ2: 豆を仕入れる", () => {
   });
 });
 
+// ステップ3は#980で予想から記帳に、ステップ4は記帳から予想に変わった
 describe("ステップ3: 焼き菓子も仕入れる", () => {
-  it("純資産を「変わらない」と予想するのは費用と純資産のつながりの見落としで、誤解は付かない", () => {
-    const r = gradePredict(task(2, "predict"), { asset: "decrease", liability: "none", equity: "none", revenue: "none", expense: "increase" });
+  it("焼き菓子を消耗品費にすると、売り物を消耗品費と思う誤解が付く", () => {
+    const r = gradePost(task(2, "post"), { debit: [{ account: "supplies_expense", amount: 20000 }], credit: [{ account: "cash", amount: 20000 }] }, accountMap);
     expect(r.correct).toBe(false);
-    expect(r.feedback).toContain("純資産も減ります");
-    expect(r.misconception).toBeUndefined();
+    expect(r.feedback).toContain("売り物の焼き菓子は仕入です");
+    expect(r.misconception).toBe("merchandise_as_supplies");
   });
 });
 
 describe("ステップ4: 豆と菓子が売れる", () => {
-  it("売ったときに右を仕入にすると、仕入を資産と思う誤解が付く", () => {
-    const r = gradePost(task(3, "post"), { debit: [{ account: "cash", amount: 90000 }], credit: [{ account: "purchases", amount: 90000 }] }, accountMap);
+  it("売ったときに仕入(費用)が減ると予想すると、仕入を資産と思う誤解が付く", () => {
+    const r = gradePredict(task(3, "predict"), { asset: "increase", liability: "none", equity: "increase", revenue: "increase", expense: "decrease" });
     expect(r.correct).toBe(false);
     expect(r.feedback).toContain("売ったときに仕入を減らす必要はありません");
     expect(r.misconception).toBe("purchase_is_asset");
+  });
+
+  it("純資産を「変わらない」と予想するのは収益と純資産のつながりの見落としで、誤解は付かない", () => {
+    const r = gradePredict(task(3, "predict"), { asset: "increase", liability: "none", equity: "none", revenue: "increase", expense: "none" });
+    expect(r.correct).toBe(false);
+    expect(r.feedback).toContain("純資産も増えます");
+    expect(r.misconception).toBeUndefined();
   });
 });
 
