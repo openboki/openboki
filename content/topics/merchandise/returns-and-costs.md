@@ -263,6 +263,12 @@ wrong_patterns:
   - match: { debit: [{ account: accounts_payable }], credit: [{ account: purchases }] }
     misconception: purchase_sales_return_confused
     feedback: それは問屋に豆を返したときの形です。今度はお客さんに売った菓子が戻ってきたので、取り消すのは元の「左に売掛金、右に売上」の行です。左右を逆にして、左に売上5,000、右に売掛金5,000です。
+  - match: { credit: [{ account: purchases }] }
+    misconception: purchase_sales_return_confused
+    feedback: 左の売上は合っています。戻ってきたのはお客さんに売った菓子で、問屋から仕入れた豆ではないので、仕入は動きません。売上の返品は、売ったときに書いた売掛金(受け取る権利)を減らします。右は売掛金5,000です。
+  - match: { debit: [{ account: shipping_expense }] }
+    misconception: return_as_new_transaction
+    feedback: 菓子が戻ってきても、運賃のような費用が新しく生まれたわけではありません。返品は元の売上を取り消す逆仕訳なので、左に売上5,000を書きます。
   - match: { debit: [{ account: purchases }] }
     misconception: return_as_new_transaction
     feedback: お客さんから戻ってきた菓子を「仕入れた」わけではありません。元の売上を取り消すので、左に売上を書きます。
