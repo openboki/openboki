@@ -18,13 +18,13 @@ test("仕入と売上のcalcで家賃も引いた答えに専用の説明が付�
   await next();
   await post("仕入", "現金", "30000");
   await next();
-  for (const [n, v] of [["資産", "減る"], ["負債", "変わらない"], ["純資産", "減る"], ["収益", "変わらない"], ["費用", "増える"]]) {
+  await post("仕入", "現金", "20000");
+  await next();
+  for (const [n, v] of [["資産", "増える"], ["負債", "変わらない"], ["純資産", "増える"], ["収益", "増える"], ["費用", "変わらない"]]) {
     await work.getByLabel(`${n}の予想`, { exact: true }).selectOption({ label: v });
   }
   await work.getByRole("button", { name: "予想して記帳する" }).click();
   await done();
-  await next();
-  await post("現金", "売上", "90000");
   await next();
   const status = page.getByRole("status").filter({ hasText: "もう一歩" });
   // 値ごとに異なる語を待ち、1周目の描画が残ったまま2周目が通らないようにする

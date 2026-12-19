@@ -77,73 +77,76 @@ success: 費用の箱に「仕入」が現れ、現金が同じだけ減りま�
 ```illustration
 pastry
 ```
-今度は焼き菓子を20,000円分、やはり現金で仕入れます。記帳の前に、5つの箱がどう動くか予想してみましょう。
+焼き菓子も棚に並べます。問屋から20,000円分を仕入れ、現金で払いました。
 
-先月のマシンのときは「資産が入れ替わるだけ」でした。今回は売り物です。違いが出るでしょうか。
+売り物の2回目の記帳です。焼き菓子はマシンの仲間でしょうか、豆の仲間でしょうか。記帳したら、結果の表で仕入の金額がどう変わったかを見ておきましょう。
 
 ```task
-type: predict
+type: post
 transaction: 焼き菓子(商品)20,000円分を仕入れ、代金は現金で支払った
-entry:
+answer:
   debit: [{ account: purchases, amount: 20000 }]
   credit: [{ account: cash, amount: 20000 }]
-answer: { asset: decrease, liability: none, equity: decrease, revenue: none, expense: increase }
 wrong_patterns:
-  - match: { expense: none }
+  - match: { swapped: true }
+    misconception: outflow_on_debit
+    feedback: 仕入は費用なので左で増え、現金は右で減ります。左右を入れ替えてみましょう。
+  - match: { debit: [{ account: merchandise_inventory }] }
     misconception: purchase_is_asset
-    feedback: 三分法では、商品を買ったときは仕入という費用で記録します。費用が増えます。
-  - match: { asset: none }
+    feedback: 三分法では、買ったときは資産にしません。豆のときと同じく、「仕入」という費用の科目を左に書きます。
+  - match: { debit: [{ account: equipment }] }
     misconception: purchase_is_asset
-    feedback: マシンのときとは違い、商品は資産にしません。現金が減った分だけ、資産は減ります。
-  - match: { asset: increase }
-    misconception: purchase_is_asset
-    feedback: 三分法では、買った商品を資産にしません。増える資産はなく、払った現金の分だけ資産は減ります。
-  - match: { equity: none }
-    no_misconception: 費用と純資産のつながりの見落としで、三分法の考え方の誤りではない
-    feedback: 費用が増えると当期純利益が減り、そのぶん純資産も減ります。
-hint: 現金(資産)が減り、仕入(費用)が増えます。費用が増えれば純資産も減ります。
-success: マシンのときとは違い、資産は減って費用が増えました。売り物を買うことと、使う物を買うことの違いが仕訳に表れています。結果の表のもうけの行は当期純損失 △20,000に変わりました。費用(仕入50,000と支払家賃50,000)が売上80,000を上回っただけで、記帳の間違いではありません。次のステップで売上が入れば当期純利益に戻ります。
+    feedback: 焼き菓子は売るための商品で、マシンのように長く使う備品ではありません。仕入を使います。
+  - match: { debit: [{ account: supplies_expense }] }
+    misconception: merchandise_as_supplies
+    feedback: 消耗品費はお店で使い切る物の代金です。売り物の焼き菓子は仕入です。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: deposit_is_cash
+    feedback: 代金は現金で支払っています。口座から払ったわけではないので、右は現金にしてみましょう。
+  - match: { unbalanced: true }
+    feedback: 左の合計と右の合計がそろっていません。どちらも20,000にしましょう。
+hint: 豆のときと同じ形です。左に仕入20,000、右に現金20,000。
+success: 仕入は豆と合わせて50,000になりました。結果の表のもうけの行は当期純損失 △20,000に変わりました。費用(仕入50,000と支払家賃50,000)が売上80,000を上回っただけで、記帳の間違いではありません。次のステップで売上が入れば当期純利益に戻ります。
 ```
 
 ## 豆と菓子が売れる
 ```illustration
 cash
 ```
-結果の表のもうけの行は、いま「当期純損失 △20,000」です。収益より費用が多くてマイナスになったもうけを[[net_income|当期純損失]]と呼び、△はマイナスの印です。売上が入ればまた当期純利益に戻ります。
+結果の表のもうけの行は、いま「当期純損失 △20,000」です。収益より費用が多くてマイナスになったもうけを[[net_income|当期純損失]]と呼び、△はマイナスの印です。
 
-棚に並べた豆と焼き菓子がよく売れて、1か月で90,000円の売上になりました。代金はすべて現金です。
+棚に並べた豆と焼き菓子がよく売れて、1か月で90,000円の売上になりました。代金はすべて現金です。記帳の前に、5つの箱がどう動くか予想してみましょう。
 
-売ったときに、仕入を減らす必要はあるでしょうか。先月のコーヒーを売ったときの記帳を思い出してください。受け取った現金(資産)が増え、売った分だけ収益が増えます。それぞれどちら側に書くかを決めて記帳し、[[income_statement|損益計算書]]の形を見てみましょう。
+先月のコーヒーを売ったときの記帳を思い出してください。今回売ったのは、買ったときに費用の箱へ入れた商品です。売れたら、費用の箱の仕入を減らす必要はあるでしょうか。もうけの行はどちらへ動くでしょうか。予想したら記帳して、[[income_statement|損益計算書]]の形を見てみましょう。
 
 ```task
-type: post
+type: predict
 transaction: コーヒー豆と焼き菓子(商品)を90,000円で売り、代金は現金で受け取った
-answer:
+entry:
   debit: [{ account: cash, amount: 90000 }]
   credit: [{ account: sales, amount: 90000 }]
+answer: { asset: increase, liability: none, equity: increase, revenue: increase, expense: none }
 wrong_patterns:
-  - match: { swapped: true }
-    misconception: debit_means_increase
-    feedback: 増えた現金は左、売上は右です。左右を入れ替えてみましょう。
-  - match: { credit: [{ account: purchases }] }
+  - match: { expense: decrease }
     misconception: purchase_is_asset
-    feedback: 売ったときに仕入を減らす必要はありません。三分法では、売上を右に書くだけです。
-  - match: { credit: [{ account: merchandise_inventory }] }
+    feedback: 売ったときに仕入を減らす必要はありません。三分法では、売れた分を売上として記録するだけで、費用の箱の仕入は決算までそのままです。
+  - match: { asset: none }
     misconception: purchase_is_asset
-    feedback: 三分法では、買ったときに繰越商品へ記録していません。帳簿の繰越商品は0なので、減らすものがありません。右は売上です。
-  - match: { credit: [{ account: capital_stock }] }
+    feedback: 三分法では商品を資産にしていないので、売って出ていく資産はありません。受け取った現金の分だけ資産は増えます。
+  - match: { asset: decrease }
+    misconception: purchase_is_asset
+    feedback: 現金を受け取ったので資産は減りません。三分法では商品を資産にしていないので、売って出ていく資産もなく、増えるだけです。
+  - match: { liability: increase }
     misconception: sale_proceeds_as_capital_or_loan
-    feedback: 資本金はあなたが出した元手です。お客さんから受け取った商品の代金は売上です。
-  - match: { credit: [{ account: loans_payable }] }
+    feedback: 売上は返す必要のないお金です。借入金のような負債は増えません。
+  - match: { revenue: none }
     misconception: sale_proceeds_as_capital_or_loan
-    feedback: 売上は返す必要のないお金です。借入金ではなく売上を使います。
-  - match: { debit: [{ account: bank_deposit }] }
-    misconception: deposit_is_cash
-    feedback: 代金は現金で受け取っています。口座に振り込まれたわけではないので、左は現金にしてみましょう。
-  - match: { unbalanced: true }
-    feedback: 左の合計と右の合計がそろっていません。どちらも90,000にしましょう。
-hint: 左に現金90,000、右に売上90,000です。
-success: 損益計算書の売上は、先月のコーヒー80,000を含めて170,000になりました。今月の豆と菓子の売上90,000と仕入50,000を向かい合わせに読むと、仕入れた分に売れ残りが無ければ、この差が商品のもうけになります。
+    feedback: お客さんから受け取った代金は、あなたが出した元手でも借りたお金でもなく、売上という収益です。収益が増えます。
+  - match: { equity: none }
+    no_misconception: 収益と純資産のつながりの見落としで、三分法の考え方の誤りではない
+    feedback: 収益が増えると当期純利益が増え、そのぶん純資産も増えます。
+hint: 現金(資産)と売上(収益)が増えます。仕入は動かしません。収益が増えれば純資産も増えます。
+success: 仕入はそのままで、資産と収益が増えました。もうけの行は当期純利益70,000に戻っています。損益計算書の売上は、先月のコーヒー80,000を含めて170,000になりました。今月の豆と菓子の売上90,000と仕入50,000を向かい合わせに読むと、仕入れた分に売れ残りが無ければ、この差が商品のもうけになります。
 ```
 
 ## 売上と仕入の差
