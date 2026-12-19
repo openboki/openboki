@@ -83,8 +83,9 @@ describe("ステップ7: 権利と義務を分ける", () => {
   });
 });
 
-it("商品売買の4単元の仕分けボードで、仕入 → 負債に費用と負債の混同が定義されている", () => {
-  for (const id of ["merchandise/three-account-method", "merchandise/credit-transactions", "merchandise/cost-of-goods-sold", "merchandise/returns-and-costs"]) {
+// 返品と運賃の仕分けボードは、最後の課題を記帳に置き換えたので無い(Issue #906)
+it("商品売買の3単元の仕分けボードで、仕入 → 負債に費用と負債の混同が定義されている", () => {
+  for (const id of ["merchandise/three-account-method", "merchandise/credit-transactions", "merchandise/cost-of-goods-sold"]) {
     const classify = unitMap.get(id)!.steps.map((s) => s.task).find((t) => t.type === "classify") as TaskOf<"classify"> | undefined;
     expect(classify?.misconceptions?.purchases?.liability, id).toBe("expense_as_liability");
   }

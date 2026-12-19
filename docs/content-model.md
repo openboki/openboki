@@ -117,7 +117,7 @@ success: 結果の貸借対照表に、現金と資本金が同時に現れま�
 | type | 必須項目 | 確認 |
 |---|---|---|
 | observe | `entries`(自動で記帳する仕訳。省略可) | なし |
-| post | `transaction`、`answer`(仕訳)、`alternatives`、`wrong_patterns`(swapped / unbalanced / debit / credit)、`hint`、`success` | 仕訳の一致(行順不同)。不一致なら誤答パターンで誤解を判定(swappedは金額を問わず科目の左右が逆なら当たる。行パターンは、正解にもパターンにも無い行がその側にあると当たらない) |
+| post | `transaction`、`answer`(仕訳)、`alternatives`、`wrong_patterns`(swapped / unbalanced / debit / credit)、`hint`、`success` | 仕訳の一致(行順不同)。不一致なら誤答パターンで誤解を判定(swappedは金額を問わず科目の左右が逆なら当たる。行パターンは、正解にもパターンにも無い行がその側にあると当たらない。どのパターンにも当たらない仕訳は、貸借を入れ替えた形でもう一度行パターンに当て、当たればその誤解を付けて「借方と貸方が逆です。入れ替えても、まだ直すところがあります。」に説明を続ける。取り違えと貸借逆の組み合わせを課題ごとに書かなくてよい) |
 | predict | `transaction`、`entry`(確認後に記帳される仕訳)、`answer`(5要素のincrease / decrease / none)、`elements`(問う要素。省略すれば5要素すべて。まだ定義していない要素を問わないために絞る)、`wrong_patterns`(部分一致。`elements`で問う要素だけ) | 予想と答えの一致。外れても実際の動きを見せて進める。一致した誤答パターンはすべて説明する |
 | tweak | `formula`(straight_line)、`params`(id / label / value / min / max / step / unit / fixed。`fixed: true`の条件は値だけ表示して動かせない。動かす条件を1つに絞るときに使う)、`goal`(output / equals / label)。straight_lineの当期分と期末の帳簿価額は`months`をparamsに含めたときだけ出る | 式の出力が目標値と一致 |
 | classify | `accounts`(科目IDの配列)か、`labels`(箱のID → 表示名)と`items`(項目のID・表示・正解の箱。7.2)。`misconceptions`(項目 → 間違えた箱 → 誤解ID) | 全項目が正しい箱 |
@@ -283,7 +283,7 @@ sections:
 どの誤答パターンにも当たらなければ網羅漏れとして挙げ、1件でもあれば失敗する。誤解に当たらない誤答は、`no_misconception`に理由を書いたパターンを足せば通る。
 前提の単元が持つ対は、取引の文脈が違って当てはまらないことがあるので、参考として一覧にするだけで失敗には数えない。
 
-既存の単元には2026-12-19時点で165件の網羅漏れが残っているので、`make check`にはまだ入れていない。新しい単元は0件にしてからPRを出す。
+既存の単元には2026-12-19時点で14件の網羅漏れ(仕分け12件、仕訳2件)が残っているので、`make check`にはまだ入れていない。新しい単元は0件にしてからPRを出す。
 
 ## 5. 用語集
 - 項目 = すべての概念 + 勘定科目。ビルド時に生成する(別データを持たない)。
