@@ -47,10 +47,10 @@ test("歴史パスから来た5つの要素と仕訳の最後に、歴史パス�
   await work.getByRole("button", { name: "確認する" }).click();
   await next();
   const amount = work.getByRole("textbox").or(work.getByRole("spinbutton")).first();
-  await amount.fill("30000");
+  await amount.fill("10000");
   await work.getByRole("button", { name: "確認する" }).click();
   await next();
-  await amount.fill("1330000");
+  await amount.fill("680000");
   await work.getByRole("button", { name: "確認する" }).click();
   await next();
   await expect(page.getByText("ステップ10 / 10")).toBeVisible();

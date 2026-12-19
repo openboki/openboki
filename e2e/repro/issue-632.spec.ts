@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // 「5つの要素と仕訳」で、当期純利益に売上だけの80000、資産の合計に純資産の1030000を答えると、
 // 説明文は出るのに誤解が付かず「よくある思い込み」が出なかった(Issue #632)
-test("当期純利益に売上だけ・資産の合計に純資産を答えると誤解が付く(5つの要素と仕訳 ステップ8・9)", async ({ page }) => {
+test("当期純利益に売上だけ・現金の残高に資産の合計を答えると誤解が付く(5つの要素と仕訳 ステップ8・9)", async ({ page }) => {
   const work = page.getByRole("region", { name: "ワークスペース" });
   const next = () => page.getByRole("button", { name: "次へ →" }).first().click();
   const post = async (d: string, c: string, amount: string) => {
@@ -38,13 +38,13 @@ test("当期純利益に売上だけ・資産の合計に純資産を答える�
   await expect(page.getByText("もう一歩", { exact: true })).toBeVisible();
   await expect(page.getByText("よくある思い込み: 売上がそのままもうけ")).toBeVisible();
 
-  await amount.fill("30000");
+  await amount.fill("10000");
   await work.getByRole("button", { name: "確認する" }).click();
   await next();
 
-  // ステップ9: 純資産の1,030,000を資産の合計と答える
-  await amount.fill("1030000");
+  // ステップ9: 資産の合計1,330,000から引いた1,280,000を現金の残高と答える(#976で問いを現金の残高に変えた)
+  await amount.fill("1280000");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(page.getByText("もう一歩", { exact: true })).toBeVisible();
-  await expect(page.getByText("よくある思い込み: 資産の合計と純資産の取り違え")).toBeVisible();
+  await expect(page.getByText("よくある思い込み: 資産は現金だけ")).toBeVisible();
 });
