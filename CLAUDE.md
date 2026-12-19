@@ -18,6 +18,7 @@ Next.jsのAPIは学習データと異なる可能性があるので、書く前�
 - `make publish`(`production`をmainまで進めて公開を始める。E2E全件の関門を通ったときだけpushする。手順と巻き戻しはdocs/deployment.md、VPSを立てる手順はdocs/vps-setup.md)
 - `make check`(lint / 型 / テスト / ビルド / E2Eを一括。E2Eは3100番で本番ビルド、範囲はmainとの差分で決まる。`CHECK_E2E=full`で全件、`CHECK_E2E=0`でE2Eを省く。ADR 0005)
 - 品質改善ループ(docs/quality-loop.md): `make services-up` → `make monkey MONKEY_UNTIL=…`(人格型Monkey)/ `make monkey-scripted`(seed付きMonkey)→ `make triage` → `make issue-loop ISSUE_UNTIL=…`(worktreeで実装・レビュー・mainへ統合)。夜間は`make quality-night QUALITY_UNTIL=06:00`。状況は`make issue-status`
+- `make search-console` / `make umami`(本番の検索とアクセスの数字を読む。docs/deployment.md)/ `make traffic`(両方をまとめて`logs/traffic/`に保存。聞かれたら`.claude/skills/site-traffic/`の手順で報告と改善の候補を出す)
 - 開発中の実行時エラーはNext.jsのMCP(`.mcp.json`のnext-devtools)で読める
 
 ## 構成
