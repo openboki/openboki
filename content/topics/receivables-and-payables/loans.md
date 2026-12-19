@@ -166,35 +166,40 @@ calendar
 ```
 さっきの3,000円はどう決まったのでしょう。利息は「[[principal|元本]] × [[annual_interest_rate|年利率]] × 期間」で計算します。
 
-年利率は、1年借りたときの利息が元本の何%かを表す割合です。年利率2%で100,000円を1年借りれば、利息は2,000円です。期間は1年を12か月として、月数 ÷ 12で表します。
+年利率は、1年借りたときの利息が元本の何%かを表す割合です。年利率3%で400,000円を1年借りれば、利息は12,000円です。期間は1年を12か月として、月数 ÷ 12で表します。
 
-マメノキの借入金は300,000円、年利率2%、半年分でした。焼き菓子店から受け取った利息2,000円も同じ式で、貸した100,000円 × 年利率4% × 6/12です。
+マメノキの借入金は300,000円、年利率2%、半年分なので、300,000 × 2% × 6/12 = 3,000円。焼き菓子店から受け取った利息2,000円も同じ式で、貸した100,000円 × 年利率4% × 6/12です。
+
+では、銀行との約束が半年ごとではなく3か月ごとの支払いだったら、1回に払う利息はいくらになるでしょうか。
 
 ```task
 type: calc
-question: 借入金300,000円、年利率2%、半年分(6か月)の利息はいくらですか(円)
-answer: 3000
+question: 借入金300,000円、年利率2%で、利息を3か月ごとに払う約束だったら、1回分(3か月分)の利息はいくらですか(円)
+answer: 1500
 wrong_patterns:
   - match: 6000
     misconception: interest_full_year_for_months
-    feedback: 6,000円は1年分です。半年分なので6/12を掛けます。
-  - match: 300
+    feedback: 6,000円は1年分です。3か月分なので3/12を掛けます。
+  - match: 3000
+    no_misconception: 直前のステップで払った半年分の金額をそのまま答えたもので、期間が3か月に変わったことの読み落とし。考え方の誤解ではない
+    feedback: 3,000円は半年分(6か月)の利息です。今回は3か月分なので、期間を3/12に変えて計算し直しましょう。
+  - match: 150
     misconception: percent_off_by_ten
-    feedback: 300円は年利率2%を0.002として掛けた金額です。2%は0.02なので、0.002で掛けると10分の1になります。300,000 × 0.02 × 6/12で計算し直しましょう。
-  - match: 1500
-    no_misconception: 半年分の3,000をさらに半分にした計算の誤りで、考え方の誤解ではない
-    feedback: 半年は6/12 = 1/2です。1年分の6,000に1/2を掛け直しましょう。
-  - match: 36000
+    feedback: 150円は年利率2%を0.002として掛けた金額です。2%は0.02なので、0.002で掛けると10分の1になります。300,000 × 0.02 × 3/12で計算し直しましょう。
+  - match: 500
+    no_misconception: 元本 × 年利率を12で割っただけで月数の3を掛け忘れた計算の誤りで、考え方の誤解ではない
+    feedback: 500円は1か月分です。3か月分なので、3/12を掛けます。
+  - match: 18000
     misconception: interest_months_not_divided
-    feedback: 36,000円は6か月をそのまま掛けた金額です。年利率は1年分の率なので、6ではなく6/12を掛けます。
-  - match: 30000
+    feedback: 18,000円は3か月をそのまま掛けた金額です。年利率は1年分の率なので、3ではなく3/12を掛けます。
+  - match: 15000
     misconception: percent_off_by_ten
-    feedback: 30,000円は年利率2%を0.2として掛けた金額です。2%は0.02なので、0.2で掛けると10倍になります。300,000 × 0.02 × 6/12で計算し直しましょう。
-  - match: -3000
+    feedback: 15,000円は年利率2%を0.2として掛けた金額です。2%は0.02なので、0.2で掛けると10倍になります。300,000 × 0.02 × 3/12で計算し直しましょう。
+  - match: -1500
     misconception: expense_as_negative_amount
     feedback: 利息は払う金額そのもので、マイナスの符号は付けません。お金が出ていくことは、仕訳で普通預金を右に書くことで表します。符号を外して答え直しましょう。
-hint: 300,000 × 2% × 6/12。
-success: 300,000 × 0.02 × 6/12 = 3,000円。利息は元本・年利率・期間の3つで決まります。
+hint: 300,000 × 2% × 3/12。半年分の3,000円の式のうち、期間だけが変わります。
+success: 300,000 × 0.02 × 3/12 = 1,500円。半年分の3,000円のちょうど半分です。利息は元本・年利率・期間の3つで決まります。
 ```
 
 ## 返してもらう
@@ -274,30 +279,73 @@ hint: 普通預金(資産)と借入金(負債)が同じだけ減ります。も�
 success: 普通預金が減り、借入金という「義務」が同じだけ減って200,000になりました。返済は費用ではなく、費用になったのは利息の3,000円だけです。
 ```
 
-## 箱に分ける
-貸付金、借入金、受取利息、支払利息。4つの科目を5つの箱に分けてみましょう。
+## 元本と利息をまとめて払う
+```illustration
+bank
+```
+3か月後。銀行と相談して、利息の支払いは半年ごとから3か月ごとに変えてありました。その支払日に、残っている借入金200,000円のうち100,000円も合わせて返すことにしました。利息は、残っている元本200,000円に対する3か月分です。
 
-「貸した・借りた」は権利と義務、「利息」はもうけと費用です。
+振り込みは1回ですが、中身は元本の返済と利息の支払いの2つです。振り込んだお金のうち元本はいくらで、利息はいくらか。利息の額はこの単元の式で計算して、1つの仕訳に書いてみましょう。
 
 ```task
-type: classify
-accounts: [loans_receivable, loans_payable, interest_income, interest_expense]
-misconceptions:
-  interest_income:
-    asset: interest_income_as_cash
-    expense: interest_income_expense_confused
-  loans_receivable:
-    liability: lender_borrower_confused
-    expense: lending_is_expense
-  loans_payable:
-    expense: repayment_is_expense
-    asset: lender_borrower_confused
-  interest_expense:
-    liability: expense_as_liability
-    asset: expense_as_asset
-    revenue: interest_income_expense_confused
-hint: 貸付金は資産、借入金は負債、受取利息は収益、支払利息は費用です。
-success: 元本は資産か負債、利息は収益か費用。お金の貸し借りは、この2組で記録します。
+type: post
+transaction: 銀行からの借入金のうち100,000円を返済し、あわせて残っている借入金200,000円に対する3か月分の利息(年利率2%)を、普通預金からまとめて支払った
+answer:
+  debit: [{ account: loans_payable, amount: 100000 }, { account: interest_expense, amount: 1000 }]
+  credit: [{ account: bank_deposit, amount: 101000 }]
+alternatives:
+  - debit: [{ account: loans_payable, amount: 100000 }, { account: interest_expense, amount: 1000 }]
+    credit: [{ account: bank_deposit, amount: 100000 }, { account: bank_deposit, amount: 1000 }]
+wrong_patterns:
+  - match: { swapped: true }
+    misconception: outflow_on_debit
+    feedback: 減るのは借入金(義務)と、費用の支払利息が左。出ていった普通預金が右です。
+  - match: { debit: [{ account: loans_payable, amount: 101000 }] }
+    misconception: interest_reduces_principal
+    feedback: 借入金から減るのは返した元本の100,000だけです。利息の分は借りているための費用なので、支払利息として別の行に書きます。
+  - match: { debit: [{ account: interest_expense, amount: 101000 }] }
+    misconception: repayment_is_expense
+    feedback: 振り込んだ全部が費用ではありません。元本の100,000は返す義務が消えただけなので借入金を減らし、費用になるのは利息の分だけです。
+  - match: { debit: [{ account: interest_expense, amount: 1500 }] }
+    misconception: interest_on_original_principal
+    feedback: 1,500円は借りた当初の300,000円で計算した利息です。前のステップで100,000円を返したので、今の元本は200,000円。200,000 × 2% × 3/12で計算し直しましょう。
+  - match: { debit: [{ account: interest_expense, amount: 3000 }] }
+    no_misconception: 前に払った半年分の金額をそのまま書いたもので、元本と期間が変わったことの読み落とし。考え方の誤解ではない
+    feedback: 3,000円は元本300,000円の半年分の利息です。今は元本が200,000円で、期間も3か月分なので、式に入れる数字を変えて計算し直しましょう。
+  - match: { debit: [{ account: interest_expense, amount: 4000 }] }
+    misconception: interest_full_year_for_months
+    feedback: 4,000円は200,000円の1年分の利息です。今回は3か月分なので3/12を掛けます。
+  - match: { debit: [{ account: interest_expense, amount: 12000 }] }
+    misconception: interest_months_not_divided
+    feedback: 12,000円は3か月をそのまま掛けた金額です。年利率は1年分の率なので、3ではなく3/12を掛けます。
+  - match: { debit: [{ account: interest_expense, amount: 100 }] }
+    misconception: percent_off_by_ten
+    feedback: 100円は年利率2%を0.002として掛けた金額です。2%は0.02なので、200,000 × 0.02 × 3/12で計算し直しましょう。
+  - match: { debit: [{ account: interest_expense, amount: 10000 }] }
+    misconception: percent_off_by_ten
+    feedback: 10,000円は年利率2%を0.2として掛けた金額です。2%は0.02なので、200,000 × 0.02 × 3/12で計算し直しましょう。
+  - match: { debit: [{ account: interest_income }] }
+    misconception: interest_income_expense_confused
+    feedback: 受取利息は利息をもらう側の収益です。今回は銀行に払う側なので、費用の支払利息です。
+  - match: { debit: [{ account: loans_receivable }] }
+    misconception: lender_borrower_confused
+    feedback: 貸付金は自分が貸したお金の科目で、焼き菓子店の分はもう返ってきています。今回は銀行から借りたお金を返したので、減らすのは借入金です。
+  - match: { credit: [{ account: cash }] }
+    misconception: deposit_is_cash
+    feedback: 取引文は普通預金からの支払いです。現金は動いていないので、右は普通預金です。
+  - match: { credit: [{ account: checking_account }] }
+    misconception: deposit_kinds_confused
+    feedback: 払ったのは普通預金の口座からです。当座預金は別の種類の口座で科目も別なので、右は普通預金です。
+  - match: { unbalanced: true }
+    feedback: 左の合計と右の合計がそろっていません。右の普通預金は、元本と利息を足した金額になります。
+  - match: { debit: [{ account: loans_payable, amount: 100000 }], credit: [{ account: bank_deposit, amount: 100000 }] }
+    no_misconception: 元本の返済は合っていて、利息の書き漏れ。利息を借入金や費用の全部にしてはいないので、誤解は当てない
+    feedback: 元本の返済の行は合っています。同じ振り込みで3か月分の利息も払ったので、その分の行が要ります。利息の額は200,000 × 2% × 3/12です。
+  - match: { debit: [{ account: interest_expense, amount: 1000 }], credit: [{ account: bank_deposit, amount: 1000 }] }
+    no_misconception: 利息の計算と科目は合っていて、元本の返済の書き漏れ。考え方の誤解ではない
+    feedback: 利息1,000の行は合っています。同じ振り込みで借入金のうち100,000も返したので、借入金を減らす行が要ります。
+hint: 借入金から減らすのは返した100,000だけです。利息は200,000 × 2% × 3/12で、支払利息にします。右は普通預金で、左の2行を足した金額です。
+success: 返した100,000は借入金が減り、利息の1,000だけが支払利息という費用になりました。1回の振り込みでも、元本と利息は別の科目に分けて記録します。
 ```
 
 ## ふりかえり

@@ -15,7 +15,7 @@ async function post(page: Page, debit: Line, credit: Line) {
   await work.getByRole("button", { name: "記帳する" }).click();
 }
 
-test("ステップ6で貸方を胡椒(アレクサンドリア航海)にすると、航海の口の取り違えの誤解が付く", async ({ page }) => {
+test("ステップ6で貸方を胡椒(ベイルート航海)にすると、航海の口の取り違えの誤解が付く", async ({ page }) => {
   await page.goto(unit);
   await page.getByRole("button", { name: "今はしない" }).click({ timeout: 5000 }).catch(() => {});
   const next = page.getByRole("button", { name: "次へ →" });
@@ -40,12 +40,12 @@ test("ステップ6で貸方を胡椒(アレクサンドリア航海)にする�
   await expect(page.getByText("ステップ6 / 10")).toBeVisible();
 
   // 貸方を胡椒にする(Issue #741)
-  await post(page, ["絹(フランドル航海)", "30"], ["胡椒(アレクサンドリア航海)", "30"]);
+  await post(page, ["絹(フランドル航海)", "30"], ["胡椒(ベイルート航海)", "30"]);
   await expect(miss).toBeVisible();
   await expect(miss).toContainText("航海の口を取り違える");
   await expect(miss).toContainText("利益と損失");
 
   // 借方を胡椒にした誤答(#613)にも引き続き同じ誤解が付く
-  await post(page, ["胡椒(アレクサンドリア航海)", "30"], ["利益と損失", "30"]);
+  await post(page, ["胡椒(ベイルート航海)", "30"], ["利益と損失", "30"]);
   await expect(miss).toContainText("航海の口を取り違える");
 });

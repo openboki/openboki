@@ -7,8 +7,8 @@ test("単元限定の科目の「もっと見る」から説明文の概念へ�
   await page.getByRole("button", { name: "今はしない" }).click().catch(() => {});
   const result = page.getByRole("region", { name: "結果" });
 
-  await result.getByRole("button", { name: "胡椒(アレクサンドリア航海)", exact: true }).first().click();
-  const pepper = page.getByRole("dialog", { name: "胡椒(アレクサンドリア航海)" });
+  await result.getByRole("button", { name: "胡椒(ベイルート航海)", exact: true }).first().click();
+  const pepper = page.getByRole("dialog", { name: "胡椒(ベイルート航海)" });
   await pepper.getByRole("button", { name: "もっと見る" }).click();
   await expect(pepper.getByRole("link", { name: /口別計算/ })).toHaveAttribute("href", "/glossary#venture_accounting");
   await page.keyboard.press("Escape");

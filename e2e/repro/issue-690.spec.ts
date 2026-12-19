@@ -31,7 +31,7 @@ test("写し忘れた行の右を現金にすると、現金が出ていく向�
   await fill(page, ["ジョヴァンニ", 50], ["現金", 50]);
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(status).toContainText("もう一歩");
-  await expect(status).toContainText("よくある思い込み: 空いた側を現金で埋める");
+  await expect(status).toContainText("よくある思い込み: 片方の側を現金で埋める");
   await expect(status).toContainText("出ていった");
   await expect(status).not.toContainText("現金のページの左に書いている");
   await expect(status).not.toContainText("代金はまだ受け取っていません");

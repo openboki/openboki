@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-// 5つの要素と仕訳 ステップ8で、収益と費用を足した130000を答えると、汎用文ではなく費用を引くことを説明する(Issue #433)
-test("当期純利益に収益+費用の130000を答えると、費用は引くと説明する", async ({ page }) => {
+// 5つの要素と仕訳 ステップ8で、収益と費用を足した金額を答えると、汎用文ではなく費用を引くことを説明する(Issue #433)。
+// 問いは#976で「家賃が70,000だったら」に変わり、足した金額は80,000 + 70,000 = 150,000
+test("当期純利益に収益+費用の150000を答えると、費用は引くと説明する", async ({ page }) => {
   await page.goto("/units/bookkeeping-basics/five-elements");
   const work = page.getByRole("region", { name: "ワークスペース" });
   const next = () => page.getByRole("button", { name: "次へ →" }).click();
@@ -33,7 +34,7 @@ test("当期純利益に収益+費用の130000を答えると、費用は引く�
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(ok).toBeVisible();
   await next();
-  await work.getByPlaceholder("金額(円)").fill("130000");
+  await work.getByPlaceholder("金額(円)").fill("150000");
   await work.getByRole("button", { name: "確認する" }).click();
   const wrong = page.getByRole("status").filter({ hasText: "もう一歩" });
   await expect(wrong).toBeVisible();

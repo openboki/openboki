@@ -28,7 +28,7 @@ test("元本の一部を受取利息にした誤答に、貸付金を既に減�
   await next(page);
   await post(page, [["支払利息", "3000"]], [["普通預金", "3000"]]);
   await next(page);
-  await work(page).getByPlaceholder("金額(円)").fill("3000");
+  await work(page).getByPlaceholder("金額(円)").fill("1500");
   await work(page).getByRole("button", { name: "確認する" }).click();
   await next(page);
   await post(page, [["普通預金", "100000"]], [["貸付金", "98000"], ["受取利息", "2000"]], false);

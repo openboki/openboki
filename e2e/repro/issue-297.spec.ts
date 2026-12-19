@@ -9,7 +9,7 @@ test("ledger表示の結果ペインでも科目名から説明が開く", async
   await expect(page.getByRole("dialog", { name: "現金" })).toBeVisible();
   await page.keyboard.press("Escape");
 
-  await result.getByRole("region", { name: "元帳" }).getByRole("button", { name: "胡椒(アレクサンドリア航海)" }).click();
-  const popover = page.getByRole("dialog", { name: "胡椒(アレクサンドリア航海)" });
+  await result.getByRole("region", { name: "元帳" }).getByRole("button", { name: "胡椒(ベイルート航海)" }).click();
+  const popover = page.getByRole("dialog", { name: "胡椒(ベイルート航海)" });
   await expect(popover).toContainText("航海1口にかかった額と売った額を集める口別の勘定です。");
 });

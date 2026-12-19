@@ -30,7 +30,7 @@ test("ヴェネツィア式とパチョーリ ステップ8で口の勘定から
   await post("絹(フランドル航海)", "30", "元手", "30");
   await expect(status).toContainText("よくある思い込み: 口のもうけを直接元手へ移す");
   await expect(status).toContainText("絹のページはもう0です");
-  await post("元手", "10", "胡椒(アレクサンドリア航海)", "10");
+  await post("元手", "10", "胡椒(ベイルート航海)", "10");
   await expect(status).toContainText("よくある思い込み: 口のもうけを直接元手へ移す");
   await expect(status).toContainText("胡椒のページはもう0です");
 });

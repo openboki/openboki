@@ -13,8 +13,8 @@ const calcTask = () => {
 
 describe("貸したお金、借りたお金 ステップ5の利息の計算", () => {
   it.each([
-    ["年利率を0.2と読んだ30,000円", 30000, "percent_off_by_ten", "0.02"],
-    ["符号を逆にした-3,000円", -3000, "expense_as_negative_amount", "符号"],
+    ["年利率を0.2と読んだ15,000円", 15000, "percent_off_by_ten", "0.02"],
+    ["符号を逆にした-1,500円", -1500, "expense_as_negative_amount", "符号"],
   ] as const)("%sに、誤解と説明が付く", (_, value, misconception, keyword) => {
     const result = gradeCalc(calcTask(), value);
     expect(result.correct).toBe(false);

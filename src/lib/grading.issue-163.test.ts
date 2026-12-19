@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { accountMap, unitMap } from "./content";
-import { gradeCalc, gradeClassify, gradePost, gradePredict } from "./grading";
+import { gradeCalc, gradePost, gradePredict } from "./grading";
 
 // Issue #163: 単元の中心の取り違えに誤答パターンが無く、汎用文だけが出ていた
 const GENERIC = "結果の表で何が動くはずかを考えて";
@@ -43,13 +43,13 @@ describe("仕訳の取り違えに、誤解と説明が付く", () => {
 });
 
 describe("loansのpost以外の取り違え", () => {
-  it("ステップ5: 月数をそのまま掛けた36000に、÷12を指す説明が出る", () => {
+  it("ステップ5: 月数をそのまま掛けた18000に、÷12を指す説明が出る", () => {
     const t = task(LOANS, 4);
     if (t.type !== "calc") throw new Error("calcではない");
-    const result = gradeCalc(t, 36000);
+    const result = gradeCalc(t, 18000);
     expect(result.correct).toBe(false);
     expect(result.misconception).toBe("interest_months_not_divided");
-    expect(result.feedback).toContain("6/12");
+    expect(result.feedback).toContain("3/12");
   });
 
   it("ステップ7: 資産だけ「変わらない」にすると、資産が減る説明が出る", () => {
@@ -60,15 +60,16 @@ describe("loansのpost以外の取り違え", () => {
     expect(result.feedback).toContain("資産は減ります");
   });
 
-  it("ステップ8: 貸付金と借入金を逆の箱に入れると、取り違えの誤解が付く", () => {
+  // ステップ8は箱分けから元本と利息をまとめて払う記帳に変わった(Issue #911)
+  it("ステップ8: 借入金の返済を貸付金で書くと、取り違えの誤解が付く", () => {
     const t = task(LOANS, 7);
-    if (t.type !== "classify") throw new Error("classifyではない");
-    const result = gradeClassify(
+    if (t.type !== "post") throw new Error("postではない");
+    const result = gradePost(
       t,
-      { loans_receivable: "liability", loans_payable: "asset", interest_income: "revenue", interest_expense: "expense" },
+      { debit: [{ account: "loans_receivable", amount: 100000 }, { account: "interest_expense", amount: 1000 }], credit: [{ account: "bank_deposit", amount: 101000 }] },
       accountMap,
     );
     expect(result.correct).toBe(false);
-    expect(result.misconceptions).toEqual(["lender_borrower_confused"]);
+    expect(result.misconception).toBe("lender_borrower_confused");
   });
 });

@@ -2,7 +2,7 @@
 # 実体はpackage.jsonのscriptsとscripts/*.sh。引数は環境変数で渡す(例: make monkey MONKEY_UNTIL=22:00)。
 .DEFAULT_GOAL := help
 .PHONY: help install hooks setup env-local dev db-start db-stop db-reset services-up services-down services-status \
-        content lint typecheck test test-watch e2e check full-check publish build start docker-build icons illustrations readme-demo search-console \
+        content lint typecheck test test-watch e2e check full-check publish build start docker-build icons illustrations readme-demo search-console umami \
         monkey monkey-stop monkey-scripted triage issue issue-loop issue-stop issue-status issue-verify quality-night labels
 
 ##@ セットアップ
@@ -103,6 +103,9 @@ readme-demo: ## READMEの冒頭のGIFを撮り直してdocs/images/ide-demo.gif�
 
 search-console: ## Search Consoleの検索語ごとの表示回数とクリック数を出す(GSC_DAYS=28、GSC_QUERY='open簿記|openboki'で検索語を絞る、GSC_BY=dateで日別。初回のログインはdocs/deployment.md)
 	node scripts/search-console.mjs
+
+umami: ## 本番のUmamiから訪問者数、参照元、ページ、国を出す(UMAMI_DAYS=28。VPSへSSHで入れることが前提。docs/deployment.md)
+	scripts/umami.sh
 
 ##@ 品質改善ループ(docs/quality-loop.md)
 

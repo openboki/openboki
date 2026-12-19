@@ -40,21 +40,21 @@ test("390pxの仕分けボードで誤答しても、間違えた科目がパネ
     await done();
   };
 
-  await page.goto("/units/receivables-and-payables/loans");
+  // 「掛けで売る、掛けで買う」の仕分けで確かめる(「貸したお金、借りたお金」の仕分けはIssue #911で記帳に変わった)
+  await page.goto("/units/merchandise/credit-transactions");
   await page.getByRole("button", { name: "今はしない" }).click({ timeout: 15000 });
-  await post("貸付金", "普通預金", "100000");
+  await post("仕入", "買掛金", "40000");
   await predict({ 資産: "increase", 負債: "none", 純資産: "increase", 収益: "increase", 費用: "none" });
-  await post("支払利息", "普通預金", "3000");
   await toWork();
-  await page.getByPlaceholder("金額(円)").fill("3000");
+  await page.getByPlaceholder("金額(円)").fill("40000");
   await page.getByRole("button", { name: "確認する" }).click();
   await done();
-  await post("普通預金", "貸付金", "100000");
-  await predict({ 資産: "decrease", 負債: "decrease", 純資産: "none", 収益: "none", 費用: "none" });
+  await post("普通預金", "売掛金", "60000");
+  await post("買掛金", "現金", "40000");
 
   await toWork();
   const board = page.getByRole("group", { name: "仕分けボード" });
-  for (const [account, box] of [["貸付金", "資産"], ["借入金", "費用"], ["受取利息", "収益"], ["支払利息", "費用"]]) {
+  for (const [account, box] of [["売掛金", "資産"], ["買掛金", "費用"], ["売上", "収益"], ["仕入", "費用"], ["普通預金", "資産"]]) {
     await board.getByRole("button", { name: account }).first().click();
     await board.getByRole("button", { name: new RegExp(box) }).first().click();
   }

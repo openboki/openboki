@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-// Issue #318: 受取利息の誤答に、誤りと合わない「利息も貸したお金の戻り」(貸付金を減らしてしまう)が付いていた
+// Issue #318: 受取利息の誤答に、誤りと合わない「利息も貸したお金の戻り」(貸付金を減らしてしまう)が付いていた。
+// ステップ8(仕分けで受取利息を資産に入れる)の確認は、ステップ8が記帳に置き換わったので無くなった(Issue #911)
 const WRONG_ONE = "よくある思い込み: 利息も貸したお金の戻り";
 const RIGHT_ONE = "よくある思い込み: 受取利息は入ってきたお金";
 
@@ -50,44 +51,4 @@ test("ステップ3で全部「変わらない」と予想すると、今まで�
   await predict(work, { 資産: "none", 負債: "none", 純資産: "none", 収益: "none", 費用: "none" });
   await expect(page.getByText("もう一歩")).toBeVisible();
   await expect(page.getByText(WRONG_ONE)).toBeVisible();
-});
-
-test("ステップ8で受取利息を資産に入れると、貸付金を減らす誤解ではなく入金と収益の取り違えが出る", async ({ page }) => {
-  await openUnit(page);
-  const work = page.getByRole("region", { name: "ワークスペース" });
-  await post(work, "貸付金", "普通預金", "100000");
-  await expect(done(page)).toBeVisible();
-  await next(page).click();
-  await predict(work, { 資産: "increase", 負債: "none", 純資産: "increase", 収益: "increase", 費用: "none" });
-  await expect(done(page)).toBeVisible();
-  await next(page).click();
-  await post(work, "支払利息", "普通預金", "3000");
-  await expect(done(page)).toBeVisible();
-  await next(page).click();
-  await page.getByRole("button", { name: "わかった" }).click({ timeout: 3000 }).catch(() => {});
-  await work.getByRole("textbox").first().fill("3000");
-  await work.getByRole("button", { name: "確認する" }).click();
-  await expect(done(page)).toBeVisible();
-  await next(page).click();
-  await post(work, "普通預金", "貸付金", "100000");
-  await expect(done(page)).toBeVisible();
-  await next(page).click();
-  await predict(work, { 資産: "decrease", 負債: "decrease", 純資産: "none", 収益: "none", 費用: "none" });
-  await expect(done(page)).toBeVisible();
-  await next(page).click();
-  await page.getByRole("button", { name: "わかった" }).click({ timeout: 3000 }).catch(() => {});
-  await expect(page.getByText("ステップ8 / 9")).toBeVisible();
-  const board = work.getByRole("group", { name: "仕分けボード" });
-  const put = async (item: string, box: RegExp) => {
-    await board.getByRole("button", { name: item, exact: true }).click();
-    await board.getByRole("button", { name: box }).first().click();
-  };
-  await put("貸付金", /資産/);
-  await put("借入金", /負債/);
-  await put("受取利息", /資産/);
-  await put("支払利息", /費用/);
-  await work.getByRole("button", { name: "確認する" }).click();
-  await expect(page.getByText("もう一歩")).toBeVisible();
-  await expect(page.getByText(WRONG_ONE)).toHaveCount(0);
-  await expect(page.getByText(RIGHT_ONE)).toBeVisible();
 });

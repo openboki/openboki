@@ -690,6 +690,12 @@ misconceptions:
     correct: 年利率は1年あたりの率。期間が1年でないときは、元本 × 年利率に月数 ÷ 12を掛けて、その期間の分に直す
     concepts: [interest, annual_interest_rate]
     remediation: receivables-and-payables/loans
+  - id: interest_on_original_principal
+    name: 返した元本にも利息を付ける
+    description: 元本の一部を返したあとも、借りた当初の元本で利息を計算してしまう
+    correct: 利息が付くのは、その時点で残っている元本だけ。一部を返したら、残った元本 × 年利率 × 月数 ÷ 12で計算する
+    concepts: [interest, principal]
+    remediation: receivables-and-payables/loans
   - id: nontrade_as_trade
     name: 後払いなら何でも売掛金・買掛金
     description: 商品以外の物(備品など)を後払いで売り買いしたときにも、売掛金や買掛金を使ってしまう
@@ -967,9 +973,9 @@ misconceptions:
     concepts: [venture_accounting]
     remediation: birth-of-double-entry/venture-profit-and-double-entry
   - id: cash_fills_missing_side
-    name: 空いた側を現金で埋める
-    description: 片方のページにしか写していない行の空いた側を、その取引で現金が動いていないのに現金のページで埋めている。右に現金を書けば、現金が出ていった記録になる
-    correct: 空いた側に書くのは、その取引で実際に動いたもう1つのページ。後払いで売ったなら現金は動かず、売った商品の口の右に書く。現金のページに書くのは、受け取った日か払った日だけ
+    name: 片方の側を現金で埋める
+    description: その取引で現金が動いていないのに、後払いで売った行の片方の側を現金のページで埋めている。新しく書く行でも、写し忘れた行の空いた側でも、右に現金を書けば現金が出ていった記録になる
+    correct: 現金の代わりに書くのは、その取引で実際に動いたもう1つのページ。後払いで売ったなら現金は動かず、売った商品の口の右に書く。現金のページに書くのは、受け取った日か払った日だけ
     concepts: [double_entry, venture_accounting]
     remediation: birth-of-double-entry/venture-profit-and-double-entry
   - id: venture_closed_before_end
@@ -996,3 +1002,33 @@ misconceptions:
     correct: 利益と損失のページには、もうけが右、損が左に集まる。今年のもうけは右の合計から左の合計を引いた残りで、損も今年のもうけに入る
     concepts: [profit_and_loss_account]
     remediation: birth-of-double-entry/venetian-method-and-pacioli
+  - id: note_issue_settles_debt
+    name: 手形を渡したら支払いは済んだ
+    description: 約束手形を振り出して渡した時点で、払う義務が消えたと考えている。買掛金を消したあとに何も残さないか、現金や預金を減らしてしまう
+    correct: 手形を渡しても払う義務は消えない。買掛金が支払手形に置き換わるだけで、負債の合計は変わらない。義務が消えるのは、満期日に当座預金から払ったとき
+    concepts: [promissory_note, maturity_date]
+    remediation: receivables-and-payables/promissory-notes
+  - id: note_reduces_deposit_at_issue
+    name: 手形を振り出した日に当座預金が減る
+    description: 約束手形を小切手と同じに扱い、振り出した日に当座預金を減らしてしまう
+    correct: 小切手は受け取った相手がすぐお金に換えられるので、振り出した日に当座預金を減らす。手形は満期日までお金に換えられないので、振り出した日は支払手形という負債を書き、当座預金は満期日に減らす
+    concepts: [promissory_note, maturity_date, check]
+    remediation: receivables-and-payables/promissory-notes
+  - id: note_received_is_money
+    name: 受け取った手形はもうお金
+    description: 受け取った約束手形を、受け取った小切手と同じように現金や預金として記録してしまう
+    correct: 他人が振り出した小切手はすぐお金に換えられるので現金として扱うが、手形は満期日までお金に換えられない。持っているのは満期日に受け取る権利なので、受取手形という資産で記録し、入金された日に預金へ移す
+    concepts: [promissory_note, maturity_date, check]
+    remediation: receivables-and-payables/promissory-notes
+  - id: note_as_trade_account
+    name: 掛けと手形を同じ科目で書く
+    description: 手形で受け払いする代金を売掛金・買掛金のまま書いたり、口約束の掛けを受取手形・支払手形で書いたりする。後で受け払いする約束を、形を問わず1つの科目にまとめている
+    correct: 口約束の掛けは売掛金・買掛金、約束を紙にした手形は受取手形・支払手形で書く。分けておくと、満期日にいくら当座預金が要るかを帳簿から読める
+    concepts: [promissory_note, credit_transaction]
+    remediation: receivables-and-payables/promissory-notes
+  - id: notes_receivable_payable_confused
+    name: 受取手形と支払手形の取り違え
+    description: 手形を振り出した側なのに受取手形、受け取った側なのに支払手形と書いてしまう
+    correct: 手形を振り出した側は、満期日に払う義務を負うので支払手形(負債)。手形を受け取った側は、満期日に受け取る権利を持つので受取手形(資産)
+    concepts: [promissory_note]
+    remediation: receivables-and-payables/promissory-notes

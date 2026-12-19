@@ -12,6 +12,7 @@ Next.jsのAPIは学習データと異なる可能性があるので、書く前�
 入口は`Makefile`(`make help`で一覧)。実体はpackage.jsonのscriptsと`scripts/*.sh`で、新しいコマンドは原則Makefileに足す。引数は環境変数で渡す(`make monkey MONKEY_UNTIL=22:00`)。
 - `make dev`(Veliteの監視 + Next.js開発サーバー)/ `make build` / `make start`
 - `make content`(コンテンツ検査。`.velite/`に型付きJSONを出す)/ `make typecheck` / `make lint` / `make test` / `make e2e`(E2E。コンテンツを変えたら必ずローカルで回す。CIでは回さない)
+- `make unit-check UNIT=<単元ID>`(単元の誤答の網羅検査。答えの先出しと前の単元との残高の差も参考に出す。docs/content-model.md 4.1)
 - `make db-start` / `make db-stop` / `make db-reset`(Supabaseローカルスタック。Dockerが要る。キーは`.env.local`に)
 - `make env-local`(worktreeに`.env.local`が無いとき、起動中のローカルSupabaseの公開値から作る。メインの`.env.local`は読み取り禁止なのでコピーしない)
 - `make publish`(`production`をmainまで進めて公開を始める。E2E全件の関門を通ったときだけpushする。手順と巻き戻しはdocs/deployment.md、VPSを立てる手順はdocs/vps-setup.md)
@@ -29,6 +30,7 @@ Next.jsのAPIは学習データと異なる可能性があるので、書く前�
 - `scripts/`: 無人ループ(`monkey-loop.sh` / `triage-agent.sh` / `issue-agent.sh` / `issue-loop.sh` / `issue-verify.sh` / `full-check.sh` / `quality-night.sh`)、`scripts/monkey/session.mjs`(Monkeyのオラクル)、`scripts/issue-agent/`(プロンプトとスキーマ、PreToolUseのguard)。`.claude/skills/monkey-test/`: 人格と手順。`e2e/repro/`: Issueの回帰テスト(`issue-<n>.spec.ts`)。`logs/`はgitignore
 - `src/app/map/`: 概念マップ(`concept-map.tsx`が一覧・図・説明の3ペイン、`graph-canvas.tsx`がforce-graphで図を描く)。線の組み立ては`src/lib/concept-graph.ts`
 - `src/components/illustrations/`: 物語のスポットイラスト(自作のSVG。名前の一覧は`src/lib/illustrations.ts`、絵柄の決まりはdocs/visual-guidelines.md 6章)。絵を足すときは`.claude/skills/spot-illustration/`の手順に従い、`make illustrations`の見本(`/illustrations`を全テーマで撮る)で既存の絵と見比べる
+- 新しい単元は`.claude/skills/write-unit/`の手順で作る(設計書のIssue → 承認 → 執筆 → `make unit-check UNIT=…` → PR。docs/content-model.md 4.1、4.2)
 - `src/components/markdown.tsx`: 説明文の描画。`[[id]]` → 用語ポップオーバー、```journal → 仕訳エディタ
 
 ## 使うSkills / MCP
