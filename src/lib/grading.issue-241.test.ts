@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { EffectAnswer } from "./grading";
-import { type TaskOf, gradeCalc, gradeClassify, gradePost, gradePredict } from "./grading";
-import { accountMap, unitMap } from "./content";
+import { type TaskOf, gradeCalc, gradePost, gradePredict } from "./grading";
+import { unitMap } from "./content";
 
 // Issue #241: 単元の要点に関わる誤答に誤答パターンが無く、汎用文だけが出ていた
 const GENERIC = "結果の表で何が動くはずか";
@@ -91,20 +91,18 @@ describe("会社に掛けで納品する(ステップ3の予想)", () => {
   });
 });
 
-describe("権利と義務を分ける(ステップ7の分類)", () => {
-  const t = task(6, "classify");
-  const right = { sales: "revenue", purchases: "expense", bank_deposit: "asset" } as const;
+// ステップ7は箱分けから記帳に置き換わった(Issue #1001)。売掛金と買掛金の取り違えは記帳の誤答で確かめる
+describe("もう1社に掛けで納品する(ステップ7の記帳)", () => {
+  const t = task(6, "post");
 
-  it("売掛金と買掛金を入れ替えるとreceivable_payable_confusedが付く", () => {
-    const result = gradeClassify(t, { ...right, accounts_receivable: "liability", accounts_payable: "asset" }, accountMap);
+  it("受け取る権利を買掛金に書くとreceivable_payable_confusedが付く", () => {
+    const result = gradePost(t, {
+      debit: [{ account: "accounts_payable", amount: 30000 }, { account: "bank_deposit", amount: 30000 }],
+      credit: [{ account: "sales", amount: 30000 }, { account: "accounts_payable", amount: 30000 }],
+    });
     expect(result.correct).toBe(false);
-    expect(result.misconceptions).toEqual(["receivable_payable_confused"]);
-    expect(result.wrong).toHaveLength(2);
-  });
-
-  it("売掛金を収益に入れる既存の誤答はreceivable_is_cashのまま", () => {
-    const result = gradeClassify(t, { ...right, accounts_receivable: "revenue", accounts_payable: "liability" }, accountMap);
-    expect(result.misconceptions).toEqual(["receivable_is_cash"]);
+    expect(result.feedback).not.toContain(GENERIC);
+    expect(result.misconception).toBe("receivable_payable_confused");
   });
 });
 

@@ -297,26 +297,84 @@ hint: 左に買掛金40,000、右に現金40,000です。
 success: 買掛金が消えました。負債が減り、現金も減る。仕入や費用はここでは動きません。
 ```
 
-## 権利と義務を分ける
-売掛金と買掛金は名前が似ていますが、入る箱は正反対です。この単元の科目を5つの箱に分けてみましょう。
+## もう1社に掛けで納品する
+```illustration
+delivery-truck
+```
+隣町の会社からも「会議用に豆を30,000円分、代金は月末に」と注文が入り、納品しました。月末には約束どおり、30,000円が普通預金に振り込まれています。
 
-「受け取る権利か、払う義務か」「売ったのか、買ったのか」で考えると迷いません。
+この会社とのやりとりは、納品の日と月末の2回です。豆を渡した日に書くのは何と何か。月末にお金が入った日には、何が増えて何が減るのか。ステップ3では予想欄に仕訳が出ていましたが、今度は最初から自分で決めます。
+
+本当の帳簿では日付ごとに別の仕訳ですが、ここでは納品の日の行と月末の行を、1つの仕訳欄に続けて書きます。「行を追加」で行を増やせます。
 
 ```task
-type: classify
-accounts: [accounts_receivable, accounts_payable, sales, purchases, bank_deposit]
-misconceptions:
-  accounts_receivable:
-    revenue: receivable_is_cash
-    liability: receivable_payable_confused
-  accounts_payable:
-    expense: expense_as_liability
-    asset: receivable_payable_confused
-  purchases:
-    asset: purchase_is_asset
-    liability: expense_as_liability
-hint: 売掛金と普通預金は資産、買掛金は負債、売上は収益、仕入は費用です。
-success: 売掛金は受け取る権利なので資産、買掛金は払う義務なので負債。売上と仕入は、代金がいつ動くかに関係なく収益と費用です。
+type: post
+transaction: 隣町の会社にコーヒー豆(商品)30,000円分を納品し、代金は月末に受け取ることにした。月末、その代金30,000円が普通預金に振り込まれた
+answer:
+  debit: [{ account: accounts_receivable, amount: 30000 }, { account: bank_deposit, amount: 30000 }]
+  credit: [{ account: sales, amount: 30000 }, { account: accounts_receivable, amount: 30000 }]
+wrong_patterns:
+  - match: { unbalanced: true }
+    feedback: 左の合計と右の合計がそろっていません。納品の日の行も月末の行も、左右が同じ金額になります。
+  - match: { swapped: true }
+    misconception: debit_means_increase
+    feedback: 納品の日は、受け取る権利が左で売上が右。月末は、増えた普通預金が左で、消える権利が右です。左右を入れ替えてみましょう。
+  - match: { debit: [{ account: accounts_receivable }, { account: bank_deposit }], credit: [{ account: sales }, { account: accounts_receivable }] }
+    no_misconception: 4行の科目と左右は合っていて金額だけが違う。後ろの科目のパターンに渡さないために先に置く
+    feedback: 4行の科目と左右は合っています。金額をもう一度確かめましょう。納品した金額も、振り込まれた金額も30,000です。
+  - match: { credit: [{ account: sales, amount: 60000 }] }
+    misconception: receivable_collection_is_sale
+    feedback: 売上が2回分になっています。売上を書くのは豆を渡した納品の日の1回だけで、月末は権利が預金に変わるだけです。
+  - match: { debit: [{ account: bank_deposit, amount: 30000 }], credit: [{ account: sales, amount: 30000 }] }
+    misconception: receivable_collection_is_sale
+    feedback: 普通預金の相手が売上になっています。売上は豆を渡した納品の日に、受け取る権利と一緒に書きます。月末に書くのは、その権利が預金に変わる2行だけです。
+  - match: { debit: [{ account: accounts_receivable, amount: 30000 }], credit: [{ account: sales, amount: 30000 }] }
+    no_misconception: 納品の日の2行は合っていて、月末の行の書き漏れ。入金を売上にはしていないので、掛け取引の考え方の誤りではない
+    feedback: 納品の日の2行は合っています。月末に代金が振り込まれた日の行も、この仕訳欄に続けて書きましょう。
+  - match: { debit: [{ account: bank_deposit, amount: 30000 }], credit: [{ account: accounts_receivable, amount: 30000 }] }
+    no_misconception: 月末の2行は合っていて、納品の日の行の書き漏れ。売上をどこにも書いていないので、入金の日に売上を書く誤りとは決められない
+    feedback: 月末の2行は合っています。豆を渡した納品の日に何が増えたかも、この仕訳欄に書きましょう。
+  - match: { debit: [{ account: cash }] }
+    misconception: deposit_is_cash
+    feedback: 代金は銀行の口座に振り込まれたので、増えるのは手元の現金ではなく普通預金です。
+  - match: { debit: [{ account: checking_account }] }
+    misconception: deposit_kinds_confused
+    feedback: 振り込まれた先は普通預金の口座です。当座預金は別の種類の口座で科目も別なので、左は普通預金です。
+  - match: { credit: [{ account: checking_account }] }
+    no_misconception: 月末に消える売掛金の代わりに、まだ学んでいない当座預金を置いた科目の取り違えで、売掛金の意味の誤解とは決められない(Issue #912)
+    feedback: 当座預金は後の単元で扱う別の口座の科目で、ここでは使いません。月末に消えるのは「後で受け取る権利」の売掛金です。
+  - match: { debit: [{ account: accounts_receivable_other }] }
+    misconception: trade_as_nontrade
+    feedback: 未収入金は商品以外の物を売ったときの権利です。豆は売り物の商品なので、後で受け取る代金は売掛金です。
+  - match: { credit: [{ account: accounts_receivable_other }] }
+    misconception: trade_as_nontrade
+    feedback: 未収入金は商品以外の物を売ったときの権利です。月末に消えるのは商品の代金を受け取る権利なので、売掛金です。
+  - match: { debit: [{ account: accounts_payable }] }
+    misconception: receivable_payable_confused
+    feedback: 買掛金は商品を仕入れて後で払う義務(負債)です。豆を売って後で受け取る権利は売掛金(資産)なので、納品の日の左は売掛金です。
+  - match: { credit: [{ account: accounts_payable }] }
+    misconception: receivable_payable_confused
+    feedback: 買掛金は問屋に後で払う義務(負債)です。月末に消えるのは、会社から受け取る権利の売掛金(資産)です。
+  - match: { credit: [{ account: merchandise_inventory }] }
+    misconception: purchase_is_asset
+    feedback: 豆は仕入れた日に仕入という費用で記録済みで、帳簿の資産には載っていません。渡した日に書くのは、売上と受け取る権利です。
+  - match: { credit: [{ account: purchases }] }
+    no_misconception: 売った側なのに仕入を置いた科目の取り違えで、掛け取引の考え方の誤りではない
+    feedback: 仕入は豆を買ったときの費用です。ここでは豆を売ったので、納品の日の右に書くのは売上です。
+  - match: { debit: [{ account: purchases }] }
+    no_misconception: 売った側なのに仕入を置いた科目の取り違えで、掛け取引の考え方の誤りではない
+    feedback: 仕入は豆を買ったときの費用で、売った取引には出てきません。納品の日に左に書くのは、代金を後で受け取る権利です。
+  - match: { credit: [{ account: cash }] }
+    misconception: deposit_is_cash
+    feedback: この会社とのやりとりで現金は動いていません。月末に増えたのは振り込まれた普通預金で、減ったのは受け取る権利の売掛金です。
+  - match: { credit: [{ account: loans_payable }] }
+    misconception: sale_proceeds_as_capital_or_loan
+    feedback: 借入金は銀行から借りたお金で、後で返す義務です。豆を売って受け取る代金は返さなくてよいので、納品の日の右は売上です。
+  - match: { credit: [{ account: capital_stock }] }
+    misconception: sale_proceeds_as_capital_or_loan
+    feedback: 資本金は株主が元手として入れたお金です。豆を売って受け取る代金は商売のもうけのもとなので、納品の日の右は売上です。
+hint: 納品の日は、左に売掛金30,000、右に売上30,000。月末は、左に普通預金30,000、右に売掛金30,000。合わせて4行です。
+success: 納品の日に生まれた売掛金が、月末に普通預金に変わって消えました。売上を書いたのは納品の日の1回だけです。結果の表では普通預金と売上が30,000ずつ増え、売掛金は増えた分と消えた分が打ち消し合って動いて見えません。それでも、権利が生まれて消えた記録は帳簿に残っています。
 ```
 
 ## ふりかえり
