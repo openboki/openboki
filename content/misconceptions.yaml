@@ -504,6 +504,12 @@ misconceptions:
     correct: 不足した現金は差額が分かったときに帳簿から減らし、多かった現金は増やしてある。決算の振り替えは帳簿の中で現金過不足を雑損や雑益へ移すだけで、お金は動かない
     concepts: [cash_over_and_short, miscellaneous_loss_gain]
     remediation: cash-and-deposits/cash-over-and-short
+  - id: closing_day_shortage_suspended
+    name: 決算日に分かった差額も預ける
+    description: 決算の日に初めて分かった現金の差額を、期中と同じように現金過不足に預けてから雑損や雑益へ振り替えようとする
+    correct: 現金過不足に預けるのは、決算の日まで原因を調べる時間があるから。決算の日に初めて分かり、その日に原因も分からなかった差額は預ける理由が無いので、現金過不足を通さず直接、雑損(多かったときは雑益)と現金で記帳する
+    concepts: [cash_over_and_short, miscellaneous_loss_gain]
+    remediation: cash-and-deposits/cash-over-and-short
   - id: check_is_cash
     name: 小切手を渡したら現金が減る
     description: 小切手を振り出して支払うと、手元の現金が減ると考えている

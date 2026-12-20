@@ -59,12 +59,7 @@ test("ツアーを閉じて別の単元を終えたら、トップがその単�
   await next();
   await post("現金過不足", "雑益", "2000");
   await next();
-  const board = page.getByRole("group", { name: "仕分けボード" });
-  for (const [a, b] of [["現金", "資産"], ["普通預金", "資産"], ["通信費", "費用"], ["雑損", "費用"]]) {
-    await board.getByRole("button", { name: new RegExp("^" + a) }).first().click();
-    await board.getByRole("button", { name: new RegExp(b) }).first().click();
-  }
-  await work.getByRole("button", { name: "確認する" }).click();
+  await post("雑損", "現金", "500");
   await next();
   await expect(page.getByText("ステップ9 / 9")).toBeVisible();
   // 完了の保存が終わるのを待ってからトップを開く

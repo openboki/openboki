@@ -270,26 +270,55 @@ hint: 右に預けてある現金過不足2,000を左に書いて消し、右に
 success: 現金過不足が消え、雑益2,000が収益に並びました。足りなかったときの「左に雑損、右に現金過不足」と左右が逆です。資産 +2,000・収益 +2,000と出るのは、お金が動いたからではなく、仮に資産の側で数えていた現金過不足2,000が雑益に確定して、1つ目の仕訳で増やした2,000円の現金がここで初めて資産の合計に現れたからです。
 ```
 
-## 箱に分ける
-この単元で出てきた科目を5つの箱に分けてみましょう。現金過不足は仮の置き場なので、ここでは外します。
+## 決算の日に初めて分かったら
+ここまでの差額は、どれも4月の末に数えて見つけたものでした。差額をいったん[[cash_over_and_short|現金過不足]]に預けたのは、[[closing|決算]]の日まで原因を調べる時間があったからです。
 
-通信費と雑損はどちらも、残らずに[[equity|純資産]]を減らすお金です。
+では、また別の例です。決算の日に金庫を数えて、初めて帳簿より500円少ないと分かりました。その日のうちに原因は分からず、調べる時間はもうありません。預けておく理由が無いとき、差額の500円はどの科目で記帳するでしょうか。4月のときと同じで、帳簿の現金は実際の金額に合わせます。仮の置き場を通すかどうかを自分で決めて、記帳してみましょう。
 
 ```task
-type: classify
-accounts: [cash, bank_deposit, communication_expense, miscellaneous_loss]
-misconceptions:
-  communication_expense:
-    liability: expense_as_liability
-    asset: expense_as_asset
-    equity: payment_reduces_capital
-  miscellaneous_loss:
-    liability: expense_as_liability
-    asset: expense_as_asset
-    equity: payment_reduces_capital
-    revenue: shortage_is_gain
-hint: 現金と普通預金は資産、通信費と雑損は費用です。
-success: 現金・普通預金は資産、通信費・雑損は費用。雑損は「理由が分からないまま減ったお金」の費用です。
+type: post
+transaction: 決算日に金庫の現金を数えたところ、帳簿より500円少なかった。その日のうちに原因は分からなかったので、帳簿の現金を実際の金額に合わせ、差額も片づけた
+answer:
+  debit: [{ account: miscellaneous_loss, amount: 500 }]
+  credit: [{ account: cash, amount: 500 }]
+wrong_patterns:
+  - match: { swapped: true }
+    misconception: outflow_on_debit
+    feedback: 現金は実際より多く書かれているので、右で減らします。原因の分からない損の雑損は左です。
+  - match: { debit: [{ account: cash_over_and_short }] }
+    misconception: closing_day_shortage_suspended
+    feedback: 現金過不足に預けるのは、決算の日まで原因を調べる時間があるからです。今日が決算の日で原因も分からないので、預ける理由がありません。現金過不足を通さず、左に直接、原因の分からない損の科目である雑損500を書きます。
+  - match: { debit: [{ account: cash }], credit: [{ account: cash_over_and_short }] }
+    no_misconception: 足りなかったのに多かったときに預ける形で書いた取り違えで、預ける誤解か向きの誤解かをこの回答だけでは決められない
+    feedback: 左に現金、右に現金過不足は、金庫のほうが多かったときに預ける形です。今回は帳簿より少なかったので、現金は右に書いて減らします。決算の日で預ける理由もないので、左は雑損500です。
+  - match: { credit: [{ account: cash_over_and_short }] }
+    misconception: closing_day_shortage_suspended
+    feedback: 今回は現金過不足に何も預けていないので、消すものがありません。帳簿の現金もまだ実際より500多いままです。決算の日に分かった差額は現金過不足を通さず、右に現金500と書いて減らします。
+  - match: { debit: [{ account: miscellaneous_gain }] }
+    misconception: shortage_is_gain
+    feedback: 足りなかったので損です。雑益は多かったときに使います。
+  - match: { credit: [{ account: miscellaneous_gain }] }
+    misconception: shortage_is_gain
+    feedback: 数えたら現金は帳簿より少なかったので、得(収益)の雑益ではありません。右に現金500と書いて減らし、左は原因の分からない損の雑損です。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: deposit_is_cash
+    feedback: 数えて足りなかったのは金庫の現金です。普通預金の残高は変わっていないので、右で減らすのは現金のほうです。
+  - match: { debit: [{ account: communication_expense }] }
+    misconception: unknown_shortage_as_known_expense
+    feedback: 通信費は、原因が切手代だと分かった分の科目です。この500円は原因が分からないままなので、雑損にします。
+  - match: { debit: [{ account: miscellaneous_loss, amount: 1000 }], credit: [{ account: cash, amount: 1000 }] }
+    no_misconception: 不足の例で雑損にした1,000の金額の取り違えで、考え方の誤解ではない
+    feedback: 1,000円は4月に見つけた不足のうち、決算で雑損にした金額です。今回決算の日に数えて分かった差額は500円です。
+  - match: { debit: [{ account: miscellaneous_loss, amount: 2000 }], credit: [{ account: cash, amount: 2000 }] }
+    no_misconception: 前の例の2,000(通信費、または多かった分)の金額の取り違えで、考え方の誤解ではない
+    feedback: 2,000円は前の例の金額です。今回決算の日に数えて分かった差額は500円です。
+  - match: { debit: [{ account: miscellaneous_loss, amount: 3000 }], credit: [{ account: cash, amount: 3000 }] }
+    no_misconception: 不足の例で最初に数えた3,000の金額の取り違えで、考え方の誤解ではない
+    feedback: 3,000円は4月に最初に数えた差額です。今回決算の日に数えて分かった差額は500円です。
+  - match: { unbalanced: true }
+    feedback: 左の合計と右の合計がそろっていません。どちらも500にしましょう。
+hint: 左に雑損500、右に現金500です。現金過不足は使いません。
+success: 現金過不足を通さず、雑損500が費用に並び、現金は298,500になりました。4月に数えたときとの違いは、決算の日まで原因を調べる時間が残っているかどうかだけです。
 ```
 
 ## ふりかえり
