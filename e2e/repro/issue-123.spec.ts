@@ -35,7 +35,7 @@ test("「掛けで売る、掛けで買う」のステップ6と次の単元で�
 
   await next.click();
   await expect(page.getByText("ステップ4 /")).toBeVisible();
-  await work.getByPlaceholder("金額(円)").fill("40000");
+  await work.getByPlaceholder("金額(円)").fill("20000");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
 

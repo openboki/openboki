@@ -32,7 +32,7 @@ test("回収・支払いの誤解の説明が、この単元より後で習う�
   await work.getByRole("button", { name: "予想して記帳する" }).click();
   await expect(done).toBeVisible();
   await next.click();
-  await work.getByRole("textbox").first().fill("40000");
+  await work.getByRole("textbox").first().fill("20000");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(done).toBeVisible();
 

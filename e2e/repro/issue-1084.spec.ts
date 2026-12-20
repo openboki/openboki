@@ -33,7 +33,7 @@ test("貸借逆と科目の取り違えが重なった誤答に誤解の説明�
   }
   await work.getByRole("button", { name: "予想して記帳する" }).click();
   await next.click();
-  await work.getByRole("textbox").first().fill("40000");
+  await work.getByRole("textbox").first().fill("20000");
   await work.getByRole("button", { name: "確認する" }).click();
   await next.click();
 

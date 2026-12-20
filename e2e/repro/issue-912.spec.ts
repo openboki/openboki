@@ -36,7 +36,7 @@ test("掛け取引で当座預金と書く誤答に、後の単元で扱う科�
   for (const [k, v] of Object.entries(predict)) await work.getByLabel(`${k}の予想`, { exact: true }).selectOption({ label: v });
   await work.getByRole("button", { name: "予想して記帳する" }).click();
   await next();
-  await work.getByPlaceholder(/金額/).last().fill("40000");
+  await work.getByPlaceholder(/金額/).last().fill("20000");
   await work.getByRole("button", { name: "確認する" }).click();
   await next();
 

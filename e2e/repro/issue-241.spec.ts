@@ -68,14 +68,14 @@ test("仕訳と計算の誤答に、なぜ違うかの説明が出る", async ({
   await toStep(page, 4);
   const work = page.getByRole("region", { name: "ワークスペース" });
   const amount = page.getByPlaceholder("金額(円)");
-  for (const v of ["140000", "20000"]) {
+  for (const v of ["120000", "40000"]) {
     await amount.fill(v);
     await work.getByRole("button", { name: "確認する" }).click();
     await expect(status(page)).toBeVisible();
     await page.waitForTimeout(300);
     await expect.soft(status(page), `ステップ4 ${v}`).not.toContainText(CALC_GENERIC);
   }
-  await amount.fill("40000");
+  await amount.fill("20000");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await nextBtn(page).click();
