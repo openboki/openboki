@@ -366,6 +366,12 @@ misconceptions:
     correct: 差額補充法では、残高を今年の見積額に合わせるための差額だけを記帳する。見積額6,000で残高4,000なら、積むのは2,000
     concepts: [replenishment_method]
     remediation: bad-debts/allowance-for-doubtful-accounts
+  - id: allowance_replenished_when_excess
+    name: 残高が多くても繰入で積む
+    description: 貸倒引当金の残高が今年の見積額より多いのに、前の年までと同じように貸倒引当金繰入で積んでしまう。残高と見積額を比べて、足すか戻すかを決めていない
+    correct: 差額補充法では、まず残高と今年の見積額を比べる。残高が足りなければ差額を貸倒引当金繰入で足し、多ければ差額を貸倒引当金から取り除いて貸倒引当金戻入(収益)にする。見積額3,000で残高6,000なら、戻すのは3,000
+    concepts: [replenishment_method]
+    remediation: bad-debts/allowance-for-doubtful-accounts
   - id: allowance_reversal_reduces_expense
     name: 戻すときは費用を減らす
     description: 貸倒引当金が多すぎて戻すとき、貸倒引当金繰入(費用)を減らす取引だと考えている
