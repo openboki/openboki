@@ -252,3 +252,13 @@ concepts:
     requires: [closing_adjustment, liability, expense]
     related: [non_trade_receivable_payable, interest]
     contrasts: [prepaid_expense]
+  - id: reversing_entry
+    name: 再振替仕訳
+    aliases: [再振替, 再振替え]
+    reading: [さいふりかえしわけ, さいふりかえ]
+    short: 決算で次の期へ送った前払費用や未払費用を、期首に決算整理仕訳の左右を逆にして元へ戻す仕訳
+    summary: 決算で次の期へ送った前払費用や未払費用を、期首に費用へ戻す仕訳。前の期の決算整理仕訳と科目も金額も同じで、左右だけが逆になる。前払いの分は受ける期の費用に入り、未払いの分は費用をマイナスから始めておくことで、支払いを全額費用に書いても当期の分だけが残る。お金は動かない。
+    example: 前の期の決算で「前払費用40,000 / 保険料40,000」と整理していたら、期首に「保険料40,000 / 前払費用40,000」と書いて戻す。
+    requires: [closing_adjustment, reverse_entry]
+    related: [prepaid_expense, accrued_expense]
+    contrasts: []
