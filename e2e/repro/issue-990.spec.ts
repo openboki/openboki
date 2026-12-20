@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 // 22日を一部払い(5)にし、2行を無視した値(115 − 42 = 73)では正解にならず、誤解が付くことを確かめる
 const UNIT = "/units/birth-of-double-entry/memorandum-and-personal-accounts";
 
+// ステップ5は#991で18日の時点の残り(35)を問うようになったので、18日の行を無視した43で同じ誤解が付くことを見る
 test("18日の買いと22日の払いを無視した115 − 42 = 73は、ステップ2でもステップ5でも正解にならず誤解が付く", async ({ page }) => {
   await page.goto(UNIT);
   await page.getByRole("button", { name: "今はしない" }).click({ timeout: 5000 }).catch(() => {});
@@ -47,13 +48,12 @@ test("18日の買いと22日の払いを無視した115 − 42 = 73は、ステ�
   await expect(done).toBeVisible();
   await next.click();
 
-  // ステップ5: ページの18日・22日の行を数えない73
-  await amount.fill("73");
+  // ステップ5(18日の時点の残り): ページの18日の行を数えない85 − 42 = 43
+  await amount.fill("43");
   await check.click();
   await expect(wrong).toContainText("3月18日");
-  await expect(wrong).toContainText("3月22日");
   await expect(wrong).toContainText("よくある思い込み: 相手から買った・払った行を貸しと無関係に扱う");
-  await amount.fill("70");
+  await amount.fill("35");
   await check.click();
   await expect(done).toBeVisible();
 });

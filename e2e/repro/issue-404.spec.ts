@@ -25,15 +25,16 @@ async function place(page: Page, item: RegExp, box: RegExp) {
 }
 
 // Issue #404: 箱の見出し「左(彼がこちらに負う)」「右(こちらが彼に負う)」は負いが増える側の名前なのに、
-// 受け取った・払ったのように負いを減らす行の置き場所が課題の前に出てこず、見出しの字面どおりに置くと2件とも間違えた
-test("人名勘定の仕分けボードの前に、受け取った・払った行の置き場所が本文と課題文に出る", async ({ page }) => {
+// 受け取った・払ったのように負いを減らす行の置き場所が課題の前に出てこず、見出しの字面どおりに置くと2件とも間違えた。
+// #991で課題文は原理だけにしたので、「減らす行は反対側」の規則が出ていることを見る
+test("人名勘定の仕分けボードの前に、負いを減らす行の置き場所の規則が本文と課題文に出る", async ({ page }) => {
   const guide = page.getByRole("region", { name: "ガイド" });
   const work = page.getByRole("region", { name: "ワークスペース" });
   await goToBoard(page);
 
-  // 課題文で、受け取り(右)と支払い(左)が並べて説明されている
-  await expect(guide.getByText(/受け取ったら彼の負いが減るので右/)).toBeVisible();
-  await expect(guide.getByText(/払ったらこちらの負いが減るので左/)).toBeVisible();
+  // 課題文で、見出しの意味と、減らす行を反対側に置く規則が説明されている
+  await expect(guide.getByText(/見出しは、その側の負いが増える行の名前/)).toBeVisible();
+  await expect(guide.getByText(/減った負いの見出しの側ではなく、その反対側/)).toBeVisible();
 
   // 見出しの字面どおりに置く: 受け取ったを左、払ったを右
   await place(page, /^3月9日/, /^左\(/);

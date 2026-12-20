@@ -14,9 +14,10 @@ describe("覚え書きと人名勘定: 減らす行の置き場所", () => {
     expect(unit.steps[2].narrative).toContain("払ったときはこちらの負いが減って左");
   });
 
-  it("ステップ4の課題文に、受け取り(右)と支払い(左)の置き場所が出る", () => {
-    expect(unit.steps[3].narrative).toContain("受け取ったら彼の負いが減るので右");
-    expect(unit.steps[3].narrative).toContain("払ったらこちらの負いが減るので左");
+  // #991で課題文は原理だけにしたので、動詞ごとの左右ではなく「減らす行は反対側」の規則が出ていることを見る
+  it("ステップ4の課題文に、見出しの意味と、減らす行を反対側に置く規則が出る", () => {
+    expect(unit.steps[3].narrative).toContain("見出しは、その側の負いが増える行の名前");
+    expect(unit.steps[3].narrative).toContain("減った負いの見出しの側ではなく、その反対側");
   });
 
   it("見出しの字面どおりに置くと、字面に従った誤解が返り、お金の向きの誤解は返らない", () => {

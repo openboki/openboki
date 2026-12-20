@@ -960,6 +960,12 @@ misconceptions:
     correct: 右には、受け取って相手の負いが減った行と、相手から買ってこちらの負いが増えた行がある。どちらも左の貸しから引く側なので、残高は左の合計から右の合計を引いた差
     concepts: [personal_account]
     remediation: birth-of-double-entry/memorandum-and-personal-accounts
+  - id: balance_ignores_date
+    name: 途中の日の残高を、合計の行で答える
+    description: ある日の時点の残高を聞かれて、その日より後の行や、いちばん下の合計の行まで入れて答えている
+    correct: ある日の時点の残高は、その日までの行だけを左右それぞれ足して引く。合計の行は最後の行まで入れた残高で、途中の日の残高ではない
+    concepts: [personal_account, balance]
+    remediation: birth-of-double-entry/memorandum-and-personal-accounts
   - id: venture_sales_as_profit
     name: 売った額がもうけ
     description: 商いの1口のもうけを、売った額の合計で答えている。買った代金や運賃・関税を引いていない
