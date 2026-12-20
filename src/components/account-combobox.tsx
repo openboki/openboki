@@ -139,15 +139,22 @@ export function AccountCombobox({ accounts, value, onChange, onCompositionChange
       >
         <div role="listbox" id={listId} aria-label="科目の候補">
           {/* 前方一致と部分一致で同じ要素の見出しが2度出るので、keyとidは並び順で付ける */}
-          {groups.map(({ element, items }, index) => {
+          {groups.map(({ element, items, partial }, index) => {
             // 仮勘定と口別の勘定はどの要素でもないので、ElementBadgeと同じく要素の色と記号を使わない
             const s =
               element === "temporary" || element === "mixed"
                 ? { bg: "bg-popover", text: "text-muted-foreground", border: "border-border", symbol: null, label: element === "temporary" ? "仮勘定" : "口別の勘定" }
                 : ELEMENT_STYLE[element];
             const groupId = `${id}-group-${index}`;
+            // 段の境目に区切りを出し、2度目の同じ見出しを別の分類に見せない(Issue #1031)。listboxの子はgroupかoptionなので、区切りはグループの中に置いて名前にも含める
+            const tierId = partial && index > 0 && !groups[index - 1].partial ? `${id}-partial` : undefined;
             return (
-              <div key={index} role="group" aria-labelledby={groupId}>
+              <div key={index} role="group" aria-labelledby={tierId ? `${tierId} ${groupId}` : groupId}>
+                {tierId && (
+                  <div id={tierId} className="mt-1 border-t px-2 pt-1.5 pb-1 text-[11px] text-muted-foreground">
+                    名前の途中に一致
+                  </div>
+                )}
                 <div id={groupId} className={`sticky top-0 z-10 flex items-center gap-1 rounded-sm border px-2 py-1 text-[11px] font-semibold ${s.bg} ${s.text} ${s.border}`}>
                   {s.symbol && <span aria-hidden>{s.symbol}</span>}
                   {s.label}
