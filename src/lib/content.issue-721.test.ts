@@ -12,16 +12,17 @@ function calcTask(step: number) {
   return t as TaskOf<"calc">;
 }
 
+// #991でステップ5は18日の時点の残り(35)を問うので、同じ取り違えの51(18日の買いを左に足す)と30(22日の払いを引く)で見る
 describe("ページを読む(ステップ5)", () => {
-  it("18日の買いを引かない78に、後払いの買いは貸しから引くという誤解が付く", () => {
-    const r = gradeCalc(calcTask(4), 78);
+  it("18日の買いを左に足した51に、後払いの買いは貸しから引くという誤解が付く", () => {
+    const r = gradeCalc(calcTask(4), 51);
     expect(r.correct).toBe(false);
     expect(r.misconception).toBe("credit_purchase_as_claim");
     expect(r.feedback).toContain("3月18日");
   });
 
-  it("22日の払いを落とした65に、相手に払った分も貸しから引くという誤解が付く", () => {
-    const r = gradeCalc(calcTask(4), 65);
+  it("22日の払いを引いた30に、相手に払った分も貸しから引くという誤解が付く", () => {
+    const r = gradeCalc(calcTask(4), 30);
     expect(r.correct).toBe(false);
     expect(r.misconception).toBe("payment_to_counterparty_reduces_claim");
     expect(r.feedback).toContain("3月22日");
