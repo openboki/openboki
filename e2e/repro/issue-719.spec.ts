@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// 18日に後払いで買った10の扱いを、ステップ2・4・5の誤解の見方が同じ向き(貸しから引く)で説明する(Issue #719)
+// 18日に後払いで買った8の扱いを、ステップ2・4・5の誤解の見方が同じ向き(貸しから引く)で説明する(Issue #719)
 test("覚え書きと人名勘定で、買って負った分の扱いをステップ2・4・5が同じ見方で説明する", async ({ page }) => {
   await page.goto("/units/birth-of-double-entry/memorandum-and-personal-accounts");
   const skip = page.getByRole("button", { name: "今はしない" });
@@ -10,9 +10,9 @@ test("覚え書きと人名勘定で、買って負った分の扱いをステ�
   const status = page.getByRole("status").filter({ hasText: "もう一歩" });
   const done = page.getByRole("status").filter({ hasText: "できました" });
 
-  // ステップ2: 買った10と払った10を両方引いた50
+  // ステップ2: 買った8と払った5を両方引いた60
   await next.click();
-  await work.getByPlaceholder(/金額/).fill("50");
+  await work.getByPlaceholder(/金額/).fill("60");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(status).toContainText("相手に払った分も貸しから引く");
   await expect(status).not.toContainText("貸しとは別");
@@ -38,8 +38,8 @@ test("覚え書きと人名勘定で、買って負った分の扱いをステ�
   await expect(done).toBeVisible();
   await next.click();
 
-  // ステップ5: 左右の合計を足した180。右には18日の買い(こちらの負いが増えた行)があるので、右全体を「彼の負いを減らした分」と呼ばない
-  await work.getByPlaceholder(/金額/).fill("180");
+  // ステップ5: 左右の合計を足した170。右には18日の買い(こちらの負いが増えた行)があるので、右全体を「彼の負いを減らした分」と呼ばない
+  await work.getByPlaceholder(/金額/).fill("170");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(status).toContainText("残高を左右の合計の和と思う");
   await expect(status).not.toContainText("右は彼の負いを減らした分");
