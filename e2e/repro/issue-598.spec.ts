@@ -38,6 +38,8 @@ test("もうけの振替で損を引き忘れた30に誤解の説明が付く", 
   await post(page, ["絹(フランドル航海)", "30"], ["利益と損失", "30"]);
   await expect(done).toBeVisible();
   await next.click();
+  await post(page, ["利益と損失", "10"], ["胡椒(ベイルート航海)", "10"]);
+  await expect(done).toBeVisible();
   await next.click();
 
   // ステップ8: 絹のもうけ30だけを元手へ移す(胡椒の損10を引き忘れる)

@@ -42,6 +42,8 @@ test("利益と損失の右と左を足した40や損だけの10を移すと、�
   await post(page, ["絹(フランドル航海)", "30"], ["利益と損失", "30"]);
   await expect(done).toBeVisible();
   await next.click();
+  await post(page, ["利益と損失", "10"], ["胡椒(ベイルート航海)", "10"]);
+  await expect(done).toBeVisible();
   await next.click();
   await expect(page.getByText("ステップ8 / 10")).toBeVisible();
 

@@ -49,6 +49,9 @@ test("もうけの振替で借方を現金にする形と、元手へ逆に移�
 
   await post(page, ["絹(フランドル航海)", "30"], ["利益と損失", "30"]);
   await expect(status).toContainText("できました");
+  await nextTo(page, 7);
+  await post(page, ["利益と損失", "10"], ["胡椒(ベイルート航海)", "10"]);
+  await expect(status).toContainText("できました");
   await nextTo(page, 8);
   await post(page, ["現金", "20"], ["元手", "20"]);
   await expect(status).toContainText("もうけは現金に書く");

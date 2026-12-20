@@ -5,7 +5,8 @@ import { gradePost, type TaskOf } from "./grading";
 // Issue #988: ステップ8(利益と損失の残りを元手へ移す)で、口の勘定から利益と損失を通さず直接元手へ移すと、
 // 汎用文だけで、ステップ6の同じ形に付く誤解「口のもうけを直接元手へ移す」が付かなかった
 const unit = unitMap.get("birth-of-double-entry/venetian-method-and-pacioli")!;
-const task = unit.steps.find((s) => s.task?.type === "post" && s.task.answer.debit[0].account === "profit_and_loss")!.task as TaskOf<"post">;
+// ステップ7(利益と損失 / 胡椒)もpostになったので(#1072)、貸方が元手のステップ8を選ぶ
+const task = unit.steps.find((s) => s.task?.type === "post" && s.task.answer.credit[0].account === "owner_capital")!.task as TaskOf<"post">;
 
 describe("ヴェネツィア式とパチョーリ ステップ8で口の勘定から直接元手へ移す", () => {
   it("絹30 / 元手30は、利益と損失を通さない誤解と、絹のページがすでに0である案内を返す", () => {
