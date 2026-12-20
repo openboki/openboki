@@ -34,12 +34,7 @@ const finishPettyCash = async (page: Page) => {
   await work.getByPlaceholder("金額(円)").fill("72500");
   await work.getByRole("button", { name: "確認する" }).click();
   await go(8);
-  const board = work.getByRole("group", { name: "仕分けボード" });
-  for (const [a, b] of [["小口現金", "資産"], ["旅費交通費", "費用"], ["通信費", "費用"], ["当座預金", "資産"]]) {
-    await board.getByRole("button", { name: a, exact: true }).click();
-    await board.getByRole("button", { name: new RegExp(`^${b} `) }).click();
-  }
-  await work.getByRole("button", { name: "確認する" }).click();
+  await post([["通信費", "3000"], ["消耗品費", "4500"], ["旅費交通費", "2500"]], [["当座預金", "10000"]]);
   const saved = page.waitForResponse((r) => r.url().includes("/rest/v1/unit_progress") && r.request().method() !== "GET");
   await go(9);
   await saved;

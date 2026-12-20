@@ -588,6 +588,18 @@ misconceptions:
     correct: 報告で減るのは担当者の手元の小口現金。当座預金が減るのは、使った分を小切手で補給するとき。報告と同時に補給する場合だけ、費用の相手を当座預金にする
     concepts: [petty_cash, imprest_system, checking_account]
     remediation: cash-and-deposits/petty-cash
+  - id: petty_replenishment_as_report
+    name: 同時に補給しても小口現金を減らす
+    description: 報告を受けたその場で小切手を振り出して補給したのに、報告だけのときと同じように費用の相手を小口現金にして、補給の分を書かない
+    correct: 同時に補給すると小口現金は減ってすぐ戻るので動かない。費用の相手は、補給の小切手が引き落とされる当座預金。報告だけなら小口現金、同時に補給したなら当座預金と、取引文で見分ける
+    concepts: [petty_cash, imprest_system, checking_account]
+    remediation: cash-and-deposits/petty-cash
+  - id: replenishment_without_expenses
+    name: 補給だけ書いて報告の費用を落とす
+    description: 報告と同時に補給したとき、小切手で小口現金を補給した動きだけを書き、報告された支払いを費用として記録しない
+    correct: 報告を受けた時点で使い道ごとの費用が増えるのは、補給が同時でも同じ。同時に補給した場合は、その費用の相手を当座預金にして1つの仕訳に書く
+    concepts: [petty_cash, imprest_system, expense]
+    remediation: cash-and-deposits/petty-cash
   - id: petty_cash_as_suspense
     name: 前もって渡すお金は仮払金
     description: 担当者に前もって渡すお金という共通点から、小口現金を仮払金で記録してしまう。仮払金は出張の旅費のように、使い道や金額がまだ決まっていないお金を一時的に置く科目
