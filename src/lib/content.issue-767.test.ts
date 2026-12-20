@@ -50,10 +50,11 @@ describe("ステップ8: 帳簿を閉じる", () => {
 });
 
 describe("ステップ5: 絹の口のもうけ", () => {
-  it("胡椒の損を引いた20を答えると、口のもうけと今年のもうけを混ぜる同じ誤解が付く", () => {
+  // 20は損を正しく引いているので、損を引かない誤解は付けず個別の説明文だけを出す(Issue #1012)
+  it("胡椒の損を引いた20を答えると、誤解は付かず、口のもうけ30を示す説明文が出る", () => {
     const r = gradeCalc(task(4, "calc"), 20);
     expect(r.correct).toBe(false);
-    expect(r.misconception).toBe("year_profit_ignores_loss");
+    expect(r.misconception).toBeUndefined();
     expect(r.feedback).toContain("30");
   });
 });
