@@ -76,6 +76,12 @@ wrong_patterns:
   - match: { credit: [{ account: bank_deposit }] }
     misconception: deposit_is_cash
     feedback: 取引文は現金での購入です。普通預金は動いていないので、右は現金です。
+  - match: { credit: [{ account: checking_account }] }
+    no_misconception: 現金で払った取引を当座預金と書いた科目の取り違えで、普通預金と当座預金の区別(deposit_kinds_confused)にも現金と普通預金の取り違え(deposit_is_cash)にも当たらない
+    feedback: 払ったのは現金です。小切手も口座からの振替もしていないので、当座預金は動きません。右は現金です。
+  - match: { credit: [{ account: accounts_payable_other }] }
+    no_misconception: 現金で払い終えた取引を後払いの負債と書いた読み違えで、合う誤解がmisconceptions.yamlに無い
+    feedback: 代金は買った日に現金で払い終えています。あとで払う義務は残らないので、未払金は生まれません。右は減った現金です。
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも1,200,000にしましょう。
 hint: 左に車両運搬具1,200,000、右に現金1,200,000です。
