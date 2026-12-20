@@ -115,6 +115,15 @@ accounts:
     why: 商品を受け取る権利を先に買ってある状態で、将来商品に変わる財産だからです。まだ仕入ではありません。
     example: 来月届く商品10万円を注文して、手付金として先に払った2万円。
     concepts: [asset, advance_payment_receipt]
+  - id: prepaid_expense
+    name: 前払費用
+    aliases: [前払保険料, 前払家賃, 前払利息, 前払い費用]
+    reading: [まえばらいひよう]
+    short: 保険料や家賃など、先に払ってあって、まだ受けていないサービスの分
+    element: asset
+    why: 払い終えた代わりに、これからサービスを受けられる権利が残っているからです。受けた期間が来たら、その期の費用になります。
+    example: 8月に1年分12万円を払った保険料のうち、決算の日より後の4か月分の4万円。
+    concepts: [asset, prepaid_expense]
   - id: advances_paid
     name: 立替金
     aliases: [立て替え金, 立替え金]
@@ -230,6 +239,15 @@ accounts:
     why: 後で現金を支払う義務だからです。商品の仕入代金なら買掛金、それ以外なら未払金です。
     example: 事務所のパソコンを15万円で買い、代金は来月払うと約束したときの15万円。
     concepts: [liability, non_trade_receivable_payable]
+  - id: accrued_expense
+    name: 未払費用
+    aliases: [未払利息, 未払給料, 未払家賃, 未払い費用]
+    reading: [みばらいひよう]
+    short: 利息や給料など、サービスを受けたのに、まだ払っていない分
+    element: liability
+    why: 受け終えたサービスの代金を、後で払う義務だからです。備品を買ったときのような1回の買い物の代金の後払いなら未払金、期間で受けるサービスなら未払費用です。
+    example: 12月に借りたお金の利息を返済の日にまとめて払う約束のとき、決算の日までの4か月分の4,000円。
+    concepts: [liability, accrued_expense]
   - id: advance_received
     name: 前受金
     aliases: [前受け金]
@@ -345,6 +363,15 @@ accounts:
     element: expense
     why: 使ってしまえば財産として残らず、もうけを得るために使った犠牲だからです。
     example: お店の今月の電気代1万2,000円。
+    concepts: [expense]
+  - id: insurance_expense
+    name: 保険料
+    aliases: [支払保険料]
+    reading: [ほけんりょう]
+    short: 火災保険など、事業のための保険に払う掛け金
+    element: expense
+    why: 事業を守るために使った犠牲で、純資産を減らす原因だからです。
+    example: 店の火災保険に入り、1年分として払う12万円。
     concepts: [expense]
   - id: interest_expense
     name: 支払利息
