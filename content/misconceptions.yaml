@@ -1112,8 +1112,8 @@ misconceptions:
     remediation: closing-adjustments/prepaid-and-accrued-expenses
   - id: adjustment_as_cash_movement
     name: 決算整理でお金が動く
-    description: 前払いや未払いの決算整理で、現金や預金を増やしたり減らしたりしてしまう。払ったお金が戻る、または決算の日に払うと考えている
-    correct: 決算整理は帳簿の中の手直しで、お金は動かない。前払いの分は費用から前払費用へ移し、未払いの分は費用と未払費用を同時に増やす
+    description: 前払いや未払いの決算整理や、期首の再振替仕訳で、現金や預金を増やしたり減らしたりしてしまう。払ったお金が戻る、または決算の日や期首に払うと考えている
+    correct: 決算整理も再振替も帳簿の中の手直しで、お金は動かない。前払いの分は費用から前払費用へ移し、未払いの分は費用と未払費用を同時に増やす
     concepts: [closing_adjustment, prepaid_expense, accrued_expense]
     remediation: closing-adjustments/prepaid-and-accrued-expenses
   - id: prepaid_accrued_confused
@@ -1134,3 +1134,21 @@ misconceptions:
     correct: 借入金は借りた元本の金額のまま変えない。まだ払っていない利息は、未払費用という別の負債で記録する
     concepts: [accrued_expense, interest, principal]
     remediation: closing-adjustments/prepaid-and-accrued-expenses
+  - id: deferral_left_after_closing
+    name: 前払費用・未払費用を次の期もそのまま残す
+    description: 決算で次の期へ送った前払費用や未払費用を、期首に戻さず、そのまま残してよいと考えている
+    correct: 前払費用は期首に費用へ戻さないと、サービスを受けた期の費用にならない。未払費用は期首に戻さないと、支払いを全額費用にしたとき前の期の分を二重に数える。どちらも期首に再振替仕訳で戻す
+    concepts: [reversing_entry, prepaid_expense, accrued_expense]
+    remediation: closing-adjustments/reversing-entries
+  - id: reversal_same_direction_as_adjustment
+    name: 期首に戻す仕訳を決算整理と同じ向きで書く
+    description: 前払費用や未払費用を期首に戻す仕訳を、前の期の決算整理仕訳と同じ左右で書いてしまう。前払費用をさらに増やしたり、未払費用をもう一度立てたりする
+    correct: 期首に戻す仕訳(再振替仕訳)は、前の期の決算整理仕訳と科目と金額が同じで、左右だけを入れ替える。前払費用は右で消して費用を左に、未払費用は左で消して費用を右に書く
+    concepts: [reversing_entry, reverse_entry, closing_adjustment]
+    remediation: closing-adjustments/reversing-entries
+  - id: accrued_cleared_at_payment_after_reversal
+    name: 再振替をしたのに、支払いでもう一度未払費用を消す
+    description: 期首に未払費用を再振替仕訳で消してあるのに、支払いの日にも未払費用を減らしたり、当期の分だけを費用に書いたりする
+    correct: 再振替仕訳をしたあとは、未払費用は0で、費用は前の期の分だけマイナスになっている。支払いは払った金額の全額を費用に書けば、差し引きで当期の分だけが残る
+    concepts: [reversing_entry, accrued_expense]
+    remediation: closing-adjustments/reversing-entries
