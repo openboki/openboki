@@ -27,8 +27,8 @@ describe("ステップ4: 残りの行を写す", () => {
 });
 
 describe("ステップ5: ページを読む", () => {
-  it("左右の合計を足した170に、左右を足す誤解が付く", () => {
-    const r = gradeCalc(task(4, "calc"), 170);
+  it("18日までの左右の合計を足した135に、左右を足す誤解が付く", () => {
+    const r = gradeCalc(task(4, "calc"), 135);
     expect(r.correct).toBe(false);
     expect(r.misconception).toBe("balance_adds_both_sides");
     expect(misconceptionMap.get("balance_adds_both_sides")?.name).toBe("残高を左右の合計の和と思う");

@@ -27,7 +27,8 @@ test("覚え書きと人名勘定の売りを右・左右を足す誤答に誤�
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(done).toBeVisible();
   await next.click();
-  await work.getByPlaceholder(/金額/).fill("170");
+  // ステップ5は18日の時点の残りを問う。18日までの左85と右50を足した135
+  await work.getByPlaceholder(/金額/).fill("135");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(status).toContainText("よくある思い込み");
   await expect(status).toContainText("残高を左右の合計の和と思う");
