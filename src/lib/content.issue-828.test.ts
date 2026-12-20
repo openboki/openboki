@@ -33,7 +33,7 @@ describe("金庫のお金が合わない の想定できる誤答に説明が付
 
   it("ステップ7: 雑損を収益の箱に入れると、誤解「足りない分を雑益にする」が付く", () => {
     const r = gradeClassify(
-      task(6, "classify"),
+      task(7, "classify"),
       { cash: "asset", bank_deposit: "asset", communication_expense: "expense", miscellaneous_loss: "revenue" },
       accountMap,
     );

@@ -18,7 +18,7 @@ test("金庫のお金が合わない ステップ2: 不足を数えた段階で�
   await page.goto("/units/cash-and-deposits/cash-over-and-short");
   await page.getByRole("button", { name: "今はしない" }).click({ timeout: 15000 }).catch(() => {});
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ2 / 8")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 9")).toBeVisible();
   const wrong = page.getByRole("status").filter({ hasText: "もう一歩" });
 
   await post(page, ["現金", "3000"], ["雑益", "3000"]);

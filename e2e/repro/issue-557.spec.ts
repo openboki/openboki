@@ -49,5 +49,5 @@ test("現金過不足の振り替えで現金・普通預金を右に書くと�
   await fill(page, [["雑損", "1000"]], [["現金", "1000"]]);
   await expect(status).toBeVisible();
   await expect(status).toContainText("よくある思い込み");
-  await expect(status).toContainText("雑損への振り替えでお金が動く");
+  await expect(status).toContainText("雑損・雑益への振り替えでお金が動く");
 });

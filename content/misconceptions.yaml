@@ -486,6 +486,12 @@ misconceptions:
     correct: 足りなかったのは損の側。数えた時点では理由が分かるまで現金過不足の左に預け、決算まで原因が分からなければ雑損(費用)にする。雑益(収益)は多かったときに使う
     concepts: [cash_over_and_short, miscellaneous_loss_gain]
     remediation: cash-and-deposits/cash-over-and-short
+  - id: surplus_is_loss
+    name: 多かった分を雑損にする
+    description: 現金が帳簿より多かったのに、足りなかったときと同じ雑損(費用)で記帳してしまう
+    correct: 多かったのは得の側。数えた時点では理由が分かるまで現金過不足の右に預け、決算まで原因が分からなければ雑益(収益)にする。雑損(費用)は足りなかったときに使う
+    concepts: [cash_over_and_short, miscellaneous_loss_gain]
+    remediation: cash-and-deposits/cash-over-and-short
   - id: forget_transferred_portion
     name: 移し済みの分も雑損にする
     description: 原因が分かって本来の科目へ移した分を引かずに最初に数えた不足の総額をそのまま雑損に振り替えたり、移した分そのものを雑損に振り替えてしまう
@@ -493,9 +499,9 @@ misconceptions:
     concepts: [cash_over_and_short, miscellaneous_loss_gain]
     remediation: cash-and-deposits/cash-over-and-short
   - id: shortage_transfer_moves_money
-    name: 雑損への振り替えでお金が動く
-    description: 現金過不足を雑損へ振り替える手続きを支払いと考えて、預金などのお金を減らしてしまう
-    correct: 不足した現金は差額が分かったときに帳簿から減らしてある。決算の振り替えは帳簿の中で現金過不足を雑損へ移すだけで、お金は動かない
+    name: 雑損・雑益への振り替えでお金が動く
+    description: 現金過不足を雑損や雑益へ振り替える手続きを支払いや入金と考えて、現金や預金を動かしてしまう
+    correct: 不足した現金は差額が分かったときに帳簿から減らし、多かった現金は増やしてある。決算の振り替えは帳簿の中で現金過不足を雑損や雑益へ移すだけで、お金は動かない
     concepts: [cash_over_and_short, miscellaneous_loss_gain]
     remediation: cash-and-deposits/cash-over-and-short
   - id: check_is_cash
@@ -885,13 +891,19 @@ misconceptions:
   - id: payment_to_counterparty_reduces_claim
     name: 相手に払った分も貸しから引く
     description: 相手に払った額を、相手から受け取った額と同じように貸しから引いている
-    correct: 貸しから引くのは、相手から受け取った額と、相手から買って負った額。相手に払った額は負った分を返したものなので、引くのではなく貸しに戻す。買った額と払った額が同じなら差し引き0で、貸しは変わらない
+    correct: 貸しから引くのは、相手から受け取った額と、相手から買って負った額。相手に払った額は負った分を返したものなので、引くのではなく貸しに戻す。払った額が買った額に満たなければ、残りはまだこちらが相手に負っている
     concepts: [personal_account]
     remediation: birth-of-double-entry/memorandum-and-personal-accounts
   - id: purchase_from_counterparty_adds_claim
     name: 相手から買った分も貸しに足す
     description: 相手から後払いで買った額を、相手に売った額と同じように貸しに足している
     correct: 貸しに足すのは、相手に売った額。後払いで買ったのは、こちらが相手に負う側なので、貸しに足すのではなく貸しから引く。相手に払ったとき、その分が貸しに戻る
+    concepts: [personal_account]
+    remediation: birth-of-double-entry/memorandum-and-personal-accounts
+  - id: counterparty_purchase_outside_claim
+    name: 相手から買った・払った行を貸しと無関係に扱う
+    description: 相手から後払いで買った額と、その代金として払った額を、相手への貸しとは関係ない行として数えていない
+    correct: 同じ相手との貸し借りは、売り買いの向きが違っても1つの残高にまとめる。相手から後払いで買えば、こちらが負う分だけ貸しが減り、その代金を払えば、返した分だけ貸しに戻る
     concepts: [personal_account]
     remediation: birth-of-double-entry/memorandum-and-personal-accounts
   - id: credit_purchase_as_claim

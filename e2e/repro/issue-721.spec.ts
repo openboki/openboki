@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-// 「覚え書きと人名勘定」で、ステップ2の125(買いを足して受け取りを引かない)と、
-// ステップ5の60(22日の払いを落とす)・80(18日の買いを引かない)に、汎用文だけが出て誤解が付かなかった(Issue #721)
-test("覚え書きと人名勘定 ステップ2の125とステップ5の60・80に、どの行を取り違えたかと誤解の説明が付く", async ({ page }) => {
+// 「覚え書きと人名勘定」で、ステップ2の123(買いを足して受け取りを引かない)と、
+// ステップ5の65(22日の払いを落とす)・78(18日の買いを引かない)に、汎用文だけが出て誤解が付かなかった(Issue #721)
+test("覚え書きと人名勘定 ステップ2の123とステップ5の65・78に、どの行を取り違えたかと誤解の説明が付く", async ({ page }) => {
   await page.goto("/units/birth-of-double-entry/memorandum-and-personal-accounts");
   await page.getByRole("button", { name: "今はしない" }).click({ timeout: 5000 }).catch(() => {});
   const work = page.getByRole("region", { name: "ワークスペース" });
@@ -12,9 +12,9 @@ test("覚え書きと人名勘定 ステップ2の125とステップ5の60・80�
   const status = page.getByRole("status").filter({ hasText: "もう一歩" });
   const done = page.getByRole("status").filter({ hasText: "できました" });
 
-  // ステップ2: 売った115に10を足し、受け取った45を引かない125
+  // ステップ2: 売った115に8を足し、受け取った42を引かない123
   await next.click();
-  await amount.fill("125");
+  await amount.fill("123");
   await check.click();
   await expect(status).toContainText("よくある思い込み: 受け取った分を引かない");
   await expect(status).toContainText("18日");
@@ -41,12 +41,12 @@ test("覚え書きと人名勘定 ステップ2の125とステップ5の60・80�
   await expect(done).toBeVisible();
   await next.click();
 
-  // ステップ5: 22日の払いを落とした60、18日の買いを引かない80
-  await amount.fill("60");
+  // ステップ5: 22日の払いを落とした65、18日の買いを引かない78
+  await amount.fill("65");
   await check.click();
   await expect(status).toContainText("3月22日");
   await expect(status).toContainText("よくある思い込み: 相手に払った分も貸しから引く");
-  await amount.fill("80");
+  await amount.fill("78");
   await check.click();
   await expect(status).toContainText("3月18日");
   await expect(status).toContainText("よくある思い込み: 後払いで買っても貸し");
