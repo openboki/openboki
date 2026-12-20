@@ -378,6 +378,12 @@ misconceptions:
     correct: 多すぎる分は前の年までに費用にしたもの。帳簿では貸倒引当金繰入を減らさず、貸倒引当金戻入という収益の科目で記録する
     concepts: [replenishment_method]
     remediation: bad-debts/allowance-for-doubtful-accounts
+  - id: allowance_replenishment_direction_confused
+    name: 足す年に戻入を書く
+    description: 貸倒引当金の残高が今年の見積額に足りないのに、多すぎる年に使う貸倒引当金戻入を書いてしまう。残高と見積額の大小を取り違えているか、足す側(貸倒引当金繰入と貸倒引当金)と戻す側(貸倒引当金と貸倒引当金戻入)の科目の組を取り違えている
+    correct: 差額補充法では、残高が見積額に足りなければ差額を左の貸倒引当金繰入(費用)と右の貸倒引当金で足し、多ければ差額を左の貸倒引当金と右の貸倒引当金戻入(収益)で戻す。見積額6,000で残高4,000なら足りない年なので、戻入は使わない
+    concepts: [replenishment_method]
+    remediation: bad-debts/allowance-for-doubtful-accounts
   - id: payable_payment_is_purchase
     name: 支払いのときにもう一度仕入
     description: 買掛金を支払ったときに、仕入をもう一度記録してしまう

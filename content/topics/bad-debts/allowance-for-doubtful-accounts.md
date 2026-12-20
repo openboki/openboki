@@ -196,6 +196,18 @@ wrong_patterns:
   - match: { debit: [{ account: provision_for_doubtful_accounts, amount: 6000 }] }
     misconception: allowance_full_amount_each_year
     feedback: 6,000は今年の見積額です。貸倒引当金にはもう4,000が入っているので、積むのは差額の2,000だけです。
+  - match: { debit: [{ account: provision_for_doubtful_accounts, amount: 4000 }] }
+    no_misconception: 去年の残高と同じ額を積んだ金額の取り違えで、ステップ6の計算と同じく考え方の誤りではない
+    feedback: 4,000は去年積んだ残高です。今年の見積額6,000に合わせるには、足りない分だけを積みます。
+  - match: { debit: [{ account: allowance_for_doubtful_accounts }], credit: [{ account: reversal_of_allowance }] }
+    misconception: allowance_replenishment_direction_confused
+    feedback: それは残高が多すぎる年に戻す形です。残高4,000は見積額6,000に足りないので、今年は足す年です。足りなければ左に貸倒引当金繰入、右に貸倒引当金で足し、多ければ左に貸倒引当金、右に貸倒引当金戻入で戻します。
+  - match: { credit: [{ account: reversal_of_allowance }] }
+    misconception: allowance_replenishment_direction_confused
+    feedback: 左の貸倒引当金繰入は合っています。右は貸倒引当金です。貸倒引当金戻入は残高が見積額より多い年に戻すときの収益で、足りない年には使いません。
+  - match: { credit: [{ account: accumulated_depreciation }] }
+    no_misconception: 同じ仕組みの評価勘定である減価償却累計額と取り違えた科目の選び間違いで、差額補充法の考え方の誤りではない
+    feedback: 減価償却累計額は備品の減りを表す評価勘定です。売掛金から差し引く分は貸倒引当金に積みます。仕組みは同じでも、相手にする資産が違います。
   - match: { credit: [{ account: accounts_receivable }] }
     misconception: allowance_direct_writeoff
     feedback: 売掛金は減らしません。どの得意先の分が回収できないのかは、まだ分からないからです。見積額は貸倒引当金に積みます。
