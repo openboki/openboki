@@ -353,29 +353,64 @@ hint: 左に仮受金50,000、右に未収入金50,000です。
 success: 仮受金と未収入金が両方消えました。仮の置き場は、正体が分かった日に空になります。
 ```
 
-## 箱に分ける
-立替金、預り金、仮払金、仮受金。4つの科目を5つの箱に分けてみましょう。
+## 立て替えたお金が戻る
+数日後、スタッフが私物の送料2,000円を現金で返してくれました。
 
-「払った側」は権利、「受け取った側」は義務。どれも費用や収益ではありません。
+預り金は納めた日に、仮払金は精算した日に、仮受金は正体が分かった日に消えました。送料を代わりに払った日に書いた「本人から返してもらう権利」は、返してもらった後どうなるでしょうか。受け取った2,000円が店のもうけかどうかも考えて、記帳してみましょう。記帳できたら、結果の[[balance_sheet|貸借対照表]]から立替金が消えているかを確かめてください。
 
 ```task
-type: classify
-accounts: [advances_paid, deposits_received, suspense_payment, suspense_receipt]
-misconceptions:
-  advances_paid:
-    liability: advances_deposits_side_confused
-    expense: advance_for_others_is_expense
-  deposits_received:
-    asset: advances_deposits_side_confused
-    revenue: deposit_is_revenue
-  suspense_payment:
-    liability: advances_deposits_side_confused
-    expense: suspense_is_expense
-  suspense_receipt:
-    asset: advances_deposits_side_confused
-    revenue: suspense_receipt_is_revenue
-hint: 立替金と仮払金は資産、預り金と仮受金は負債です。
-success: 立替金と仮払金は資産、預り金と仮受金は負債。どれも「途中」のお金で、取引が終わると消えます。
+type: post
+transaction: スタッフの私物の送料として立て替えていた2,000円を、本人から現金で受け取った
+answer:
+  debit: [{ account: cash, amount: 2000 }]
+  credit: [{ account: advances_paid, amount: 2000 }]
+wrong_patterns:
+  - match: { swapped: true }
+    misconception: outflow_on_debit
+    feedback: 送料を払った日と同じ向きになっています。今日は現金が戻って増えるので左、立替金という権利は消えるので右です。
+  - match: { credit: [{ account: miscellaneous_gain }] }
+    misconception: receivable_collection_is_revenue
+    feedback: 思いがけず入ったもうけではありません。送料を代わりに払った日に、本人から返してもらう権利を立替金として記録してあります。今回はその権利が現金に変わっただけなので、右に立替金を書いて権利を減らします。
+  - match: { credit: [{ account: sales }] }
+    misconception: receivable_collection_is_sale
+    feedback: 商品を売った代金ではありません。立て替えていた送料が戻ってきただけなので、売上ではなく、右に立替金を書いて権利を減らします。
+  - match: { credit: [{ account: interest_income }] }
+    misconception: receivable_collection_is_revenue
+    feedback: お金を貸して受け取った利息ではありません。立て替えていた送料が戻ってきただけなので、受取利息ではなく、右に立替金を書いて権利を減らします。
+  - match: { credit: [{ account: shipping_expense }] }
+    misconception: advance_for_others_is_expense
+    feedback: 送料を払った日に費用にはしていません。本人から返してもらう権利として立替金に置いたので、戻ってきた今日は右に立替金を書いて消します。
+  - match: { credit: [{ account: communication_expense }] }
+    misconception: advance_for_others_is_expense
+    feedback: 送料を払った日に通信費にはしていません。本人から返してもらう権利として立替金に置いたので、戻ってきた今日は右に立替金を書いて消します。
+  - match: { credit: [{ account: travel_expense }] }
+    misconception: advance_for_others_is_expense
+    feedback: 送料を払った日に旅費交通費にはしていません。本人から返してもらう権利として立替金に置いたので、戻ってきた今日は右に立替金を書いて消します。
+  - match: { credit: [{ account: loans_receivable }] }
+    misconception: advance_for_others_is_loan
+    feedback: 貸付金は、お金そのものを貸したときの科目です。送料を代わりに払ったお金は立替金に置いたので、戻ってきた今日に右に書いて消すのも立替金です。
+  - match: { credit: [{ account: deposits_received }] }
+    misconception: advances_deposits_side_confused
+    feedback: 預り金は、預かったお金を後で納める義務です。送料を払った日に置いたのは、本人から返してもらう権利の立替金なので、右に書いて消すのも立替金です。
+  - match: { credit: [{ account: suspense_receipt }] }
+    misconception: advances_deposits_side_confused
+    feedback: 仮受金は、正体の分からない入金を置く負債です。今回の2,000円は立て替えた送料が戻ってきたと分かっているので、右に立替金を書いて権利を減らします。
+  - match: { credit: [{ account: suspense_payment }] }
+    misconception: prepaid_asset_accounts_confused
+    feedback: 仮払金は出張のために渡したお金で、精算で消してあります。送料を代わりに払った日に置いたのは立替金なので、右に書いて消すのも立替金です。
+  - match: { credit: [{ account: advance_payment }] }
+    misconception: prepaid_asset_accounts_confused
+    feedback: 前払金は、商品を受け取る前に払う手付金です。送料を代わりに払った日に置いたのは立替金なので、右に書いて消すのも立替金です。
+  - match: { credit: [{ account: accounts_receivable_other }] }
+    no_misconception: 未収入金も立替金も「後で受け取る権利」で、権利を消す向きは合っている。ステップ4でどちらの科目に置いたかの取り違えで、考え方の誤解とは決められない
+    feedback: 未収入金は、商品以外のものを売った代金を後で受け取る権利です。今回は何かを売ったのではなく、代わりに払った送料が戻ってきたので、右に書いて消すのは立替金です。
+  - match: { debit: [{ account: bank_deposit }] }
+    misconception: deposit_is_cash
+    feedback: スタッフは現金で返してくれました。普通預金には入っていないので、左で増やすのは現金です。
+  - match: { unbalanced: true }
+    feedback: 左の合計と右の合計がそろっていません。どちらも2,000にしましょう。
+hint: 現金が増えて、送料を払った日に置いた権利が消えます。増える資産と減る資産は、左右のどちら側に書きましたか。
+success: 立替金が消え、現金2,000が戻りました。立替金も預り金も仮払金も仮受金も「途中」のお金で、取引が終わると貸借対照表から消えます。
 ```
 
 ## ふりかえり
