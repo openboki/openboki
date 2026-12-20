@@ -27,6 +27,7 @@ test("歴史パスの最後の単元のふりかえりから、予告した減�
   await next();
   await post(page, "絹(フランドル航海)", "利益と損失", 30);
   await next();
+  await post(page, "利益と損失", "胡椒(ベイルート航海)", 10);
   await next();
   await post(page, "利益と損失", "元手", 20);
   await next();

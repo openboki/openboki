@@ -36,6 +36,7 @@ test("ヴェネツィア式とパチョーリ: 胡椒の口は閉じた理由を
   await expect(page.getByText("ステップ7 /")).toBeVisible();
   await expect(guide).toContainText("損");
   await expect(guide).not.toContainText("売り切れず");
+  await post(["利益と損失", 10], ["胡椒(ベイルート航海)", 10]);
 
   await next.click();
   await expect(page.getByText("ステップ8 /")).toBeVisible();

@@ -25,7 +25,10 @@ test("ヴェネツィア式とパチョーリ ステップ8で口の勘定から
   await post("絹(フランドル航海)", "30", "元手", "30");
   await expect(status).toContainText("よくある思い込み: 口のもうけを直接元手へ移す");
   await post("絹(フランドル航海)", "30", "利益と損失", "30");
+  await expect(page.getByRole("status").filter({ hasText: "できました" })).toBeVisible();
   await next();
+  await post("利益と損失", "10", "胡椒(ベイルート航海)", "10");
+  await expect(page.getByRole("status").filter({ hasText: "できました" })).toBeVisible();
   await next();
   await post("絹(フランドル航海)", "30", "元手", "30");
   await expect(status).toContainText("よくある思い込み: 口のもうけを直接元手へ移す");

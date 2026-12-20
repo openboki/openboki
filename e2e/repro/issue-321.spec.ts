@@ -29,6 +29,8 @@ test("ヴェネツィア式のステップ8で現金を選んだときの説明�
   await post("絹(フランドル航海)", "利益と損失", 30);
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await next.click();
+  await post("利益と損失", "胡椒(ベイルート航海)", 10);
+  await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await next.click();
   await expect(page.getByText("ステップ8 /")).toBeVisible();
   await post("利益と損失", "現金", 20);

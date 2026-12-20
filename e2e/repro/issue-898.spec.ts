@@ -27,6 +27,8 @@ test("ヴェネツィア式とパチョーリ ステップ6・8で振替の相�
   await expect(status).toContainText("ニッコロ");
   await post("絹(フランドル航海)", "30", "利益と損失", "30");
   await next();
+  await post("利益と損失", "10", "胡椒(ベイルート航海)", "10");
+  await expect(page.getByRole("status").filter({ hasText: "できました" })).toBeVisible();
   await next();
   await post("利益と損失", "20", "ジョヴァンニ", "20");
   await expect(status).toContainText("よくある思い込み: 人名勘定の相手を取り違える");
