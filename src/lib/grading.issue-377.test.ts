@@ -1,13 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { ELEMENTS, type Element } from "./accounting";
-import { accountList, accountMap, unitMap } from "./content";
+import { accountList, accountMap } from "./content";
 import { deniedElement, gradeClassify, type TaskOf } from "./grading";
 
-// Issue #377: 仕分けボードの説明が、学習者が選んでいない箱を否定していた
+// Issue #377: 仕分けボードの説明が、学習者が選んでいない箱を否定していた。
+// 当時の「預かったお金、仮のお金」ステップ9の仕分けは#1026で記帳に置き換えたので、同じ札の課題をここに置く
 
-describe("預かったお金、仮のお金 ステップ9の仕分けボード", () => {
-  const t = unitMap.get("receivables-and-payables/temporary-and-deposits")!.steps[8].task;
-  if (t.type !== "classify") throw new Error("classifyではない");
+describe("立替金・預り金・仮払金・仮受金の仕分けボード", () => {
+  const t: TaskOf<"classify"> = {
+    type: "classify",
+    accounts: ["advances_paid", "deposits_received", "suspense_payment", "suspense_receipt"],
+    misconceptions: {
+      advances_paid: { liability: "advances_deposits_side_confused", expense: "advance_for_others_is_expense" },
+      deposits_received: { asset: "advances_deposits_side_confused", revenue: "deposit_is_revenue" },
+      suspense_payment: { liability: "advances_deposits_side_confused", expense: "suspense_is_expense" },
+      suspense_receipt: { asset: "advances_deposits_side_confused", revenue: "suspense_receipt_is_revenue" },
+    },
+  };
   const feedbackOf = (placed: Record<string, Element>, account: string) => gradeClassify(t, placed, accountMap).wrong.find((w) => w.account === account)!.feedback;
 
   it("立替金を負債、預り金を資産に入れると、費用・もうけを否定する文が出ない", () => {
