@@ -22,7 +22,7 @@ test("掛けの回収で右を未収入金・仕分けで仕入を負債にす�
   }
   await work.getByRole("button", { name: "予想して記帳する" }).click();
   await next();
-  await work.getByPlaceholder(/^金額\(/).fill("40000");
+  await work.getByPlaceholder(/^金額\(/).fill("20000");
   await work.getByRole("button", { name: "確認する" }).click();
   await next();
 

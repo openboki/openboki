@@ -33,11 +33,12 @@ test("掛け売上の直後の計算問題で、売掛金と買掛金が残り�
   await expect(pl).toContainText(/支払家賃\s*100,000/);
   await expect(pl).toContainText(/当期純利益\s*40,000/);
 
-  await work.getByPlaceholder("金額(円)").fill("20000");
+  // Issue #999で問いを「お金が動いた日に書く決まりだったら」の対比に変えた。掛けの仕入だけ残した−20,000に誤解が付く
+  await work.getByPlaceholder("金額(円)").fill("-20000");
   await work.getByRole("button", { name: "確認する" }).click();
-  await expect(status).toContainText("お金を受け取るまで売上ではない");
+  await expect(status).toContainText("掛けで買っても現金が減る");
 
-  await work.getByPlaceholder("金額(円)").fill("40000");
+  await work.getByPlaceholder("金額(円)").fill("20000");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(status.getByText("できました")).toBeVisible();
 });

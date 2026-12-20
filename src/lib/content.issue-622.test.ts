@@ -44,13 +44,14 @@ describe("ステップ3: 会社に掛けで納品する(予想)", () => {
 });
 
 describe("ステップ4: ここまでのもうけ", () => {
-  it("掛けの仕入を費用から外すと、支払った時に費用と思う誤解が付く", () => {
-    expect(gradeCalc(task(3, "calc"), 80000).misconception).toBe("expense_at_payment");
+  // Issue #999で問いを「お金が動いた日に書く決まりだったら」の対比(答え20,000)に変えた
+  it("掛けの売上だけを残すと、売掛金をお金と思う誤解が付く", () => {
+    expect(gradeCalc(task(3, "calc"), 80000).misconception).toBe("receivable_is_cash");
   });
   it("売上の合計を答えると、汎用文ではなく売上の合計だと伝える", () => {
     const r = gradeCalc(task(3, "calc"), 230000);
     expect(r.correct).toBe(false);
-    expect(r.feedback).toContain("それは売上の合計です");
+    expect(r.feedback).toContain("結果の表の売上の合計");
     expect(r.misconception).toBeUndefined();
   });
 });

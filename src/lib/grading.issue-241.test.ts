@@ -111,9 +111,10 @@ describe("権利と義務を分ける(ステップ7の分類)", () => {
 describe("ここまでのもうけ(ステップ4の計算)", () => {
   const t = task(3, "calc");
 
+  // Issue #999で問いを「お金が動いた日に書く決まりだったら」の対比(答え20,000)に変えた
   it.each([
-    [140000, "家賃"],
-    [20000, "お金"],
+    [120000, "家賃"],
+    [40000, "お金"],
   ])("%iには、なぜ違うかの説明を返す", (value, contains) => {
     const result = gradeCalc(t, value);
     expect(result.correct).toBe(false);
@@ -122,7 +123,7 @@ describe("ここまでのもうけ(ステップ4の計算)", () => {
   });
 
   it("説明に正解の金額を書かない(#182)", () => {
-    for (const value of [140000, 20000]) expect(gradeCalc(t, value).feedback).not.toContain("40,000");
+    for (const value of [120000, 40000]) expect(gradeCalc(t, value).feedback).not.toContain("20,000");
   });
 
   it("正解は正解のまま", () => {
