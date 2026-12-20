@@ -885,13 +885,19 @@ misconceptions:
   - id: payment_to_counterparty_reduces_claim
     name: 相手に払った分も貸しから引く
     description: 相手に払った額を、相手から受け取った額と同じように貸しから引いている
-    correct: 貸しから引くのは、相手から受け取った額と、相手から買って負った額。相手に払った額は負った分を返したものなので、引くのではなく貸しに戻す。買った額と払った額が同じなら差し引き0で、貸しは変わらない
+    correct: 貸しから引くのは、相手から受け取った額と、相手から買って負った額。相手に払った額は負った分を返したものなので、引くのではなく貸しに戻す。払った額が買った額に満たなければ、残りはまだこちらが相手に負っている
     concepts: [personal_account]
     remediation: birth-of-double-entry/memorandum-and-personal-accounts
   - id: purchase_from_counterparty_adds_claim
     name: 相手から買った分も貸しに足す
     description: 相手から後払いで買った額を、相手に売った額と同じように貸しに足している
     correct: 貸しに足すのは、相手に売った額。後払いで買ったのは、こちらが相手に負う側なので、貸しに足すのではなく貸しから引く。相手に払ったとき、その分が貸しに戻る
+    concepts: [personal_account]
+    remediation: birth-of-double-entry/memorandum-and-personal-accounts
+  - id: counterparty_purchase_outside_claim
+    name: 相手から買った・払った行を貸しと無関係に扱う
+    description: 相手から後払いで買った額と、その代金として払った額を、相手への貸しとは関係ない行として数えていない
+    correct: 同じ相手との貸し借りは、売り買いの向きが違っても1つの残高にまとめる。相手から後払いで買えば、こちらが負う分だけ貸しが減り、その代金を払えば、返した分だけ貸しに戻る
     concepts: [personal_account]
     remediation: birth-of-double-entry/memorandum-and-personal-accounts
   - id: credit_purchase_as_claim

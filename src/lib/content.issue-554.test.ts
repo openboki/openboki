@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { type TaskOf, gradeCalc, gradeClassify } from "./grading";
 import { accountMap, misconceptionMap, unitMap } from "./content";
 
-// Issue #554: 人名勘定の仕分けで売った2行を右に置く、ページの残高を左右の合計を足して180と答えると、誤解の説明が付かず汎用文だけが出た
+// Issue #554: 人名勘定の仕分けで売った2行を右に置く、ページの残高を左右の合計を足して170と答えると、誤解の説明が付かず汎用文だけが出た
 const unit = unitMap.get("birth-of-double-entry/memorandum-and-personal-accounts")!;
 
 function task<T extends "classify" | "calc">(step: number, type: T) {
@@ -27,8 +27,8 @@ describe("ステップ4: 残りの行を写す", () => {
 });
 
 describe("ステップ5: ページを読む", () => {
-  it("左右の合計を足した180に、左右を足す誤解が付く", () => {
-    const r = gradeCalc(task(4, "calc"), 180);
+  it("左右の合計を足した170に、左右を足す誤解が付く", () => {
+    const r = gradeCalc(task(4, "calc"), 170);
     expect(r.correct).toBe(false);
     expect(r.misconception).toBe("balance_adds_both_sides");
     expect(misconceptionMap.get("balance_adds_both_sides")?.name).toBe("残高を左右の合計の和と思う");
