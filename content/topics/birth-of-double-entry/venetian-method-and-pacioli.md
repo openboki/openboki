@@ -140,7 +140,7 @@ wrong_patterns:
     misconception: venture_adds_both_sides
     feedback: 230は左100と右130を足した額です。絹のページの左はかかった額、右は売れた額で、向きが逆です。もうけは右130から左100を引いた30です。
   - match: 20
-    misconception: year_profit_ignores_loss
+    no_misconception: 損を正しく引いて今年のもうけを出しており、口のもうけと今年のもうけを取り違えただけで、損を引かない誤解(year_profit_ignores_loss)には当たらない
     feedback: 20は絹のもうけ30から胡椒の損10を引いた、今年全体のもうけです。ここで聞いているのは絹の口だけのもうけなので、絹のページの右130から左100を引いた30です。胡椒の損は、あとで利益と損失のページに集めてから引きます。
 hint: 絹のページの右の合計から左の合計を引きます。
 success: 30ドゥカートです。先祖の時代と同じ口別計算です。
