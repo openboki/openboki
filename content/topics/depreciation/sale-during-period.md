@@ -105,6 +105,12 @@ wrong_patterns:
   - match: 360000
     misconception: forgot_monthly_proration
     feedback: 今年の分を1年分の120,000で引いています。今年使ったのは6か月なので、引くのは60,000です。
+  - match: 240000
+    no_misconception: 累計額をそのまま答えた問いの読み違いで、考え方の誤解ではない
+    feedback: それは前の決算までの累計額です。取得原価720,000から、この240,000と今年の分60,000の両方を引いた残りを答えましょう。
+  - match: 60000
+    no_misconception: 前のステップの答えをそのまま答えた問いの読み違いで、考え方の誤解ではない
+    feedback: それは今年の分の減価償却費です。取得原価720,000から、累計額240,000とこの60,000の両方を引いた残りを答えましょう。
 hint: 720,000 − 240,000 − 60,000。
 success: 売る日の帳簿価額は420,000円。この金額と、売った金額を比べます。
 ```
@@ -172,6 +178,12 @@ wrong_patterns:
   - match: { debit: [{ account: depreciation_expense, amount: 120000 }] }
     misconception: forgot_monthly_proration
     feedback: 120,000は1年分です。今年使ったのは4月から9月までの6か月なので、減価償却費は60,000です。
+  - match: { debit: [{ account: depreciation_expense, amount: 50000 }, { account: loss_on_sale_of_fixed_assets, amount: 30000 }] }
+    no_misconception: ステップ2のcalcと同じ月数の数え違いで、考え方の誤解ではない(Issue #1115)
+    feedback: 減価償却費を5か月分の50,000で計算しています。4月と9月の両端を入れて数えると、4月から9月までは6か月なので、減価償却費は60,000、固定資産売却損は残りの20,000です。
+  - match: { debit: [{ account: depreciation_expense, amount: 70000 }, { account: loss_on_sale_of_fixed_assets, amount: 10000 }] }
+    no_misconception: ステップ2のcalcと同じ月数の数え違いで、考え方の誤解ではない(Issue #1115)
+    feedback: 減価償却費を7か月分の70,000で計算しています。4月と9月の両端を入れて数えると、4月から9月までは6か月なので、減価償却費は60,000、固定資産売却損は残りの20,000です。
   - match: { credit: [{ account: accumulated_depreciation_equipment }] }
     misconception: contra_always_credit
     feedback: 累計額を右に書くと、さらに積み増すことになります。期首までの240,000は消すので左に書き、今年の分60,000は累計額に積まず減価償却費として左に書きます。
@@ -300,6 +312,12 @@ wrong_patterns:
   - match: 54000
     no_misconception: 今年の分の減価償却費を答えた問いの読み違いで、考え方の誤解ではない
     feedback: それは今年の分の減価償却費です。ここから売る日の帳簿価額を出し、210,000と比べましょう。
+  - match: 252000
+    no_misconception: 期首の帳簿価額をそのまま答えた計算の途中で、考え方の誤解ではない
+    feedback: それは期首の帳簿価額です。ここから4月から12月までの9か月分の減価償却費54,000を引くと売る日の帳簿価額になり、それと210,000との差が売却益です。
+  - match: 72000
+    no_misconception: 1年分の減価償却費をそのまま答えた計算の途中で、考え方の誤解ではない
+    feedback: それは1年分の減価償却費です。今年使ったのは4月から12月までの9か月なので、まず9か月分の54,000を出してから、売る日の帳簿価額と売却益を計算しましょう。
   - match: 6000
     no_misconception: 月数の数え違いで、考え方の誤解ではない
     feedback: 今年の分を8か月で計算しています。4月と12月の両端を入れて数えると、4月から12月までは9か月です。
@@ -348,6 +366,12 @@ wrong_patterns:
   - match: { debit: [{ account: depreciation_expense, amount: 72000 }] }
     misconception: forgot_monthly_proration
     feedback: 72,000は1年分です。今年使ったのは4月から12月までの9か月なので、減価償却費は54,000です。
+  - match: { debit: [{ account: depreciation_expense, amount: 48000 }], credit: [{ account: gain_on_sale_of_fixed_assets, amount: 6000 }] }
+    no_misconception: ステップ6のcalcと同じ月数の数え違いで、考え方の誤解ではない(Issue #1115)
+    feedback: 今年の分を8か月分の48,000で計算しています。4月と12月の両端を入れて数えると、4月から12月までは9か月なので、減価償却費は54,000、固定資産売却益は12,000です。
+  - match: { debit: [{ account: depreciation_expense, amount: 60000 }], credit: [{ account: gain_on_sale_of_fixed_assets, amount: 18000 }] }
+    no_misconception: ステップ6のcalcと同じ月数の数え違いで、考え方の誤解ではない(Issue #1115)
+    feedback: 今年の分を10か月分の60,000で計算しています。4月と12月の両端を入れて数えると、4月から12月までは9か月なので、減価償却費は54,000、固定資産売却益は12,000です。
   - match: { debit: [{ account: depreciation_expense, amount: 18000 }, { account: loss_on_sale_of_fixed_assets }] }
     misconception: proration_counts_remaining_months
     feedback: 18,000は3か月分です。費用にするのは、期首の4月から売った12月までの9か月分の54,000です。そうすると差は損ではなく、右側に益として出ます。

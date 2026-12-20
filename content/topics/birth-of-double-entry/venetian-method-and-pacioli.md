@@ -226,12 +226,61 @@ pepper-sack
 ```
 胡椒(ベイルート航海)の口は、去年売れ残った最後の袋が倉庫で傷み、売り物になりませんでした。もう売る物が無いので、この口は今年閉じます。ページは左に10残ったままで、これがこの口の損です。
 
-損は利益と損失のページの左へ集めます。「Per 利益と損失 // A 胡椒、10」と仕訳帳に書き、元帳へ写しました。利益と損失のページは右30、左10で、右に20残っています。
+絹のもうけは、右に残っていた30を左に書いて消しました。胡椒の損は向きが反対です。残っている側を見て、どちらに書けば消えるか、利益と損失のどちらに集めるかを決め、この10を利益と損失のページへ移しましょう。
 
 ```task
-type: observe
-entries:
-  - { memo: 胡椒の口の損10ドゥカートを利益と損失のページへ移した, debit: [{ account: profit_and_loss, amount: 10 }], credit: [{ account: pepper_voyage, amount: 10 }] }
+type: post
+transaction: 胡椒の口の損10ドゥカートを利益と損失のページへ移した
+answer:
+  debit: [{ account: profit_and_loss, amount: 10 }]
+  credit: [{ account: pepper_voyage, amount: 10 }]
+wrong_patterns:
+  - match: { swapped: true }
+    misconception: closing_side_confused
+    feedback: 胡椒のページは左に10残っています。左にもう一度書くと残りは消えずに倍になり、損がもうけに足されます。消すには反対の右に10を書き、利益と損失の左へ移します。右に残っていた絹のもうけとは、書く側が逆です。
+  - match: { debit: [{ account: pepper_voyage }], credit: [{ account: owner_capital }] }
+    misconception: closing_side_confused
+    feedback: 胡椒のページは左に10残っています。消すには反対の右に10を書きます。移す先も元手へ直接ではなく、『スンマ』の手順ではいったん利益と損失のページに集めるので、左は利益と損失10です。
+  - match: { debit: [{ account: owner_capital, amount: 10 }], credit: [{ account: pepper_voyage, amount: 10 }] }
+    misconception: profit_skips_profit_and_loss
+    feedback: 胡椒の右に10を書いて消すところは合っています。『スンマ』の手順では、損ももうけと同じく、いったん利益と損失のページに集めてから元手へ移します。左に書くのは利益と損失10です。
+  - match: { credit: [{ account: owner_capital }] }
+    misconception: profit_skips_profit_and_loss
+    feedback: 元手へ移すのは、帳簿を閉じるときに利益と損失に集めた残りで、それは次のステップです。ここでは左に10が残っている胡椒(ベイルート航海)のページの右に10を書いて消し、利益と損失の左へ移します。
+  - match: { credit: [{ account: cloth_venture }] }
+    misconception: venture_account_mixed
+    feedback: 損が出たのは胡椒の口です。絹のページは前のステップで利益と損失へ移し、もう0です。左に10残っている胡椒(ベイルート航海)のページの右に10を書いて消します。
+  - match: { debit: [{ account: cloth_venture }] }
+    misconception: venture_account_mixed
+    feedback: 絹の口はもうけが出て、前のステップで利益と損失へ移し、ページは0です。いま閉じるのは損が出た胡椒の口で、損を集める先は利益と損失のページです。
+  - match: { credit: [{ account: cash }] }
+    misconception: profit_is_cash
+    feedback: 損は現金のページには書きません。傷んだ袋で現金は動いておらず、この帳簿の現金は390のままです。右に書くのは、左に10残っている胡椒(ベイルート航海)のページです。
+  - match: { debit: [{ account: cash }] }
+    misconception: profit_is_cash
+    feedback: 損で現金が入ってくるのではありません。傷んだ袋で現金は動いておらず、この帳簿の現金は390のままです。左に書くのは、損を集める利益と損失のページです。
+  - match: { debit: [{ account: giovanni }] }
+    misconception: personal_account_wrong_party
+    feedback: この振替は人との貸し借りではなく、口の損を集める仕事です。ジョヴァンニのページは彼との貸し借りだけを書く場所で、彼がこちらに負う130は損が出ても変わりません。損を集める先は利益と損失のページで、左に10と書きます。
+  - match: { credit: [{ account: giovanni }] }
+    misconception: personal_account_wrong_party
+    feedback: この振替は人との貸し借りではなく、口の損を集める仕事です。ジョヴァンニのページは彼との貸し借りだけを書く場所で、彼がこちらに負う130はそのままです。左に10が残っているのは胡椒(ベイルート航海)のページなので、右はそこに書きます。
+  - match: { debit: [{ account: niccolo }] }
+    misconception: personal_account_wrong_party
+    feedback: この振替は人との貸し借りではなく、口の損を集める仕事です。ニッコロのページは彼との貸し借りだけを書く場所で、こちらが彼に負う100は損が出ても変わりません。損を集める先は利益と損失のページで、左に10と書きます。
+  - match: { credit: [{ account: niccolo }] }
+    misconception: personal_account_wrong_party
+    feedback: この振替は人との貸し借りではなく、口の損を集める仕事です。ニッコロのページは彼との貸し借りだけを書く場所で、こちらが彼に負う100はそのままです。左に10が残っているのは胡椒(ベイルート航海)のページなので、右はそこに書きます。
+  - match: { debit: [{ amount: 30 }] }
+    misconception: venture_account_mixed
+    feedback: 30は絹の口のもうけで、前のステップで移し終えています。ここで移すのは胡椒の口の損で、胡椒のページの左に残っている10です。
+  - match: { debit: [{ amount: 20 }] }
+    no_misconception: 右30から左10を引いた今年のもうけを出しており、次のステップの元手への振替を先取りしただけで考え方の誤解ではない
+    feedback: 20は利益と損失の右30から胡椒の損10を引いた今年のもうけで、それを元手へ移すのは次のステップです。ここで移すのは胡椒の損10だけです。
+  - match: { unbalanced: true }
+    feedback: 借方と貸方には同じ額を書きます。どちらも10にしましょう。
+hint: 胡椒のページに残っているのは左です。消すには反対の側に同じ額を書き、利益と損失には損を集める側に書きます。
+success: 胡椒のページが0になり、利益と損失の左に10が入りました。利益と損失のページは右30、左10で、右に20残っています。もうけは左に書いて消し、損は右に書いて消す。残っている側の反対に書くのは同じです。
 ```
 
 ## 帳簿を閉じる
