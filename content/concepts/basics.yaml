@@ -222,3 +222,33 @@ concepts:
     requires: [expense, revenue]
     related: [cost_allocation]
     contrasts: []
+  - id: closing_adjustment
+    name: 決算整理
+    aliases: [決算整理仕訳, 決算修正]
+    reading: [けっさんせいり, けっさんせいりしわけ]
+    short: 決算の日に、期中の記録を今年の分に合うように直すこと。その仕訳が決算整理仕訳
+    summary: 期中の帳簿は、お金を払った日や受け取った日で書かれている。決算の日に、費用や収益がその期の分になっているかを確かめ、多すぎる分や足りない分を仕訳で直す。お金は動かず、帳簿の中の金額だけが変わる。
+    example: 8月に1年分の保険料12万円を払って全額を費用にしていたら、3月31日の決算で、4月から7月の4か月分の4万円を費用から外す。
+    requires: [closing, accounting_period, journal_entry]
+    related: [prepaid_expense, accrued_expense]
+    contrasts: []
+  - id: prepaid_expense
+    name: 前払費用
+    aliases: [費用の前払い, 費用の繰延べ]
+    reading: [まえばらいひよう]
+    short: 先に払ってあって、まだ受けていないサービスの分。決算で費用から外して資産にする
+    summary: 保険料や家賃のように期間を決めて受けるサービスで、払った金額のうち決算の日より後の期間にあたる分。これからサービスを受けられる権利なので資産として次の期へ送り、当期の費用からは外す。商品の手付金である前払金とは別の科目。
+    example: 8月1日に1年分の保険料12万円を払った。3月31日の決算では、4月から7月の4か月分の4万円が前払費用になる。
+    requires: [closing_adjustment, asset, expense]
+    related: [advance_payment_receipt]
+    contrasts: [accrued_expense]
+  - id: accrued_expense
+    name: 未払費用
+    aliases: [費用の未払い, 費用の見越し]
+    reading: [みばらいひよう]
+    short: サービスを受けたのに、まだ払っていない分。決算で費用に足して負債にする
+    summary: 利息や給料のように期間を決めて受けるサービスで、決算の日までに受けた分のうち、まだ払っていない金額。当期の費用に足し、後で払う義務を負債として次の期へ送る。備品を買ったときのような、1回の買い物の代金の後払いである未払金とは別の科目。
+    example: 12月1日に60万円を年利率2%で借り、利息は1年後に払う。3月31日の決算では、4か月分の4,000円が未払費用になる。
+    requires: [closing_adjustment, liability, expense]
+    related: [non_trade_receivable_payable, interest]
+    contrasts: [prepaid_expense]
