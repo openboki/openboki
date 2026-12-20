@@ -172,6 +172,12 @@ wrong_patterns:
   - match: { debit: [{ account: depreciation_expense, amount: 120000 }] }
     misconception: forgot_monthly_proration
     feedback: 120,000は1年分です。今年使ったのは4月から9月までの6か月なので、減価償却費は60,000です。
+  - match: { debit: [{ account: depreciation_expense, amount: 50000 }, { account: loss_on_sale_of_fixed_assets, amount: 30000 }] }
+    no_misconception: ステップ2のcalcと同じ月数の数え違いで、考え方の誤解ではない(Issue #1115)
+    feedback: 減価償却費を5か月分の50,000で計算しています。4月と9月の両端を入れて数えると、4月から9月までは6か月なので、減価償却費は60,000、固定資産売却損は残りの20,000です。
+  - match: { debit: [{ account: depreciation_expense, amount: 70000 }, { account: loss_on_sale_of_fixed_assets, amount: 10000 }] }
+    no_misconception: ステップ2のcalcと同じ月数の数え違いで、考え方の誤解ではない(Issue #1115)
+    feedback: 減価償却費を7か月分の70,000で計算しています。4月と9月の両端を入れて数えると、4月から9月までは6か月なので、減価償却費は60,000、固定資産売却損は残りの20,000です。
   - match: { credit: [{ account: accumulated_depreciation_equipment }] }
     misconception: contra_always_credit
     feedback: 累計額を右に書くと、さらに積み増すことになります。期首までの240,000は消すので左に書き、今年の分60,000は累計額に積まず減価償却費として左に書きます。
@@ -348,6 +354,12 @@ wrong_patterns:
   - match: { debit: [{ account: depreciation_expense, amount: 72000 }] }
     misconception: forgot_monthly_proration
     feedback: 72,000は1年分です。今年使ったのは4月から12月までの9か月なので、減価償却費は54,000です。
+  - match: { debit: [{ account: depreciation_expense, amount: 48000 }], credit: [{ account: gain_on_sale_of_fixed_assets, amount: 6000 }] }
+    no_misconception: ステップ6のcalcと同じ月数の数え違いで、考え方の誤解ではない(Issue #1115)
+    feedback: 今年の分を8か月分の48,000で計算しています。4月と12月の両端を入れて数えると、4月から12月までは9か月なので、減価償却費は54,000、固定資産売却益は12,000です。
+  - match: { debit: [{ account: depreciation_expense, amount: 60000 }], credit: [{ account: gain_on_sale_of_fixed_assets, amount: 18000 }] }
+    no_misconception: ステップ6のcalcと同じ月数の数え違いで、考え方の誤解ではない(Issue #1115)
+    feedback: 今年の分を10か月分の60,000で計算しています。4月と12月の両端を入れて数えると、4月から12月までは9か月なので、減価償却費は54,000、固定資産売却益は12,000です。
   - match: { debit: [{ account: depreciation_expense, amount: 18000 }, { account: loss_on_sale_of_fixed_assets }] }
     misconception: proration_counts_remaining_months
     feedback: 18,000は3か月分です。費用にするのは、期首の4月から売った12月までの9か月分の54,000です。そうすると差は損ではなく、右側に益として出ます。
