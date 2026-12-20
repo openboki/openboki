@@ -114,22 +114,25 @@ ledger
 
 ```figure
 type: compare
-alt: 直接法では備品そのものを減らすが、間接法では備品はそのままにして、備品減価償却累計額という資産のマイナスを資産の箱に置く
+alt: 備品のT勘定を2つ並べる。直接法では備品の右に1年目の減価償却費100,000を書くので残高が500,000に減り、元の600,000は残高から読めなくなる。間接法では備品の600,000をそのまま残し、減った100,000は備品減価償却累計額という別の科目に積む
 left:
-  title: 直接法(備品を直接減らす)
+  title: 直接法(備品を直接100,000減らす)
   figure:
-    type: elements
-    alt: 備品だけが資産の箱にあり、その金額が減る
-    items:
-      - { account: equipment, highlight: true }
+    type: taccount
+    alt: 直接法の備品のT勘定。左に取得原価600,000、右に1年目の減価償却費100,000があり、残高は500,000に減る
+    account: equipment
+    debit:
+      - { label: 取得原価, amount: 600000 }
+    credit:
+      - { label: 1年目の減価償却費, amount: 100000 }
 right:
-  title: 間接法(累計額を別に積む)
+  title: 間接法(備品はそのまま。100,000は累計額に積む)
   figure:
-    type: elements
-    alt: 備品はそのままで、備品減価償却累計額が資産の箱にマイナスとして並ぶ
-    items:
-      - { account: equipment }
-      - { account: accumulated_depreciation_equipment, highlight: true }
+    type: taccount
+    alt: 間接法の備品のT勘定。左に取得原価600,000だけがあり、残高は600,000のまま
+    account: equipment
+    debit:
+      - { label: 取得原価, amount: 600000 }
 ```
 
 ```task
