@@ -45,12 +45,15 @@ describe("商品以外の後払いと手付金 ステップ5(商品が届く)", 
     expect(result.feedback).toContain("そろっていません");
   });
 
-  it("仕入を30,000にする誤りはadvance_is_expenseのまま", () => {
+  // #1069で誤解を外した。前払金を正しく記帳した学習者に「手付金を払ったら仕入」は当てはまらない
+  it("仕入を30,000にする誤りは固有文で説明し、汎用文にならない", () => {
     const result = gradePost(task, {
       debit: [{ account: "purchases", amount: 30000 }],
       credit: [{ account: "accounts_payable", amount: 30000 }],
     });
-    expect(result.misconception).toBe("advance_is_expense");
+    expect(result.misconception).toBeUndefined();
+    expect(result.feedback).toContain("全額40,000");
+    expect(result.feedback).not.toContain(GENERIC);
   });
 
   it("正解は正解のまま", () => {

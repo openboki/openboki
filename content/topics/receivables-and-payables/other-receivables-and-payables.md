@@ -223,8 +223,8 @@ wrong_patterns:
     no_misconception: 今回は現金を払っていないという取引文の読み落としで、考え方の誤解ではない
     feedback: 今回は現金を払っていません。手付金はすでに払ってあり、残りは月末です。
   - match: { debit: [{ account: purchases, amount: 30000 }] }
-    misconception: advance_is_expense
-    feedback: 仕入は豆の全額40,000です。手付金の10,000も、今日仕入に変わります。
+    no_misconception: ステップ4で前払金を正しく記帳しないと進めないので、手付金を仕入にした事実は学習者の帳簿に無い。届いた日に前払金を消し忘れた誤りで、既存の誤解の説明は当てはまらない
+    feedback: 仕入は豆の全額40,000です。手付金の10,000も、今日仕入に変わります。前払金10,000を右に書いて消し、残りの30,000を買掛金にします。
   - match: { credit: [{ account: advance_payment, amount: 40000 }] }
     misconception: order_amount_as_deposit
     feedback: 40,000は予約した豆の代金の全額です。先に払ってあった手付金は10,000だけなので、消す前払金も10,000です。残りの30,000は月末に払うので、買掛金として右に並べます。
