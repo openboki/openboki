@@ -1092,3 +1092,33 @@ misconceptions:
     correct: 支払期日に払う義務を負う側は電子記録債務(負債)、支払期日に受け取る権利を持つ側は電子記録債権(資産)
     concepts: [electronically_recorded_claim]
     remediation: receivables-and-payables/electronic-records
+  - id: prepaid_expense_not_asset
+    name: 払ったお金はもう無いので資産ではない
+    description: 保険料や家賃を払い終えたら手元に何も残らないと考え、先の期間の分を費用から外しても資産は増えないと思っている
+    correct: 払ってあってまだ受けていない期間の分は、これからサービスを受けられる権利。前払費用という資産として次の期へ送る
+    concepts: [prepaid_expense, asset]
+    remediation: closing-adjustments/prepaid-and-accrued-expenses
+  - id: adjustment_as_cash_movement
+    name: 決算整理でお金が動く
+    description: 前払いや未払いの決算整理で、現金や預金を増やしたり減らしたりしてしまう。払ったお金が戻る、または決算の日に払うと考えている
+    correct: 決算整理は帳簿の中の手直しで、お金は動かない。前払いの分は費用から前払費用へ移し、未払いの分は費用と未払費用を同時に増やす
+    concepts: [closing_adjustment, prepaid_expense, accrued_expense]
+    remediation: closing-adjustments/prepaid-and-accrued-expenses
+  - id: prepaid_accrued_confused
+    name: 前払費用と未払費用の取り違え
+    description: 先に払ってある分と、まだ払っていない分を逆に扱う。前払いの整理で費用や負債を増やしたり、未払いの整理で費用を減らしたりする
+    correct: 前払費用は払ってあってまだ受けていない分で、費用を減らして資産にする。未払費用は受けたのにまだ払っていない分で、費用を増やして負債にする
+    concepts: [prepaid_expense, accrued_expense]
+    remediation: closing-adjustments/prepaid-and-accrued-expenses
+  - id: deferral_vs_advance_confused
+    name: 前払費用と前払金、未払費用と未払金の取り違え
+    description: 名前が似ているので、保険料や利息の期間のずれに前払金・未払金を使ったり、商品の手付金や備品の後払いに前払費用・未払費用を使ったりする
+    correct: 前払金と未払金は、手付金や備品の代金のような1回の売り買いの代金。前払費用と未払費用は、保険・家賃・利息・給料のように期間で受けるサービスについて、払った期間と受けた期間のずれを決算で直す科目
+    concepts: [prepaid_expense, accrued_expense, advance_payment_receipt, non_trade_receivable_payable]
+    remediation: closing-adjustments/prepaid-and-accrued-expenses
+  - id: accrued_interest_as_loan
+    name: まだ払っていない利息を借入金に足す
+    description: 決算の日までの利息をまだ払っていないとき、その分だけ借りたお金が増えたと考えて借入金に足してしまう
+    correct: 借入金は借りた元本の金額のまま変えない。まだ払っていない利息は、未払費用という別の負債で記録する
+    concepts: [accrued_expense, interest, principal]
+    remediation: closing-adjustments/prepaid-and-accrued-expenses

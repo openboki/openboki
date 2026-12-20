@@ -49,6 +49,7 @@ describe("貸借対照表の行順", () => {
       "loans_receivable",
       "accounts_receivable_other",
       "advance_payment",
+      "prepaid_expense",
       "advances_paid",
       "suspense_payment",
       // 資産ごとの減価償却累計額は控除する資産の直後、資産を特定しない総称は固定資産の最後(Issue #388)
@@ -60,6 +61,6 @@ describe("貸借対照表の行順", () => {
       "accumulated_depreciation_vehicle",
       "accumulated_depreciation",
     ]);
-    expect(of("liability")).toEqual(["notes_payable", "electronic_payable", "accounts_payable", "accounts_payable_other", "advance_received", "deposits_received", "suspense_receipt", "bank_overdraft", "loans_payable"]);
+    expect(of("liability")).toEqual(["notes_payable", "electronic_payable", "accounts_payable", "accounts_payable_other", "accrued_expense", "advance_received", "deposits_received", "suspense_receipt", "bank_overdraft", "loans_payable"]);
   });
 });
