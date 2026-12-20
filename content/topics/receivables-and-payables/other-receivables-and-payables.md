@@ -81,6 +81,9 @@ wrong_patterns:
   - match: { credit: [{ account: sales }] }
     misconception: asset_sale_is_sales
     feedback: 売上は商品を売ったときだけです。備品を売ったときは、備品そのものを減らします。
+  - match: { credit: [{ account: gain_on_sale_of_fixed_assets }] }
+    no_misconception: 売却代金をもうけと考えた誤解(sale_proceeds_is_gain)の説明は未習の帳簿価額を使うので、この単元では本文の言葉で返す
+    feedback: 帳簿に50,000円で載っている物を50,000円で売ったので、もうけは出ていません。減ったのは備品そのものなので、右は備品です。
   - match: { debit: [{ account: accounts_payable_other }] }
     misconception: nontrade_receivable_payable_confused
     feedback: 未払金は「後で払う義務」(負債)です。ショーケースを売って代金をこれから受け取るので、増えるのは「後で受け取る権利」である未収入金です。
