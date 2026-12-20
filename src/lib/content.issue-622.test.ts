@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { type TaskOf, gradeCalc, gradeClassify, gradePost, gradePredict } from "./grading";
+import { type TaskOf, gradeCalc, gradePost, gradePredict } from "./grading";
 import { accountMap, misconceptionMap, unitMap } from "./content";
 
 // Issue #622: 「掛けで売る、掛けで買う」で、掛けの回収の右を未収入金にしても、
-// 仕分けで仕入を負債に入れても誤解が付かず、単元内に誤解IDもno_misconceptionも無い誤答パターンが11件あった
+// 仕分けで仕入を負債に入れても誤解が付かず、単元内に誤解IDもno_misconceptionも無い誤答パターンが11件あった。
+// 仕分け(ステップ7)は記帳に置き換わったので無くなった(Issue #1001)
 const unit = unitMap.get("merchandise/credit-transactions")!;
 
 function task<T extends "post" | "predict" | "calc" | "classify">(step: number, type: T) {
@@ -76,17 +77,11 @@ describe("ステップ6: 問屋に代金を払う", () => {
   });
 });
 
-describe("ステップ7: 権利と義務を分ける", () => {
-  it("仕入を負債の箱に入れると、費用と負債の混同が付く", () => {
-    const r = gradeClassify(task(6, "classify"), { accounts_receivable: "asset", accounts_payable: "liability", sales: "revenue", purchases: "liability", bank_deposit: "asset" }, accountMap);
-    expect(r.correct).toBe(false);
-    expect(r.misconceptions).toEqual(["expense_as_liability"]);
-  });
-});
+// ステップ7の仕分けボード(仕入を負債の箱に入れる)は、最後の課題を記帳に置き換えたので無い(Issue #1001)
 
-// 返品と運賃の仕分けボードは、最後の課題を記帳に置き換えたので無い(Issue #906)
-it("商品売買の3単元の仕分けボードで、仕入 → 負債に費用と負債の混同が定義されている", () => {
-  for (const id of ["merchandise/three-account-method", "merchandise/credit-transactions", "merchandise/cost-of-goods-sold"]) {
+// 返品と運賃、掛けで売る、掛けで買うの仕分けボードは、最後の課題を記帳に置き換えたので無い(Issue #906、#1001)
+it("商品売買の2単元の仕分けボードで、仕入 → 負債に費用と負債の混同が定義されている", () => {
+  for (const id of ["merchandise/three-account-method", "merchandise/cost-of-goods-sold"]) {
     const classify = unitMap.get(id)!.steps.map((s) => s.task).find((t) => t.type === "classify") as TaskOf<"classify"> | undefined;
     expect(classify?.misconceptions?.purchases?.liability, id).toBe("expense_as_liability");
   }

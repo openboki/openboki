@@ -40,21 +40,20 @@ test("390pxの仕分けボードで誤答しても、間違えた科目がパネ
     await done();
   };
 
-  // 「掛けで売る、掛けで買う」の仕分けで確かめる(「貸したお金、借りたお金」の仕分けはIssue #911で記帳に変わった)
-  await page.goto("/units/merchandise/credit-transactions");
+  // 「仕入と売上」の仕分けで確かめる(「貸したお金、借りたお金」はIssue #911、「掛けで売る、掛けで買う」はIssue #1001で仕分けが記帳に変わった)
+  await page.goto("/units/merchandise/three-account-method");
   await page.getByRole("button", { name: "今はしない" }).click({ timeout: 15000 });
-  await post("仕入", "買掛金", "40000");
+  await post("仕入", "現金", "30000");
+  await post("仕入", "現金", "20000");
   await predict({ 資産: "increase", 負債: "none", 純資産: "increase", 収益: "increase", 費用: "none" });
   await toWork();
-  await page.getByPlaceholder("金額(円)").fill("20000");
+  await page.getByPlaceholder("金額(円)").fill("40000");
   await page.getByRole("button", { name: "確認する" }).click();
   await done();
-  await post("普通預金", "売掛金", "60000");
-  await post("買掛金", "現金", "40000");
 
   await toWork();
   const board = page.getByRole("group", { name: "仕分けボード" });
-  for (const [account, box] of [["売掛金", "資産"], ["買掛金", "費用"], ["売上", "収益"], ["仕入", "費用"], ["普通預金", "資産"]]) {
+  for (const [account, box] of [["仕入", "費用"], ["売上", "収益"], ["備品", "費用"], ["現金", "資産"]]) {
     await board.getByRole("button", { name: account }).first().click();
     await board.getByRole("button", { name: new RegExp(box) }).first().click();
   }
