@@ -38,8 +38,8 @@ describe("買って負った分は貸しから引く、という見方にそろ�
 });
 
 describe("ステップ5: 右の行を2種類として言い分ける", () => {
-  it("170のfeedbackと誤解の見方が、右全体を「彼の負いを減らした分」と呼ばない", () => {
-    const r = gradeCalc(task(4, "calc"), 170);
+  it("135(18日までの左右を足す)のfeedbackと誤解の見方が、右全体を「彼の負いを減らした分」と呼ばない", () => {
+    const r = gradeCalc(task(4, "calc"), 135);
     expect(r.misconception).toBe("balance_adds_both_sides");
     expect(r.feedback).not.toContain("右は彼の負いを減らした分");
     expect(r.feedback).toContain("こちらの負いが増えた行");

@@ -26,7 +26,7 @@ test("覚え書きと人名勘定のふりかえりが人名勘定を過去の�
   }
   await work.getByRole("button", { name: "確認する" }).click();
   await next.click();
-  await work.getByPlaceholder(/金額/).fill("70");
+  await work.getByPlaceholder(/金額/).fill("35");
   await work.getByRole("button", { name: "確認する" }).click();
   await next.click();
   await next.click();
