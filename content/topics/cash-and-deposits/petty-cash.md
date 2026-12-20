@@ -217,7 +217,7 @@ success: 小口現金が30,000に戻り、当座預金が12,500減りました�
 ## 報告と補給を同時に
 報告を受けたその場で補給することも多いです。その場合は、費用の相手を小口現金ではなく当座預金にして、1つの仕訳にまとめます。
 
-2段階に分けても、1つにまとめても、結果は同じです。小口現金は30,000円のまま、費用と当座預金の減少だけが残ります。
+2段階に分けても、1つにまとめても、結果は同じです。小口現金は30,000円のまま、費用と当座預金の減少だけが残ります。この形は、あとのステップで自分で書きます。
 
 ```figure
 type: compare
@@ -273,33 +273,80 @@ hint: 115,000 − 30,000 − 12,500。
 success: 当座預金は72,500円。前渡しと補給、小切手を振り出した2回の分だけ減りました。担当者の手元は定額の30,000円に戻っています。
 ```
 
-## 箱に分ける
-小口現金と、そこから払った費用、補給に使った当座預金。4つの科目を5つの箱に分けてみましょう。
+## その場で補給する
+翌週末も、担当者から報告がありました。切手代3,000円、文房具代4,500円、電車代2,500円、合わせて10,000円。今度は報告を受けたその場で、使った分の小切手を振り出して補給しました。
 
-担当者の手元にあるお金は、まだ会社のものです。
+ステップ4と5では、報告と補給を2つの仕訳に分けて書きました。今回は1つの仕訳にまとめます。小口現金はいったん減ってすぐ戻るので、動かないものとして書けます。費用の相手がどの科目になるか、ステップ6の図を思い出して決めましょう。
 
 ```task
-type: classify
-accounts: [petty_cash, travel_expense, communication_expense, checking_account]
-misconceptions:
-  petty_cash:
-    expense: petty_cash_is_expense
-  checking_account:
-    liability: checking_account_is_debt
-  travel_expense:
-    asset: expense_as_asset
-    liability: expense_as_liability
-    equity: payment_reduces_capital
-  communication_expense:
-    asset: expense_as_asset
-    liability: expense_as_liability
-    equity: payment_reduces_capital
-hint: 小口現金と当座預金は資産、旅費交通費と通信費は費用です。
-success: 小口現金は資産。使った分の報告を受けて初めて、通信費や旅費交通費という費用になります。
+type: post
+transaction: 翌週末、小口現金の担当者から、切手代3,000円、文房具代4,500円、電車代2,500円を支払ったと報告を受け、その場で同額の小切手を振り出して補給した
+answer:
+  debit:
+    - { account: communication_expense, amount: 3000 }
+    - { account: supplies_expense, amount: 4500 }
+    - { account: travel_expense, amount: 2500 }
+  credit: [{ account: checking_account, amount: 10000 }]
+wrong_patterns:
+  - match: { swapped: true }
+    misconception: outflow_on_debit
+    feedback: 費用は左で増え、当座預金は右で減ります。
+  - match: { debit: [{ account: petty_cash }], credit: [{ account: petty_cash }] }
+    no_misconception: 報告と補給の2本をそのまま並べた形で、考え方は合っている。1つにまとめる書き方だけを伝える
+    feedback: 考え方は合っています。小口現金はいったん減ってすぐ戻るので、1つの仕訳にまとめると左右で打ち消し合って消えます。費用の相手を当座預金だけにしましょう。
+  - match: { credit: [{ account: petty_cash }] }
+    misconception: petty_replenishment_as_report
+    feedback: その場で小切手を振り出して補給したので、小口現金は30,000のまま動きません。費用の相手は、小切手が引き落とされる当座預金です。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: deposit_kinds_confused
+    feedback: 小切手で補給したので、落ちるのは当座預金です。普通預金は別の口座で科目も別なので、右は当座預金です。
+  - match: { credit: [{ account: cash }] }
+    misconception: check_is_cash
+    feedback: 小切手で補給したので、減るのは当座預金です。
+  - match: { debit: [{ account: petty_cash }], credit: [{ account: checking_account }] }
+    misconception: replenishment_without_expenses
+    feedback: 補給の動きだけが書かれていて、報告された切手代、文房具代、電車代が費用になっていません。報告を受けた時点で費用が増えるのは、分けて書いたときと同じです。左を3つの費用にしましょう。
+  - match: { debit: [{ account: miscellaneous_loss }] }
+    misconception: reported_payments_as_miscellaneous_loss
+    feedback: 雑損は、原因が分からないまま減った現金の不足などに使う科目です。担当者から切手代、文房具代、電車代と使い道の報告があるので、通信費・消耗品費・旅費交通費に分けて記録します。
+  - match: { debit: [{ account: supplies_expense, amount: 3000 }, { account: supplies_expense, amount: 4500 }] }
+    misconception: postage_as_supplies
+    feedback: 切手代3,000円は、郵便のための代金なので通信費です。消耗品費にするのは文房具代4,500円だけです。
+  - match: { debit: [{ account: supplies_expense, amount: 7500 }] }
+    misconception: postage_as_supplies
+    feedback: 切手代3,000円は、郵便のための代金なので通信費です。消耗品費にするのは文房具代4,500円だけです。
+  - match: { debit: [{ account: communication_expense, amount: 10000 }] }
+    misconception: petty_expenses_lumped
+    feedback: 通信費になるのは切手代だけです。報告された3つの支払いは使い道が違うので、文房具代と電車代はそれぞれの費用の科目に分けます。
+  - match: { debit: [{ account: supplies_expense, amount: 10000 }] }
+    misconception: petty_expenses_lumped
+    feedback: 消耗品費になるのは文房具代だけです。報告された3つの支払いは使い道が違うので、切手代と電車代はそれぞれの費用の科目に分けます。
+  - match: { debit: [{ account: travel_expense, amount: 10000 }] }
+    misconception: petty_expenses_lumped
+    feedback: 旅費交通費になるのは電車代だけです。報告された3つの支払いは使い道が違うので、切手代と文房具代はそれぞれの費用の科目に分けます。
+  - match: { debit: [{ account: communication_expense, amount: 3000 }, { account: supplies_expense, amount: 4500 }], credit: [{ account: checking_account, amount: 7500 }] }
+    misconception: petty_payment_omitted
+    feedback: 報告された支払いは3つですが、電車代2,500円の分が書かれていません。旅費交通費の行を足して、右の当座預金も3つの合計にしましょう。
+  - match: { debit: [{ account: communication_expense, amount: 3000 }, { account: travel_expense, amount: 2500 }], credit: [{ account: checking_account, amount: 5500 }] }
+    misconception: petty_payment_omitted
+    feedback: 報告された支払いは3つですが、文房具代4,500円の分が書かれていません。消耗品費の行を足して、右の当座預金も3つの合計にしましょう。
+  - match: { debit: [{ account: supplies_expense, amount: 4500 }, { account: travel_expense, amount: 2500 }], credit: [{ account: checking_account, amount: 7000 }] }
+    misconception: petty_payment_omitted
+    feedback: 報告された支払いは3つですが、切手代3,000円の分が書かれていません。通信費の行を足して、右の当座預金も3つの合計にしましょう。
+  - match: { unbalanced: true, debit: [{ account: communication_expense }, { account: supplies_expense }, { account: travel_expense }], credit: [{ account: checking_account }] }
+    no_misconception: 科目は4つともそろっていて金額の打ち間違いなので、どの誤解でもない
+    feedback: 科目は合っていますが、左の3つの費用の合計と右の当座預金がそろっていません。報告の切手代3,000円、文房具代4,500円、電車代2,500円と、書いた金額を1行ずつ見比べましょう。
+  - match: { debit: [{ account: communication_expense }, { account: supplies_expense }, { account: travel_expense }], credit: [{ account: checking_account }] }
+    no_misconception: 科目は合っていて金額の割り当てだけが違うので、どの科目の誤解でもない
+    feedback: 科目は合っています。切手代、文房具代、電車代のどの金額をどの行に書いたか見直しましょう。
+  - match: { unbalanced: true }
+    feedback: 左の合計と右の合計がそろっていません。報告の3つの支払いの合計を、左右のどちらにも書きましょう。
+hint: 小口現金は減ってすぐ戻るので書きません。左に通信費3,000、消耗品費4,500、旅費交通費2,500の3行。右に、小切手が引き落とされる当座預金10,000です。
+success: 通信費9,000、消耗品費11,000、旅費交通費4,500に増え、当座預金は62,500に減りました。小口現金は30,000のまま動いていません。報告と補給を分けて書いたときと同じ結果です。
 ```
 
 ## ふりかえり
-小口現金は、細かい支払いを担当者に任せるために前もって渡しておくお金です。渡しただけでは費用にならず、報告を受けたときに使い道ごとの費用を記録します。使った分だけ補給して定額に戻すのが定額資金前渡法です。
+小口現金は、細かい支払いを担当者に任せるために前もって渡しておくお金です。渡しただけでは費用にならず、報告を受けたときに使い道ごとの費用を記録します。使った分だけ補給して定額に戻すのが定額資金前渡法です。報告と同時に補給するときは、小口現金を動かさず、費用の相手を当座預金にして1つの仕訳に書きます。
 
 [[cash_over_and_short|現金過不足]]、当座預金、小口現金。この3つの単元で、「お金がどこにあり、いつ費用になるか」を正確に書く練習をしました。
 
