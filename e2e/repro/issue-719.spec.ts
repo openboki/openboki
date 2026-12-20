@@ -38,8 +38,8 @@ test("覚え書きと人名勘定で、買って負った分の扱いをステ�
   await expect(done).toBeVisible();
   await next.click();
 
-  // ステップ5: 左右の合計を足した170。右には18日の買い(こちらの負いが増えた行)があるので、右全体を「彼の負いを減らした分」と呼ばない
-  await work.getByPlaceholder(/金額/).fill("170");
+  // ステップ5: 18日までの左右の合計を足した135。右には18日の買い(こちらの負いが増えた行)があるので、右全体を「彼の負いを減らした分」と呼ばない
+  await work.getByPlaceholder(/金額/).fill("135");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(status).toContainText("残高を左右の合計の和と思う");
   await expect(status).not.toContainText("右は彼の負いを減らした分");
