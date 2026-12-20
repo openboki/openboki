@@ -89,8 +89,9 @@ test("ステップ6は超過の仕訳を見本として記帳し、ステップ7
   await expect(result.locator('[data-account="miscellaneous_gain"]')).toContainText("2,000");
   await expect(result.locator('[data-account="cash"]')).toContainText("299,000");
 
-  // ステップ8は従来の「箱に分ける」
+  // ステップ8は決算日に初めて分かった差額の記帳(#984で箱分けから置き換えた)
   await next.click();
   await expect(page.getByText("ステップ8 / 9")).toBeVisible();
-  await expect(w.getByRole("group", { name: "仕分けボード" })).toBeVisible();
+  await expect(guide).toContainText("決算の日に初めて分かったら");
+  await expect(w.getByLabel("借方の科目1")).toBeVisible();
 });

@@ -42,16 +42,13 @@ test("現金過不足の貸方残が負債の部に「(仮)」で並び、資産
   await post(page, "現金過不足", "雑益", 2000);
   await expect(page.getByRole("status").getByText("できました")).toBeVisible();
   await next(page);
-  const board = work(page).getByRole("group", { name: "仕分けボード" });
-  for (const [account, box] of [["現金", "資産"], ["普通預金", "資産"], ["通信費", "費用"], ["雑損", "費用"]]) {
-    await board.getByRole("button", { name: new RegExp(`^${account}`) }).first().click();
-    await board.getByRole("button", { name: new RegExp(`^${box}( ← ここに入れる)?$`) }).first().click();
-  }
-  await work(page).getByRole("button", { name: "確認する" }).click();
+  // ステップ8(#984): 決算日に初めて分かった不足500を直接雑損にする。現金は298,500になる
+  await post(page, "雑損", "現金", 500);
+  await expect(page.getByRole("status").getByText("できました")).toBeVisible();
   await next(page);
   await page.getByRole("button", { name: "わかった" }).click();
   await post(page, "現金", "現金過不足", 2000);
-  await expect(result(page).locator('[data-account="cash"]')).toContainText("301,000");
+  await expect(result(page).locator('[data-account="cash"]')).toContainText("300,500");
   await expect(result(page).locator('[data-element="asset"] [data-account="cash_over_and_short"]')).toHaveCount(0);
   const row = result(page).locator('[data-element="liability"] [data-account="cash_over_and_short"]');
   await expect(row).toContainText("現金過不足(仮)");

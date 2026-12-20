@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 // Issue #828: 「金庫のお金が合わない」で、純資産「増える」の予想(ステップ3)、右を通信費にした振り替え(ステップ5)、
-// 雑損を収益の箱に入れた仕分け(ステップ7)に、誤解も向きの説明も付かず汎用文だけが出ていた
+// 雑損を収益の箱に入れた仕分け(当時のステップ7)に、誤解も向きの説明も付かず汎用文だけが出ていた
 async function fill(page: Page, debit: [string, number], credit: [string, number]) {
   const work = page.getByRole("region", { name: "ワークスペース" });
   await work.getByLabel("借方の科目1").fill(debit[0]);
@@ -51,18 +51,8 @@ test("金庫のお金が合わない: 想定できる3つの誤答に汎用文�
   await expect(status).toContainText("できました");
   await next();
 
-  // ステップ8: 雑損を収益の箱へ
-  const board = work.getByRole("group", { name: "仕分けボード" });
-  for (const [chip, box] of [
-    ["cash", "asset"],
-    ["bank_deposit", "asset"],
-    ["communication_expense", "expense"],
-    ["miscellaneous_loss", "revenue"],
-  ]) {
-    await board.locator(`[data-chip="${chip}"]`).click();
-    await board.locator(`[data-drop="${box}"] > button`).click();
-  }
-  await work.getByRole("button", { name: "確認する" }).click();
+  // ステップ8(#984で箱分けから決算日の不足の記帳に置き換えた): 足りなかった分を雑益にする
+  await fill(page, ["雑損", 500], ["雑益", 500]);
   await expect(status).toContainText("もう一歩");
   await expect(status).toContainText("よくある思い込み: 足りない分を雑益にする");
 });
