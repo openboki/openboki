@@ -49,7 +49,7 @@ test("ステップ3の正解文は残高1,000を言わず、ステップ4は雑�
 
   // ステップ5の問題文は金額を伏せる
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ5 / 8")).toBeVisible();
+  await expect(page.getByText("ステップ5 / 9")).toBeVisible();
   await expect(guide).toContainText("雑損に振り替えた");
   await expect(guide).not.toContainText("1,000");
 });

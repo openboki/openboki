@@ -40,15 +40,18 @@ test("振り替えのステップの本文が、資産の増減を仮に資産�
   await expect(page.getByRole("status").getByText("資産 −1,000は、仮に資産の側で数えていた現金過不足が消えた分で")).toBeVisible();
   await next(page);
 
-  // ステップ6: 仕訳ブロックのチップは従来どおり(1つ目は資産 ±0、2つ目は資産 +2,000)で、本文がその読み方を断る
+  // ステップ6: 見本の仕訳ブロックのチップは従来どおり資産 ±0で、本文がその読み方を断る(雑益の仕訳は#983でステップ7の課題にした)
   const totals = guide(page).getByText(/借方合計2,000/);
-  await expect(totals).toHaveCount(2);
+  await expect(totals).toHaveCount(1);
   const chips = await totals.evaluateAll((els) =>
     els.map((e) => e.closest("div")?.parentElement?.innerText.replace(/\s+/g, " ") ?? ""),
   );
   expect(chips[0]).toContain("資産 ±0");
-  expect(chips[1]).toContain("資産 +2,000");
-  expect(chips[1]).toContain("収益 +2,000");
   await expect(guide(page).getByText("仕訳の下の増減は資産 ±0と出ます")).toBeVisible();
-  await expect(guide(page).getByText("この仕訳の増減は資産 +2,000・収益 +2,000と出ます")).toBeVisible();
+  await next(page);
+
+  // ステップ7: 雑益への振り替え。本文が読み方を断り、成功文が資産 +2,000の出どころを言う
+  await expect(guide(page).getByText("記帳のあとに出る資産の増減の読み方は、雑損のときと同じです")).toBeVisible();
+  await post(page, "現金過不足", "雑益", 2000);
+  await expect(page.getByRole("status").getByText("資産 +2,000・収益 +2,000と出るのは、お金が動いたからではなく")).toBeVisible();
 });

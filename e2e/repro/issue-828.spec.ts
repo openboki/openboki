@@ -47,8 +47,11 @@ test("金庫のお金が合わない: 想定できる3つの誤答に汎用文�
   await expect(status).toContainText("できました");
   await next();
   await next();
+  await fill(page, ["現金過不足", 2000], ["雑益", 2000]);
+  await expect(status).toContainText("できました");
+  await next();
 
-  // ステップ7: 雑損を収益の箱へ
+  // ステップ8: 雑損を収益の箱へ
   const board = work.getByRole("group", { name: "仕分けボード" });
   for (const [chip, box] of [
     ["cash", "asset"],
