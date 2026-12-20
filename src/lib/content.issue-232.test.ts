@@ -15,11 +15,10 @@ const entry = (credit: string, amount: number): JournalEntry => ({
 });
 
 describe.each([
-  { name: "減価償却とは何か1年目", task: postAt("depreciation/what-is-depreciation", "決算にあたり"), amount: 100000, reversed: "contra_increase_as_asset_increase" },
-  { name: "減価償却とは何か2年目", task: postAt("depreciation/what-is-depreciation", "2年目の決算"), amount: 100000, reversed: "contra_increase_as_asset_increase" },
-  // 定額法 ステップ7は累計額を資産ごとに分けるのが主題なので、総称の貸借逆には科目の誤解を付ける(Issue #796)
-  { name: "定額法 マシン", task: postAt("depreciation/straight-line", "決算にあたり、コーヒーマシン"), amount: 50000, reversed: "accumulated_depreciation_any_asset" },
-])("$name(備品)", ({ task, amount, reversed }) => {
+  { name: "減価償却とは何か1年目", task: postAt("depreciation/what-is-depreciation", "決算にあたり"), amount: 100000 },
+  { name: "減価償却とは何か2年目", task: postAt("depreciation/what-is-depreciation", "2年目の決算"), amount: 100000 },
+  { name: "定額法 マシン", task: postAt("depreciation/straight-line", "決算にあたり、コーヒーマシン"), amount: 50000 },
+])("$name(備品)", ({ task, amount }) => {
   it("accumulated_depreciation_equipmentは正解", () => {
     expect(gradePost(task, entry("accumulated_depreciation_equipment", amount)).correct).toBe(true);
   });
@@ -32,8 +31,9 @@ describe.each([
     expect(result.feedback).toContain("備品減価償却累計額");
   });
 
+  // 総称の貸借逆には、向きだけでなく科目の誤解を付ける(Issue #796、#1123)
   it("総称の累計額で貸借を逆にしても、誤解の付く説明になる", () => {
     const result = gradePost(task, { debit: entry("accumulated_depreciation", amount).credit, credit: entry("accumulated_depreciation", amount).debit });
-    expect(result.misconception).toBe(reversed);
+    expect(result.misconception).toBe("accumulated_depreciation_any_asset");
   });
 });
