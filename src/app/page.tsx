@@ -13,7 +13,7 @@ export default function Home() {
   // キーの順がコンテンツの順になるよう、テーマ順の単元を先に入れる(重複したキーは最初の位置のまま)。非表示テーマ(チュートリアル)は後ろに付く(Issue #360)
   const ordered = [...sortedTopics.flatMap((t) => unitsOfTopic(t.id)), ...units];
   const startUnits: Record<string, HomeStartUnit> = Object.fromEntries(
-    ordered.map((u) => [u.id, { title: u.title, kind: u.kind, nextId: nextUnit(u)?.id }]),
+    ordered.map((u) => [u.id, { title: u.title, kind: u.kind, nextId: nextUnit(u)?.id, requires: u.requires }]),
   );
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 space-y-10">

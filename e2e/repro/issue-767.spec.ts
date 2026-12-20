@@ -27,14 +27,14 @@ test("利益と損失の右と左を足した40や損だけの10を移すと、�
   await next.click();
   await next.click();
 
-  // ステップ5: 胡椒の損を引いた20は、口のもうけと今年のもうけを混ぜている
+  // ステップ5: 胡椒の損を引いた20は、損を引かない誤解には当たらないので個別の説明文だけを出す(Issue #1012)
   const work = page.getByRole("region", { name: "ワークスペース" });
   const amount = work.getByPlaceholder("金額(ドゥカート)");
   const check = work.getByRole("button", { name: "確認する" });
   await amount.fill("20");
   await check.click();
-  await expect(status).toContainText("よくある思い込み");
-  await expect(status).toContainText("損を引かずに今年のもうけ");
+  await expect(status).toContainText("今年全体のもうけ");
+  await expect(status).not.toContainText("損を引かずに今年のもうけ");
   await amount.fill("30");
   await check.click();
   await expect(done).toBeVisible();

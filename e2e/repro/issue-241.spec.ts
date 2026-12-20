@@ -97,21 +97,25 @@ test("仕訳と計算の誤答に、なぜ違うかの説明が出る", async ({
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await nextBtn(page).click();
   await toStep(page, 7);
-  const board = page.getByRole("group", { name: "仕分けボード" });
-  const place = async (chip: string, box: string) => {
-    await board.locator(`[data-chip="${chip}"]`).click();
-    await board.getByRole("button", { name: box }).first().click();
+  // ステップ7は箱分けから記帳に置き換わった(Issue #1001)。受け取る権利を買掛金に書くと取り違えの誤解が付く
+  const addLine = (side: "借方" | "貸方") => work.getByRole("button", { name: "行を追加" }).nth(side === "借方" ? 0 : 1).click();
+  const fillLine = async (side: "借方" | "貸方", n: number, account: string, amount: number) => {
+    await work.getByLabel(`${side}の科目${n}`).fill(account);
+    await work.getByLabel(`${side}の金額${n}`).fill(String(amount));
   };
-  await place("accounts_receivable", "負債");
-  await place("accounts_payable", "資産");
-  await place("sales", "収益");
-  await place("purchases", "費用");
-  await place("bank_deposit", "資産");
-  await work.getByRole("button", { name: "確認する" }).click();
+  await addLine("借方");
+  await addLine("貸方");
+  await fillLine("借方", 1, "買掛金", 30000);
+  await fillLine("借方", 2, "普通預金", 30000);
+  await fillLine("貸方", 1, "売上", 30000);
+  await fillLine("貸方", 2, "買掛金", 30000);
+  await page.keyboard.press("Escape");
+  await work.getByRole("button", { name: "記帳する" }).click();
   await expect(status(page)).toBeVisible();
-  await expect.soft(page.getByText("よくある思い込み: 売掛金と買掛金の取り違え"), "ステップ7売掛金と買掛金の入れ替え").toBeVisible();
-  await place("accounts_receivable", "資産");
-  await place("accounts_payable", "負債");
-  await work.getByRole("button", { name: "確認する" }).click();
+  await expect.soft(page.getByText("よくある思い込み: 売掛金と買掛金の取り違え"), "ステップ7売掛金を買掛金に").toBeVisible();
+  await fillLine("借方", 1, "売掛金", 30000);
+  await fillLine("貸方", 2, "売掛金", 30000);
+  await page.keyboard.press("Escape");
+  await work.getByRole("button", { name: "記帳する" }).click();
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
 });

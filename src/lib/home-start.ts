@@ -5,11 +5,30 @@ export interface HomeStartUnit {
   title: string;
   kind: string;
   nextId?: string;
+  requires?: string[];
 }
 
 export interface HomeStartTarget {
   label: string;
   unitId: string;
+  /** 勧める単元の前提(さらにその前提へたどる)のうち未完了で、今すぐ始められる単元。無ければ持たない */
+  missing?: string[];
+}
+
+/** 前提をたどり、未完了で自分の前提が済んでいるもの(学び始める位置)をコンテンツの順で返す(Issue #1017) */
+function missingRequires(units: Record<string, HomeStartUnit>, unitId: string, done: (id: string) => boolean): string[] {
+  const found = new Set<string>();
+  const seen = new Set<string>();
+  const visit = (id: string) => {
+    if (seen.has(id)) return;
+    seen.add(id);
+    const requires = (units[id]?.requires ?? []).filter((r) => units[r]);
+    if (id !== unitId && !done(id) && requires.every(done)) found.add(id);
+    // 済んだ前提の先も見る。途中から入った人は、済んだ単元の前提を飛ばしている
+    requires.forEach(visit);
+  };
+  visit(unitId);
+  return Object.keys(units).filter((id) => found.has(id));
 }
 
 /** トップの最初の導線を進捗から決める。nullは進捗なし(チュートリアルを勧める)、"all-done"は全単元を完了済み。
@@ -40,11 +59,15 @@ export function homeStartTarget(
   }
   const done = (id: string) => progress[id]?.status === "completed";
   const nextId = completedId === TUTORIAL_UNIT_ID ? FIRST_UNIT_AFTER_TUTORIAL : units[completedId].nextId;
-  if (nextId && !done(nextId)) return { label: "次の単元へ", unitId: nextId };
+  const next = (unitId: string): HomeStartTarget => {
+    const missing = missingRequires(units, unitId, done);
+    return missing.length > 0 ? { label: "次の単元へ", unitId, missing } : { label: "次の単元へ", unitId };
+  };
+  if (nextId && !done(nextId)) return next(nextId);
   // テーマ末尾の単元や、次の単元を先に終えていた場合は、コンテンツの順で最初の未完了の単元へ(Issue #360)。
   // nextUnitと同じく、3級の単元から歴史の単元へ誘導しないよう同じkindを優先する
   const remaining = Object.keys(units).filter((id) => id !== TUTORIAL_UNIT_ID && !done(id));
   const kind = units[completedId].kind;
   const fallback = remaining.find((id) => units[id].kind === kind) ?? remaining[0];
-  return fallback ? { label: "次の単元へ", unitId: fallback } : "all-done";
+  return fallback ? next(fallback) : "all-done";
 }

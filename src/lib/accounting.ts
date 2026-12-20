@@ -155,21 +155,29 @@ export function matchesAccountQuery(account: AccountInfo, query: string): boolea
  * 前方一致の要素グループを要素順に並べ、そのあとに部分一致の要素グループを並べるので、離れた位置で同じ要素が2度出ることがある。
  * グループ単位で前に出すと、資産の部分一致(貸倒引当金など)がほかの要素の前方一致(仕入)より先に来た(Issue #549)
  * 2つの段の境目で同じ要素が続くときは1つのグループにまとめる。「借」で「負債」の見出しが2回続いた(Issue #891)
+ * 部分一致の段のグループは`partial`をtrueにする。候補は段の境目に区切りを出し、2度目の同じ見出しを別の分類に見せない(Issue #1031)
  * 仮勘定(現金過不足)はどの要素でもないので、要素のグループのあとに"temporary"のグループで並べる(Issue #663)
  * 口別の勘定も5要素に収まらないので(Issue #420)、同じく要素のグループのあとに"mixed"のグループで並べる(Issue #779)
  */
-export function groupAccountCandidates(accounts: AccountInfo[], query: string): { element: Element | "temporary" | "mixed"; items: AccountInfo[] }[] {
+export function groupAccountCandidates(
+  accounts: AccountInfo[],
+  query: string,
+): { element: Element | "temporary" | "mixed"; items: AccountInfo[]; partial: boolean }[] {
   const q = normalizeSearchText(query);
   const prefix = (a: AccountInfo) => searchTexts(a).some((t) => normalizeSearchText(t).startsWith(q));
   const matched = accounts.filter((a) => matchesAccountQuery(a, query));
-  const byElement = (items: AccountInfo[]) =>
+  const byElement = (items: AccountInfo[], partial: boolean) =>
     [
-      ...ELEMENTS.map((element) => ({ element, items: items.filter((a) => !a.temporary && !a.mixed && a.element === element) })),
-      { element: "mixed" as const, items: items.filter((a) => a.mixed && !a.temporary) },
-      { element: "temporary" as const, items: items.filter((a) => a.temporary) },
+      ...ELEMENTS.map((element) => ({ element, items: items.filter((a) => !a.temporary && !a.mixed && a.element === element), partial })),
+      { element: "mixed" as const, items: items.filter((a) => a.mixed && !a.temporary), partial },
+      { element: "temporary" as const, items: items.filter((a) => a.temporary), partial },
     ].filter((g) => g.items.length > 0);
-  const groups = byElement(matched.filter(prefix));
-  for (const g of byElement(matched.filter((a) => !prefix(a)))) {
+  const groups = byElement(matched.filter(prefix), false);
+  const partialGroups = byElement(
+    matched.filter((a) => !prefix(a)),
+    true,
+  );
+  for (const g of partialGroups) {
     const last = groups.at(-1);
     if (last?.element === g.element) last.items = [...last.items, ...g.items];
     else groups.push(g);
