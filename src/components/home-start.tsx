@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { fetchProgress } from "@/lib/progress";
 import { TUTORIAL_UNIT_ID, useTutorialState } from "@/lib/tutorial-store";
 import { homeStartTarget, type HomeStartTarget, type HomeStartUnit } from "@/lib/home-start";
@@ -55,6 +55,20 @@ export function HomeStart({ units }: { units: Record<string, HomeStartUnit> }) {
           <Link href="/paths/boki-3">3級合格パスを見る</Link>
         </Button>
       </div>
+      {/* 途中の単元から入った人に、飛ばしている前提を知らせる。ボタンは次の単元のまま(Issue #1017) */}
+      {typeof target === "object" && target?.missing && (
+        <p className="text-sm text-muted-foreground">
+          「{units[target.unitId].title}」の前に、まだ終えていない単元があります:{" "}
+          {target.missing.map((id, i) => (
+            <Fragment key={id}>
+              {i > 0 && " / "}
+              <Link href={`/units/${id}`} className="underline">
+                {units[id].title}
+              </Link>
+            </Fragment>
+          ))}
+        </p>
+      )}
       {target === null && <p className="text-sm text-muted-foreground">1件の仕訳を記帳して、画面の使い方を体験します。</p>}
     </div>
   );
