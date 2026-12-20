@@ -183,7 +183,7 @@ content/
   short: 長く使うものの購入代金を、使う期間に分けて費用にする考え方
   summary: 資産の取得原価を、その資産が使われる期間にわたって費用として配分する考え方。収益と費用を同じ期間に対応させるためにある。
   example: 100万円のトラックを5年使うなら、買った年に100万円の費用にするのではなく、毎年20万円ずつ費用にする。
-  requires: [accrual_basis, five_elements]
+  requires: [five_elements]
   related: [depreciation, amortization]
 - id: depreciation
   name: 減価償却
