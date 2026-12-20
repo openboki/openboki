@@ -34,7 +34,7 @@ test("post課題: さかのぼったまま記帳すると、結果ペインが�
   await work.getByRole("button", { name: "予想して記帳する" }).click();
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await next.click();
-  await work.getByPlaceholder("金額(円)").fill("40000");
+  await work.getByPlaceholder("金額(円)").fill("20000");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
   await next.click();
