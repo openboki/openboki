@@ -12,7 +12,7 @@ test("項目が文の仕分けボードで候補に戻したときもかぎ括�
   const item = work.getByRole("button", { name: /3月18日/ }).first();
   await item.click();
   await work.locator("[data-drop=right]").click({ position: { x: 8, y: 8 } });
-  await expect(work.getByRole("status").first()).toHaveText("「3月18日 布2反を買った。10ドゥカートは後で払う」を「右(こちらが彼に負う)」の箱に入れました");
+  await expect(work.getByRole("status").first()).toHaveText("「3月18日 布2反を買った。8ドゥカートは後で払う」を「右(こちらが彼に負う)」の箱に入れました");
   await item.click();
-  await expect(work.getByRole("status").first()).toHaveText("「3月18日 布2反を買った。10ドゥカートは後で払う」を候補に戻しました");
+  await expect(work.getByRole("status").first()).toHaveText("「3月18日 布2反を買った。8ドゥカートは後で払う」を候補に戻しました");
 });
