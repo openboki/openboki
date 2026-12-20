@@ -288,6 +288,9 @@ wrong_patterns:
   - match: { debit: [{ account: cash_over_and_short }] }
     misconception: closing_day_shortage_suspended
     feedback: 現金過不足に預けるのは、決算の日まで原因を調べる時間があるからです。今日が決算の日で原因も分からないので、預ける理由がありません。現金過不足を通さず、左に直接、原因の分からない損の科目である雑損500を書きます。
+  - match: { debit: [{ account: cash }], credit: [{ account: cash_over_and_short }] }
+    no_misconception: 足りなかったのに多かったときに預ける形で書いた取り違えで、預ける誤解か向きの誤解かをこの回答だけでは決められない
+    feedback: 左に現金、右に現金過不足は、金庫のほうが多かったときに預ける形です。今回は帳簿より少なかったので、現金は右に書いて減らします。決算の日で預ける理由もないので、左は雑損500です。
   - match: { credit: [{ account: cash_over_and_short }] }
     misconception: closing_day_shortage_suspended
     feedback: 今回は現金過不足に何も預けていないので、消すものがありません。帳簿の現金もまだ実際より500多いままです。決算の日に分かった差額は現金過不足を通さず、右に現金500と書いて減らします。
