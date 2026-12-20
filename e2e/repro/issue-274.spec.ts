@@ -79,6 +79,7 @@ test("ヴェネツィア式とパチョーリ ステップ6・8の誤答に5要�
   await expect(compareTable(page)).toHaveCount(0);
   await post("絹(フランドル航海)", "30", "利益と損失", "30");
   await next.click();
+  await post("利益と損失", "10", "胡椒(ベイルート航海)", "10");
   await next.click();
   await expect(page.getByText("ステップ8 /")).toBeVisible();
   await fill("利益と損失", "30", "元手", "30");

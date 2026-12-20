@@ -35,6 +35,7 @@ test("ヴェネツィア式とパチョーリ: 便りの文言は仕訳の向き
   await expect(page.getByText("ステップ6 /")).toBeVisible();
   await post(["絹(フランドル航海)", 30], ["利益と損失", 30]);
   await next.click();
+  await post(["利益と損失", 10], ["胡椒(ベイルート航海)", 10]);
   await next.click();
   await expect(page.getByText("ステップ8 /")).toBeVisible();
   await post(["利益と損失", 20], ["元手", 20]);
