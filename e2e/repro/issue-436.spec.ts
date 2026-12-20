@@ -45,9 +45,15 @@ test("#436 貸倒れを見積もる: 5年目のステップにも損益計算書
   await next();
   await expect(guide.getByText(/売上3,200,000は3年分の合計、貸倒引当金繰入6,000は3年目の4,000と4年目の2,000の合計/)).toBeVisible();
 
-  // 5年目の決算のステップに、繰入と戻入が並ぶ理由と、1つの年には片方しか出ないことが書いてある
+  // 5年目の決算のステップに、繰入と今年の分が並ぶ理由と、1つの年には片方しか出ないことが書いてある
+  // (Issue #1067で記帳の課題になり、本文は戻入3,000という答えを言わない)
   await next();
-  await expect(guide.getByText(/5年目だけの損益計算書なら出るのは戻入3,000だけです/)).toBeVisible();
-  await predict({ 資産: "増える", 負債: "変わらない", 純資産: "増える", 収益: "増える", 費用: "変わらない" });
+  await expect(guide.getByText(/5年目だけの損益計算書なら、出るのは今年の分だけです/)).toBeVisible();
+  await work.getByLabel("借方の科目1").fill("貸倒引当金");
+  await work.getByLabel("借方の金額1").fill("3000");
+  await work.getByLabel("貸方の科目1").fill("貸倒引当金戻入");
+  await work.getByLabel("貸方の金額1").fill("3000");
+  await page.getByRole("button", { name: "記帳する" }).click();
+  await ok();
   await expect(page.getByText("繰入6,000は3年目と4年目の分、戻入3,000は今年の分です")).toBeVisible();
 });

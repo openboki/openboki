@@ -226,42 +226,55 @@ entries:
   - { memo: 5年目の売掛金の回収(1年分をまとめて記帳), debit: [{ account: bank_deposit, amount: 850000 }], credit: [{ account: accounts_receivable, amount: 850000 }] }
 ```
 
-## 多すぎる分を戻す
-売掛金150,000円の2%は3,000円です。貸倒引当金には6,000円が入っているので、今度は3,000円多すぎます。
+## 残高と見積額を比べる
+5年目の決算でも、売掛金150,000円の2%を回収できないと見積もります。貸倒引当金には、3年目と4年目に積んだ6,000円が入っています。
 
-多すぎる分は、貸倒引当金から取り除きます。右で増える科目なので、減らすときは左です。相手の右には「[[reversal_of_allowance|貸倒引当金戻入]]」という[[revenue|収益]]を書きます。前の年までに費用にしすぎていた分を、今年のもうけに戻す科目です。
+差額補充法で記帳するのは、残高を今年の見積額に合わせるための差額だけです。残高が見積額に足りなければ、足りない分を貸倒引当金繰入で足します。残高が見積額より多ければ、多すぎる分を貸倒引当金から取り除き、相手には「[[reversal_of_allowance|貸倒引当金戻入]]」という[[revenue|収益]]を書きます。前の年までに費用にしすぎていた分を、今年のもうけに戻す科目です。
 
-記帳すると、損益計算書には3年目と4年目の繰入6,000と今年の戻入3,000が並びます。この画面の帳簿が3年目から続いているからで、5年目だけの損益計算書なら出るのは戻入3,000だけです。差額補充法では、1つの年に記帳するのは繰入か戻入のどちらか片方だけです。
+この画面の帳簿は3年目から続いているので、記帳すると損益計算書には3年目と4年目の繰入6,000と今年の分が並びます。5年目だけの損益計算書なら、出るのは今年の分だけです。差額補充法では、1つの年に記帳するのは繰入か戻入のどちらか片方だけです。
 
-記帳の前に、5つの要素がどう動くか予想してみましょう。資産のマイナスが減ると、資産はどうなるでしょう。
+今年は足すのでしょうか、戻すのでしょうか。見積額を計算して残高と比べ、記帳しましょう。費用が増えるのと収益が増えるのは、それぞれどちら側でしたか。貸倒引当金は右で増える科目なので、減らすなら反対側です。
+
+```figure
+type: taccount
+alt: 貸倒引当金のT勘定。右側に3年目の4,000円と4年目の2,000円があり、残高は6,000円。今年の見積額と比べて、足すか戻すかを決める
+account: allowance_for_doubtful_accounts
+credit:
+  - { label: 3年目の決算, amount: 4000 }
+  - { label: 4年目の決算, amount: 2000 }
+```
 
 ```task
-type: predict
-transaction: 5年目の決算にあたり、売掛金150,000円に対して2%の貸倒れを見積もった。貸倒引当金の残高は6,000円であり、多すぎる3,000円を戻し入れた
-entry:
+type: post
+transaction: 5年目の決算にあたり、売掛金150,000円に対して2%の貸倒れを見積もった。貸倒引当金の残高は6,000円であり、差額補充法で処理する
+answer:
   debit: [{ account: allowance_for_doubtful_accounts, amount: 3000 }]
   credit: [{ account: reversal_of_allowance, amount: 3000 }]
-answer: { asset: increase, liability: none, equity: increase, revenue: increase, expense: none }
 wrong_patterns:
-  - match: { asset: decrease }
+  - match: { swapped: true }
     misconception: allowance_direction_confused
-    feedback: 貸倒引当金は資産のマイナスです。マイナスが3,000減るので、資産の合計は増えます。
-  - match: { asset: none }
-    misconception: allowance_leaves_assets_unchanged
-    feedback: 売掛金は動きませんが、資産のマイナスである貸倒引当金が3,000減ります。差し引きで資産は増えます。
-  - match: { liability: decrease }
-    misconception: allowance_as_liability
-    feedback: 貸倒引当金は負債ではなく、資産のマイナスです。負債は動きません。
-  - match: { expense: decrease }
+    feedback: 貸倒引当金は右で増える科目なので、減らすときは左です。貸倒引当金戻入は収益なので右に書きます。左右を入れ替えてみましょう。
+  - match: { debit: [{ account: provision_for_doubtful_accounts }] }
+    misconception: allowance_replenished_when_excess
+    feedback: 貸倒引当金にはもう6,000が入っています。今年の見積額と比べると、残高のほうが多くありませんか。多いときは積むのではなく、多すぎる分を貸倒引当金から取り除きます。
+  - match: { credit: [{ account: provision_for_doubtful_accounts }] }
     misconception: allowance_reversal_reduces_expense
-    feedback: 帳簿では貸倒引当金繰入を減らさず、貸倒引当金戻入という収益の科目で記録します。前の年までに費用にしすぎた分を、今年のもうけに戻す科目です。
-  - match: { revenue: none }
-    no_misconception: 戻入が収益であることの見落としで、どの誤解かをこの回答だけでは決められない
-    feedback: 多すぎた3,000は、貸倒引当金戻入という収益になります。
-  - match: { equity: none }
-    no_misconception: 収益と純資産のつながりの見落としで、貸倒引当金の考え方の誤りではない
-    feedback: 収益が増えると当期純利益が増え、そのぶん純資産も増えます。
-hint: 貸倒引当金(資産のマイナス)が減って資産が増え、貸倒引当金戻入(収益)が増えます。
+    feedback: 多すぎる分は前の年までに費用にしたものです。帳簿では貸倒引当金繰入を減らさず、貸倒引当金戻入という収益の科目で記録します。
+  - match: { debit: [{ account: allowance_for_doubtful_accounts, amount: 6000 }] }
+    no_misconception: 残高をすべて戻す洗替法の形で、差額補充法の考え方の誤解ではない
+    feedback: 残高6,000をすべて戻しています。差額補充法では、残高を今年の見積額に合わせるのに多すぎる分だけを戻します。
+  - match: { credit: [{ account: accounts_receivable }] }
+    misconception: allowance_direct_writeoff
+    feedback: 売掛金は動きません。この年に貸倒れは起きていないので、消す売掛金はありません。多すぎる分の相手は、貸倒引当金戻入という収益です。
+  - match: { debit: [{ account: cash }] }
+    misconception: allowance_estimate_as_cash_outflow
+    feedback: 見積もりを直すだけなので、お金は動きません。多すぎる分を貸倒引当金から取り除き、相手は貸倒引当金戻入です。
+  - match: { debit: [{ account: bank_deposit }] }
+    misconception: allowance_estimate_as_cash_outflow
+    feedback: 見積もりを直すだけなので、お金は動きません。多すぎる分を貸倒引当金から取り除き、相手は貸倒引当金戻入です。
+  - match: { unbalanced: true }
+    feedback: 左の合計と右の合計がそろっていません。どちらも同じ金額にしましょう。
+hint: 150,000 × 0.02 = 3,000。残高6,000は見積額より3,000多いので、左に貸倒引当金3,000、右に貸倒引当金戻入3,000です。
 success: 貸倒引当金が3,000になり、売掛金150,000の2%とそろいました。損益計算書に並ぶ繰入6,000は3年目と4年目の分、戻入3,000は今年の分です。足りなければ足し、多ければ戻す。どちらも、残高を今年の見積額に合わせる差額補充法です。
 ```
 
