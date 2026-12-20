@@ -24,7 +24,7 @@ test("雑損3,000の誤答に通信費へ移した2,000の案内と誤解が出�
   await page.getByPlaceholder(/金額/).first().fill("1000");
   await work.getByRole("button", { name: "確認する" }).click();
   await next.click();
-  await expect(page.getByText("ステップ5 / 8")).toBeVisible();
+  await expect(page.getByText("ステップ5 / 9")).toBeVisible();
   await entry("雑損", "現金過不足", "3000");
   const status = page.getByRole("status").filter({ hasText: "もう一歩" });
   await expect(status).toBeVisible();

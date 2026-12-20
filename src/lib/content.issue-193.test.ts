@@ -16,15 +16,12 @@ describe("金庫のお金が合わない「多かったときは」の仕訳", (
     expect(prose).toContain("金庫のほうが帳簿より2,000円多かった");
   });
 
-  it("超過の記帳と、決算での雑益への振り替えが並ぶ", () => {
+  // 決算での雑益への振り替えは、見本ではなく次のステップの課題にした(Issue #983)
+  it("超過の記帳だけを見本として示す", () => {
     expect(journals).toEqual([
       [
         { side: "debit", accountName: "現金", amount: 2000 },
         { side: "credit", accountName: "現金過不足", amount: 2000 },
-      ],
-      [
-        { side: "debit", accountName: "現金過不足", amount: 2000 },
-        { side: "credit", accountName: "雑益", amount: 2000 },
       ],
     ]);
   });

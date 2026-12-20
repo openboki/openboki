@@ -43,7 +43,10 @@ test("仕分けで雑損を負債に入れると「よくある思い込み」�
   await expect(solved).toBeVisible();
   await next.click();
   await next.click();
-  await expect(page.getByText("ステップ7 / 8")).toBeVisible();
+  await post("現金過不足", "雑益", "2000");
+  await expect(solved).toBeVisible();
+  await next.click();
+  await expect(page.getByText("ステップ8 / 9")).toBeVisible();
 
   work = await workspace(page);
   const board = work.getByRole("group", { name: "仕分けボード" });

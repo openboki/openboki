@@ -23,9 +23,9 @@ const wrongTwice = async (page: Page) => {
 
 const backAndForth = async (page: Page) => {
   await page.getByRole("button", { name: "← 前へ" }).click();
-  await expect(page.getByText("ステップ1 / 8")).toBeVisible();
+  await expect(page.getByText("ステップ1 / 9")).toBeVisible();
   await next(page).click();
-  await expect(page.getByText("ステップ2 / 8")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 9")).toBeVisible();
 };
 
 test.beforeEach(async ({ page }) => {
@@ -33,7 +33,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/units/cash-and-deposits/cash-over-and-short");
   await page.getByRole("button", { name: "今はしない" }).click({ timeout: 15000 });
   await next(page).click();
-  await expect(page.getByText("ステップ2 / 8")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 9")).toBeVisible();
   await wrongTwice(page);
 });
 
@@ -46,7 +46,7 @@ test("「続きから」で引き継いだ誤答回数も、前へ→次へで�
   await page.evaluate(() => sessionStorage.clear());
   await page.reload();
   await page.getByRole("button", { name: "続きから" }).click();
-  await expect(page.getByText("ステップ2 / 8")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 9")).toBeVisible();
   await expect(page.getByRole("button", { name: "答えを見る" })).toBeVisible();
   await backAndForth(page);
   await expect(page.getByRole("button", { name: "答えを見る" })).toBeVisible();

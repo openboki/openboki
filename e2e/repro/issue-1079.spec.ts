@@ -7,7 +7,7 @@ test("金庫のお金が合わない ステップ2: 雑益の誤答に付く誤�
   await page.goto("/units/cash-and-deposits/cash-over-and-short");
   await page.getByRole("button", { name: "今はしない" }).click({ timeout: 15000 }).catch(() => {});
   await page.getByRole("button", { name: "次へ →" }).click();
-  await expect(page.getByText("ステップ2 / 8")).toBeVisible();
+  await expect(page.getByText("ステップ2 / 9")).toBeVisible();
   const work = page.getByRole("region", { name: "ワークスペース" });
   await work.getByLabel("借方の科目1").fill("現金過不足");
   await work.getByLabel("借方の金額1").fill("3000");
