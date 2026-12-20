@@ -26,8 +26,17 @@ describe("預かったお金、仮のお金 ステップ9の仕分けボード",
 describe("whyが要素を否定する科目", () => {
   const denying = accountList.filter((a) => a.why.split(/(?<=。)/).some((s) => deniedElement(s) !== undefined));
 
-  it("5科目で、否定している要素が1つに決まる", () => {
-    expect(denying.map((a) => a.id).sort()).toEqual(["accumulated_depreciation", "advance_payment", "advance_received", "advances_paid", "deposits_received"]);
+  it("8科目で、否定している要素が1つに決まる", () => {
+    expect(denying.map((a) => a.id).sort()).toEqual([
+      "accumulated_depreciation",
+      "accumulated_depreciation_equipment",
+      "advance_payment",
+      "advance_received",
+      "advances_paid",
+      "deposits_received",
+      "gain_on_sale_of_fixed_assets",
+      "loss_on_sale_of_fixed_assets",
+    ]);
     for (const a of denying) {
       const negations = a.why.split(/(?<=。)/).filter((s) => s.endsWith("ではありません。"));
       expect(negations, a.id).toHaveLength(1);

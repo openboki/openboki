@@ -142,6 +142,9 @@ wrong_patterns:
   - match: { credit: [{ account: equipment }] }
     misconception: vehicle_is_equipment
     feedback: 備品はコーヒーマシンのような機器の科目です。軽バンは車両運搬具なので、右では車両運搬具1,200,000を消します。
+  - match: { debit: [{ account: depreciation_expense, amount: 300000 }] }
+    no_misconception: 累計額を消す行を費用の減価償却費と書いた科目の取り違え。差額を減価償却費にした誤解の説明は書き済みの売却損を書けと言うことになり当たらない(Issue #894)
+    feedback: 車両運搬具減価償却累計額300,000は、決算のたびに積んできた車両運搬具のマイナスです。売るときは積んであるのと同じ車両運搬具減価償却累計額を左に書いて消します。減価償却費と書くと、売った年の費用が300,000増えるうえ、累計額300,000が帳簿に残ったままになります。
   - match: { debit: [{ account: depreciation_expense }] }
     misconception: sale_difference_as_depreciation
     feedback: 減価償却費は、使った期間の分として決算で計上する費用です。帳簿価額と売った金額の差50,000は、固定資産売却損という別の費用で記録します。
@@ -284,6 +287,9 @@ wrong_patterns:
   - match: { debit: [{ account: accumulated_depreciation }] }
     misconception: accumulated_depreciation_any_asset
     feedback: 減価償却累計額は、資産ごとの累計額をまとめて呼ぶ総称です。帳簿では科目名ごとに別の勘定になるので、総称で消しても備品減価償却累計額の150,000は残ります。積んであるのと同じ備品減価償却累計額を左に書きましょう。
+  - match: { debit: [{ account: depreciation_expense, amount: 150000 }] }
+    no_misconception: 累計額を消す行を費用の減価償却費と書いた科目の取り違え。「帳簿から軽バンを消す」の同じ形と対(Issue #894)
+    feedback: 備品減価償却累計額150,000は、決算のたびに積んできた備品のマイナスです。売るときは積んであるのと同じ備品減価償却累計額を左に書いて消します。減価償却費と書くと、売った年の費用が150,000増えるうえ、累計額150,000が帳簿に残ったままになります。
   - match: { unbalanced: true, credit: [{ account: gain_on_sale_of_fixed_assets }] }
     no_misconception: 売却益の行は書いていて金額の打ち間違いなので、下の書き漏れの案内に流さない(Issue #422)
     feedback: 左の合計と右の合計がそろっていません。どちらも630,000にしましょう。
