@@ -68,7 +68,7 @@ describe("ステップ9: 追加で払った後の現金の残高", () => {
   });
   it.each([
     ["払った分を左に足した", 780000, "outflow_on_debit"],
-    ["資産の合計から引いた", 1280000, "cash_is_only_asset"],
+    ["資産の合計から引いた", 1280000, "total_assets_as_cash"],
   ] as const)("%s誤答に誤解が付く", (_, value, misconception) => {
     const r = gradeCalc(task, value);
     expect(r.correct).toBe(false);

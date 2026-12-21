@@ -42,9 +42,9 @@ test("当期純利益に売上だけ・現金の残高に資産の合計を答�
   await work.getByRole("button", { name: "確認する" }).click();
   await next();
 
-  // ステップ9: 資産の合計1,330,000から引いた1,280,000を現金の残高と答える(#976で問いを現金の残高に変えた)
+  // ステップ9: 資産の合計1,330,000から引いた1,280,000を現金の残高と答える(#976で問いを現金の残高に変え、#1178で誤解の向きを合わせた)
   await amount.fill("1280000");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(page.getByText("もう一歩", { exact: true })).toBeVisible();
-  await expect(page.getByText("よくある思い込み: 資産は現金だけ")).toBeVisible();
+  await expect(page.getByText("よくある思い込み: 資産の合計と現金の残高の取り違え")).toBeVisible();
 });
