@@ -1524,7 +1524,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
                 check();
               }}
             >
-              {/* fieldsetをdisabledにすると行内の用語ボタンまで押せなくなるので、radioだけを無効にする(Issue #391) */}
+              {/* fieldsetごとdisabledにせず、radioだけを無効にする(Issue #391) */}
               <fieldset className="space-y-1">
                 <legend className="mb-1 flex items-center gap-1 text-sm font-semibold">
                   誤りのある行を選ぶ
@@ -1555,8 +1555,10 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
                               setRepeated(0);
                             }}
                           />
-                          <span className="min-w-0 flex-1">
-                            <PostedEntry posted={p} accounts={accountMap} />
+                          {/* 左右の科目は出さない。写し忘れの行だけ片側が空と見えると、試算の差を読まずに解けてしまう(Issue #1102) */}
+                          <span className="flex min-w-0 flex-1 gap-2">
+                            <span className="min-w-0 flex-1">{p.memo}</span>
+                            <span className="font-mono tabular-nums">{entryAmount(p.entry).toLocaleString("ja-JP")}</span>
                           </span>
                         </label>
                       </li>
@@ -1917,6 +1919,12 @@ function TaskText({ text, onAmount, currency }: { text: string; onAmount?: (digi
       </button>
     ),
   );
+}
+
+/** 仕訳1件の金額。片側が空の行でも書いてある側の額を返す */
+function entryAmount(entry: JournalEntry): number {
+  const sum = (lines: JournalEntry["debit"]) => lines.reduce((acc, l) => acc + l.amount, 0);
+  return Math.max(sum(entry.debit), sum(entry.credit));
 }
 
 /** 記帳済みの仕訳1件。debugの写し忘れの行は片側が空になる */

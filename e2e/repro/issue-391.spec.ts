@@ -3,8 +3,9 @@ import { test, expect, devices } from "@playwright/test";
 const { defaultBrowserType: _ignored, ...iPhone } = devices["iPhone 13"];
 test.use(iPhone);
 
-// 行の一覧を包むfieldsetをdisabledにすると、行内の用語ボタンまで無効になっていた
-test("debugを正解した後も、行の科目名から用語のポップオーバーを開ける", async ({ page }) => {
+// 行の一覧を包むfieldsetをdisabledにすると、行内の用語ボタンまで無効になっていた。
+// Issue #1102で一覧から科目名が消えたので、正解後も一覧の行を読める(無効になるのはradioだけ)ことを確かめる
+test("debugを正解した後も、行の一覧の取引文を読める", async ({ page }) => {
   await page.goto("/units/birth-of-double-entry/venture-profit-and-double-entry");
   const skip = page.getByRole("button", { name: "今はしない" });
   if (await skip.isVisible().catch(() => false)) await skip.click();
@@ -41,8 +42,7 @@ test("debugを正解した後も、行の科目名から用語のポップオー
   await tab("ワークスペース");
   // 正解後に行を選び直せない挙動は保つ
   for (const radio of await work.getByRole("radio").all()) await expect(radio).toBeDisabled();
-  const term = work.locator("label").filter({ has: page.getByRole("radio") }).first().getByRole("button", { name: "現金" });
-  await expect(term).toBeEnabled();
-  await term.tap();
-  await expect(page.getByRole("dialog", { name: "現金" })).toBeVisible();
+  const row = work.locator("label").filter({ has: page.getByRole("radio") }).first();
+  await expect(row).toContainText("ワイン10樽を80ドゥカートで買った");
+  await expect(row).toBeVisible();
 });
