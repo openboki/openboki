@@ -380,6 +380,9 @@ wrong_patterns:
   - match: { debit: [{ account: merchandise_inventory }] }
     misconception: purchase_is_asset
     feedback: 豆を買ったときは資産にしません。「仕入」という費用を左に書き、運賃込みの金額にします。
+  - match: { credit: [{ account: merchandise_inventory }] }
+    misconception: purchase_is_asset
+    feedback: 返品は、元の仕入の取り消しです。豆を買ったときに左に書いたのは仕入なので、返した4,000は右に仕入で書きます。繰越商品は使いません。
   - match: { debit: [{ account: cash }] }
     misconception: return_reverses_whole_entry
     feedback: 運賃800は運送会社に払い終えていて、豆を返しても戻ってきません。返品で取り消すのは返した豆の代金4,000の分だけで、現金が戻る行は書きません。
