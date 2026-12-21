@@ -312,6 +312,9 @@ wrong_patterns:
   - match: { debit: [{ account: interest_expense, amount: 1500 }] }
     misconception: interest_on_original_principal
     feedback: 1,500円は借りた当初の300,000円で計算した利息です。前のステップで100,000円を返したので、今の元本は200,000円。200,000 × 2% × 3/12で計算し直しましょう。
+  - match: { debit: [{ account: interest_expense, amount: 500 }] }
+    no_misconception: 今回返す100,000円だけに利息を付けたもので、利息の元本を取引文の「残っている借入金200,000円」から読み落とした。返した元本に付ける誤解とは逆向きで、既存の誤解には当たらない
+    feedback: 500円は今回返す100,000円に対する利息です。利息が付くのは、返す前に残っていた元本の200,000円全部なので、200,000 × 2% × 3/12で計算し直しましょう。
   - match: { debit: [{ account: interest_expense, amount: 3000 }] }
     no_misconception: 前に払った半年分の金額をそのまま書いたもので、元本と期間が変わったことの読み落とし。考え方の誤解ではない
     feedback: 3,000円は元本300,000円の半年分の利息です。今は元本が200,000円で、期間も3か月分なので、式に入れる数字を変えて計算し直しましょう。
