@@ -14,15 +14,15 @@ scenario:
     - { account: bank_deposit, amount: 199000 }
     - { account: checking_account, amount: 72500 }
     - { account: petty_cash, amount: 30000 }
+    - { account: accounts_receivable, amount: 15000 }
     - { account: accounts_receivable_other, amount: 50000 }
     - { account: equipment, amount: 680000 }
     - { account: accounts_payable, amount: 30000 }
     - { account: accounts_payable_other, amount: 80000 }
-    - { account: advance_received, amount: 5000 }
     - { account: loans_payable, amount: 200000 }
     - { account: capital_stock, amount: 1000000 }
     - { account: retained_earnings, amount: 40000 }
-    - { account: sales, amount: 110000 }
+    - { account: sales, amount: 130000 }
     - { account: purchases, amount: 95000 }
     - { account: rent_expense, amount: 50000 }
     - { account: communication_expense, amount: 6000 }

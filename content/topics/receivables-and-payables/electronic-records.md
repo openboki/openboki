@@ -13,21 +13,19 @@ sources:
 scenario:
   company: カフェ「マメノキ」
   opening:
-    - { account: cash, amount: 249000 }
+    - { account: cash, amount: 251000 }
     - { account: bank_deposit, amount: 152000 }
     - { account: checking_account, amount: 102500 }
     - { account: petty_cash, amount: 30000 }
-    - { account: advances_paid, amount: 2000 }
-    - { account: accounts_receivable, amount: 80000 }
+    - { account: accounts_receivable, amount: 95000 }
     - { account: equipment, amount: 680000 }
     - { account: notes_payable, amount: 20000 }
     - { account: accounts_payable, amount: 45000 }
     - { account: accounts_payable_other, amount: 80000 }
-    - { account: advance_received, amount: 5000 }
     - { account: loans_payable, amount: 200000 }
     - { account: capital_stock, amount: 1000000 }
     - { account: retained_earnings, amount: 40000 }
-    - { account: sales, amount: 250000 }
+    - { account: sales, amount: 270000 }
     - { account: purchases, amount: 160000 }
     - { account: rent_expense, amount: 50000 }
     - { account: salaries_expense, amount: 100000 }
@@ -71,7 +69,7 @@ right:
 
 お金が動く日は手形と同じで、記録した[[maturity_date|支払期日]]です。その日に、払う側の口座から受け取る側の口座へ自動で払われます。
 
-今月の店は、問屋から豆45,000円分を掛けで[[purchase|仕入れ]]、近所の会社に豆を80,000円で掛けで売りました。どちらも記帳してあり、結果の表の[[accounts_payable|買掛金]]45,000と[[accounts_receivable|売掛金]]80,000がそれです。
+今月の店は、問屋から豆45,000円分を掛けで[[purchase|仕入れ]]、近所の会社に豆を80,000円で掛けで売りました。どちらも記帳してあり、結果の表の[[accounts_payable|買掛金]]45,000と、[[accounts_receivable|売掛金]]95,000のうちの80,000がそれです。残りの15,000は、前に手付金つきで売ったコーヒーの代金です。
 
 ## 買掛金を記録に置き換える
 ```illustration
@@ -199,9 +197,9 @@ wrong_patterns:
   - match: 145000
     no_misconception: 未払金まで足した問いの読み違いで、考え方の誤りではない
     feedback: 145,000は未払金80,000まで足した額です。未払金は口約束の後払いで、手形でも電子の記録でもありません。
-  - match: 350000
+  - match: 345000
     no_misconception: 負債の合計を答えた問いの読み違いで、考え方の誤りではない
-    feedback: 350,000は負債の合計です。そのうち、手形と電子の記録で払うと約束したものだけを足しましょう。
+    feedback: 345,000は負債の合計です。そのうち、手形と電子の記録で払うと約束したものだけを足しましょう。
 hint: 支払手形20,000 + 電子記録債務45,000。
 success: 合わせて65,000円です。支払手形20,000と電子記録債務45,000が、それぞれの期日に当座預金から引き落とされます。当座預金の残高は102,500なので、いまのところ足ります。
 ```
@@ -275,7 +273,7 @@ wrong_patterns:
     misconception: receivable_collection_is_sale
     feedback: 売上は、豆を渡した日にもう記録してあります。今日は、持っていた権利がお金に変わっただけで、収益は増えません。
 hint: 電子記録債権(資産)が消えて、同じ金額が普通預金(資産)に入ります。
-success: 電子記録債権が消え、普通預金が232,000に増えました。資産の中で、権利がお金に変わっただけです。売上は250,000のままです。
+success: 電子記録債権が消え、普通預金が232,000に増えました。資産の中で、権利がお金に変わっただけです。売上は270,000のままです。
 ```
 
 ## 約束の形を見分ける
