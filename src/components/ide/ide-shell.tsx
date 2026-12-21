@@ -133,6 +133,18 @@ function replayEntries(steps: IdeStep[], upto: number): Posted[] {
   return posted;
 }
 
+/** ステップに入った時点で自動的に積む仕訳。observeの仕訳と、debugの誤りを含んだままの仕訳 */
+function enteredEntries(steps: IdeStep[], index: number): Posted[] {
+  const s = steps[index];
+  if (s.task.type !== "observe" && s.task.type !== "debug") return [];
+  return s.task.entries.map((e) => ({ step: index, memo: e.memo ?? s.title, entry: e }));
+}
+
+/** 単元を開いた時点の帳簿。最初のステップは画面を開いた時点で表示され、goToを通らないので、その自動記帳分もここで積む(Issue #1166) */
+export function initialPosted(steps: IdeStep[]): Posted[] {
+  return enteredEntries(steps, 0);
+}
+
 /** debugのステップの記帳のうち、index行目を直した仕訳に置き換える。行の見出し(memo)は元の行のまま */
 function fixDebugRow(posted: Posted[], step: number, index: number, entry: JournalEntry): Posted[] {
   let row = 0;
@@ -227,7 +239,7 @@ function isRepeatedClick(e: MouseEvent<HTMLElement>) {
 export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, incomeStatementTerm, misconceptions, narratives, returnTitles }: Props) {
   const accountMap = useMemo(() => new Map(accounts.map((a) => [a.id, a])), [accounts]);
   const [stepIndex, setStepIndex] = useState(0);
-  const [posted, setPosted] = useState<Posted[]>(() => replayEntries(unit.steps, 0));
+  const [posted, setPosted] = useState<Posted[]>(() => initialPosted(unit.steps));
   const [draft, setDraft] = useState<EditableEntry>(emptyEntry);
   // postを最後に採点したときの仕訳。比較表を採点した答えに固定する(Issue #129)
   const [gradedEntry, setGradedEntry] = useState<JournalEntry | null>(null);
@@ -364,7 +376,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
     window.history.replaceState(null, "", url);
   };
   const restartTour = () => {
-    setPosted(replayEntries(unit.steps, 0));
+    setPosted(initialPosted(unit.steps));
     answered.current.clear();
     goTo(0);
     setReached(0);
@@ -722,10 +734,8 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
     setViewUpto(null);
     setPane("guide");
     // observeの仕訳はステップに入った時点で自動的に記帳する。debugの仕訳も、誤りを含んだまま記帳済みとして積む
-    if ((target.task.type === "observe" || target.task.type === "debug") && target.task.entries.length > 0) {
-      const entries = target.task.entries;
-      setPosted((prev) => (prev.some((p) => p.step === index) ? prev : [...prev, ...entries.map((e) => ({ step: index, memo: e.memo ?? target.title, entry: e }))]));
-    }
+    const entered = enteredEntries(unit.steps, index);
+    if (entered.length > 0) setPosted((prev) => (prev.some((p) => p.step === index) ? prev : [...prev, ...entered]));
     const sessionAnswer = answered.current.get(index);
     if (sessionAnswer !== undefined) restoreStep(index, sessionAnswer);
     else if (resumeGraded.current?.step === index) {
@@ -760,7 +770,7 @@ export function IdeShell({ unit, accounts, netIncomeTerm, balanceSheetTerm, inco
 
   // 完了した単元を未完了に戻したあと、この画面もステップ1から未回答にする(Issue #492)。DBはResetUnitDialogが戻し終えている
   const restart = () => {
-    setPosted(replayEntries(unit.steps, 0));
+    setPosted(initialPosted(unit.steps));
     answered.current.clear();
     celebratedSteps.current.clear();
     resumeAdopted.current = true;
