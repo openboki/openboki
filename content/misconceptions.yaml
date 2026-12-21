@@ -24,6 +24,12 @@ misconceptions:
     correct: 資産の合計は、現金や備品など会社が持っている財産を全部足した、負債を引く前の金額。そこから負債を引いた残りが純資産で、貸借対照表では左の資産 = 右の負債 + 純資産になる
     concepts: [asset, equity, balance_sheet]
     remediation: bookkeeping-basics/five-elements
+  - id: total_assets_as_cash
+    name: 資産の合計と現金の残高の取り違え
+    description: 現金の残高を聞かれて、貸借対照表の資産の合計から計算している。備品のような現金以外の資産まで、現金として数えている
+    correct: 現金の残高は、現金のT勘定の左の合計から右の合計を引いた差で、備品など他の資産は含まない。貸借対照表の資産の合計は、現金と備品のように科目ごとの残高を全部足した金額で、現金そのものではない
+    concepts: [asset, balance, t_account]
+    remediation: bookkeeping-basics/five-elements
   - id: revenue_equals_cash_in
     name: お金が入れば収益
     description: 現金が入ってくれば収益、出ていけば費用だと思っている。借入による入金を収益と考えてしまう
