@@ -91,8 +91,10 @@ export function gradePost(task: TaskOf<"post">, entry: JournalEntry, accounts?: 
   const hasAllLines = (e: JournalEntry) => sides.every((side) => e[side].every((c) => entry[side].some((l) => l.account === c.account && l.amount === c.amount)));
   if (answers.some(hasAllLines)) return ng(EXTRA_LINES);
   // 科目の取り違えを貸借逆にして書いた仕訳。入れ替えた形に当たるパターンの誤解を付け、組み合わせのパターンを課題ごとに書かずに済ませる(Issue #1125)
+  // パターンが名指ししない側も正解の同じ側の科目だけで書けていることを求める。そうでないと正しく書けていた側まで逆だと言う(Issue #1182)
   const flipped = { debit: entry.credit, credit: entry.debit };
-  const behind = task.wrong_patterns.find((p) => !p.match.swapped && matches(p, inAnswers, flipped));
+  const unnamedRight = (p: (typeof task.wrong_patterns)[number]) => sides.every((side) => p.match[side] || flipped[side].every((l) => inAnswers(side, l.account)));
+  const behind = task.wrong_patterns.find((p) => !p.match.swapped && unnamedRight(p) && matches(p, inAnswers, flipped));
   if (behind) return ng(SWAPPED_AND + behind.feedback, behind.misconception);
   // 誤りの行が2本以上あると、どのパターンも相手の行を説明できない。ほかのパターンが名指しする行も説明済みとみなし、
   // 誤解の付くパターンを返す(Issue #702)

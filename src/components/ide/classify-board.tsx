@@ -23,7 +23,8 @@ interface Props {
 const POOL_ID = "pool";
 const CHIP_CLASS = "rounded-full border px-3 min-h-10 text-sm select-none touch-manipulation";
 // 5列の箱は1列が80px前後なので、余白と文字を詰めて4文字の科目名を1行に収める(Issue #358)
-const BIN_CHIP_CLASS = "rounded-full border px-1.5 min-h-10 text-xs select-none touch-manipulation";
+// 長い科目名は3行に折れ、rounded-fullでは丸みが文字にかかるので角丸にする(Issue #1181)
+const BIN_CHIP_CLASS = "rounded-md border px-1.5 py-1.5 min-h-10 text-xs select-none touch-manipulation";
 // 任意の箱の項目は文になるので、折り返しても読める角丸にする
 const LONG_CHIP_CLASS = "rounded-md border px-3 py-1 min-h-10 text-sm text-left select-none touch-manipulation";
 // 5要素でない箱は色を持たない
@@ -61,7 +62,7 @@ function Chip({ item, long, inBin, selected, wrong, pressed, disabled, onPress }
       className={`${long ? LONG_CHIP_CLASS : inBin ? BIN_CHIP_CLASS : CHIP_CLASS} ${disabled ? "" : "cursor-grab"} ${isDragging ? "opacity-40" : ""} ${selected ? "border-primary bg-primary text-primary-foreground" : wrong ? "border-error-fg relative border-dashed text-error-fg bg-background" : "bg-background"}`}
     >
       {/* 色を見分けにくくても誤りの札が分かるよう、破線と角の「!」でも示す(Issue #778)。角に置くのは、科目名の幅を増やして狭い箱で折らないため(#358) */}
-      {wrong && <span aria-hidden className="absolute -top-1.5 -left-1 grid place-items-center size-4 rounded-full bg-error-fg text-background text-[10px] font-bold leading-none">!</span>}
+      {wrong && <span aria-hidden className="absolute -top-3 -left-1.5 grid place-items-center size-4 rounded-full bg-error-fg text-background text-[10px] font-bold leading-none">!</span>}
       {item.label}
       {wrong && <span className="sr-only">(間違い)</span>}
     </motion.button>

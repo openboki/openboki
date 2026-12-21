@@ -68,6 +68,9 @@ wrong_patterns:
   - match: { credit: [{ account: bank_deposit }] }
     misconception: deposit_is_cash
     feedback: 数えて足りなかったのは金庫の現金です。普通預金の残高は変わっていないので、右で減らすのは現金のほうです。
+  - match: { debit: [{ account: bank_deposit }] }
+    no_misconception: 差額の預け先の取り違え。足りない3,000を口座へ移したわけではないが、振り替えでお金が動く誤解(決算の手続き)とは場面が違う
+    feedback: 足りない3,000は口座へ移したのではなく、原因の分からない不足です。普通預金は動いていないので、左は理由が分かるまで差額を預けておく現金過不足です。
   - match: { credit: [{ account: miscellaneous_gain }] }
     misconception: shortage_is_gain
     feedback: 数えたら現金は帳簿より少なかったので、得(収益)の雑益ではありません。帳簿の現金を右で減らし、理由が分かるまで差額は現金過不足の左に預けます。
