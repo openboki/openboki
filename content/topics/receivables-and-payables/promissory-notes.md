@@ -362,7 +362,7 @@ misconceptions:
     checking_account: credit_purchase_paid_in_cash
     cash: credit_purchase_paid_in_cash
   buy_with_check:
-    notes_payable: check_reduces_deposit_at_clearing
+    notes_payable: check_treated_as_note
     accounts_payable: issued_check_leaves_payable
     cash: check_is_cash
   sell_for_note:
@@ -370,7 +370,7 @@ misconceptions:
     checking_account: note_received_is_money
     notes_payable: notes_receivable_payable_confused
   sell_for_check:
-    notes_receivable: received_check_is_receivable
+    notes_receivable: check_treated_as_note
     checking_account: received_check_is_checking_account
   payable_to_note:
     checking_account: note_reduces_deposit_at_issue
