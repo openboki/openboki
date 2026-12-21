@@ -94,6 +94,9 @@ wrong_patterns:
   - match: { credit: [{ account: cash }] }
     misconception: credit_purchase_as_cash_payment
     feedback: 代金はまだ払っていません。いま増えたのは、こちらがニッコロに負う分です。
+  - match: { debit: [{ account: cash }] }
+    no_misconception: 買った物を左に書く場所の取り違え。現金を左に書いて増やしているので、後払いで現金が減るという誤解には当たらない
+    feedback: 現金は受け取っていないので、現金のページは動きません。買ったのは絹なので、左は絹(フランドル航海)のページに100です。
   - match: { credit: [{ account: giovanni }] }
     misconception: personal_account_wrong_party
     feedback: 絹を買った相手はニッコロです。ジョヴァンニのページは彼との貸し借りだけを書く場所なので、右はニッコロのページにします。
