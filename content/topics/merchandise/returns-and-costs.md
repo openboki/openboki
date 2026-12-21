@@ -371,6 +371,12 @@ wrong_patterns:
   - match: { debit: [{ account: travel_expense }] }
     misconception: incidental_cost_separate
     feedback: この運賃はお店が負担する仕入れの運賃なので、豆の値段の一部です。別の費用に分けず、仕入に含めて20,800にしましょう。
+  - match: { debit: [{ account: communication_expense }] }
+    misconception: incidental_cost_separate
+    feedback: この運賃はお店が負担する仕入れの運賃なので、豆の値段の一部です。別の費用に分けず、仕入に含めて20,800にしましょう。
+  - match: { debit: [{ account: supplies_expense }] }
+    misconception: incidental_cost_separate
+    feedback: この運賃はお店が負担する仕入れの運賃なので、豆の値段の一部です。別の費用に分けず、仕入に含めて20,800にしましょう。
   - match: { debit: [{ account: miscellaneous_loss }] }
     misconception: incidental_cost_separate
     feedback: この運賃はお店が負担する仕入れの運賃なので、豆の値段の一部です。別の費用に分けず、仕入に含めて20,800にしましょう。
@@ -386,6 +392,9 @@ wrong_patterns:
   - match: { debit: [{ account: cash }] }
     misconception: return_reverses_whole_entry
     feedback: 運賃800は運送会社に払い終えていて、豆を返しても戻ってきません。返品で取り消すのは返した豆の代金4,000の分だけで、現金が戻る行は書きません。
+  - match: { debit: [{ account: bank_deposit }] }
+    misconception: credit_purchase_paid_in_cash
+    feedback: 掛けで買った豆なので、返しても口座にお金は戻ってきません。月末に払う金額が減るので、左は普通預金ではなく買掛金4,000です。
   - match: { debit: [{ account: accounts_payable, amount: 4800 }] }
     misconception: return_reverses_whole_entry
     feedback: 問屋に払う義務から引いてもらえるのは、返した豆の代金4,000だけです。運賃800は運送会社に払ったもので問屋への義務ではないので、買掛金は4,800ではなく4,000減ります。
