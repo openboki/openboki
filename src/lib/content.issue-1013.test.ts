@@ -14,7 +14,8 @@ describe("ヴェネツィア式とパチョーリ ステップ5: 絹の口のも
     const r = gradeCalc(calcTask("birth-of-double-entry/venetian-method-and-pacioli", 4), 230);
     expect(r.correct).toBe(false);
     expect(r.misconception).toBe("venture_adds_both_sides");
-    expect(r.feedback).toContain("右130から左100を引いた30");
+    // 誤答の説明に正解の30は書かない(Issue #1197)
+    expect(r.feedback).toContain("右の売れた額から左のかかった額を引いて");
   });
   it("正解の30は変わらない", () => {
     expect(gradeCalc(calcTask("birth-of-double-entry/venetian-method-and-pacioli", 4), 30).correct).toBe(true);
