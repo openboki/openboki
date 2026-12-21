@@ -19,7 +19,7 @@ test("前受金を「後で払う義務」に含めない(ステップ7)", () =>
 });
 
 test("前受金の誤答文は返金ではなく渡す義務を主に置く(ステップ7)", () => {
-  const pattern = unit.steps[6].task.wrong_patterns.find((p: { match: number }) => p.match === 310000);
+  const pattern = unit.steps[6].task.wrong_patterns.find((p: { match: number }) => p.match === 210000);
   expect(pattern.feedback).not.toContain("返す可能性のあるお金");
   expect(pattern.feedback).toContain("渡す義務");
 });

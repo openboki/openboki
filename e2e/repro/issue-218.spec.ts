@@ -77,7 +77,7 @@ test("ステップ5: 豆の残額を未払金にすると買掛金だと説明�
 
 test("ステップ7: 未収入金まで負債に足すと理由を返す", async ({ page }) => {
   await goToStep(page, 7);
-  await page.getByPlaceholder("金額(円)").fill("365000");
+  await page.getByPlaceholder("金額(円)").fill("265000");
   await page.getByRole("button", { name: "確認する" }).click();
   await expectExplained(page, "受け取る権利");
 });
