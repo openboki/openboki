@@ -1080,6 +1080,12 @@ misconceptions:
     correct: 他人が振り出した小切手はすぐお金に換えられるので現金として扱うが、手形は満期日までお金に換えられない。持っているのは満期日に受け取る権利なので、受取手形という資産で記録し、入金された日に預金へ移す
     concepts: [promissory_note, maturity_date, check]
     remediation: receivables-and-payables/promissory-notes
+  - id: check_treated_as_note
+    name: 小切手を手形と同じに扱う
+    description: 小切手も手形も代金を受け払いする紙だと考えて、受け取った小切手を受取手形、振り出した小切手を支払手形で記録してしまう
+    correct: 小切手は銀行に持ち込めばその日にお金に換わるので、受け取れば現金、振り出せば当座預金で書く。手形は満期日までお金が動かないので、受け取れば受取手形、振り出せば支払手形で書く。違いは、お金に換わる日が今日か満期日かにある
+    concepts: [check, promissory_note, maturity_date]
+    remediation: receivables-and-payables/promissory-notes
   - id: note_as_trade_account
     name: 掛けと手形を同じ科目で書く
     description: 手形で受け払いする代金を売掛金・買掛金のまま書いたり、口約束の掛けを受取手形・支払手形で書いたりする。後で受け払いする約束を、形を問わず1つの科目にまとめている
