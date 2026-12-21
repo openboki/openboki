@@ -12,8 +12,9 @@ test("売れ残りと売上原価 ステップ1: 仕入132,000が前の単元の
   const result = page.getByRole("region", { name: "結果" });
   await expect(result).toContainText(/仕入\s*132,000/);
 
-  // 本文が、前の単元の132,000は1年目4か月分の累計で、ここの132,000は2年目1年分だと断る
-  await expect(guide).toContainText("前の単元を終えたときの仕入も132,000円でした");
+  // 本文が、前の単元の仕入は1年目4か月分の累計で、ここの132,000は2年目1年分だと断る
+  // (前の単元の終わりの仕入は#906でステップ7が足されて148,800になった。#1149)
+  await expect(guide).toContainText("前の単元を終えたときの仕入は148,800円でした");
   await expect(guide).toContainText("1年目の4か月分の累計");
   await expect(guide).toContainText("2年目の1年分の仕入");
 
