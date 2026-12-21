@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-// 「商品以外の後払いと手付金」ステップ7で、豆の買掛金を手付金を差し引かず40,000で足した325,000を答えると、
+// 「商品以外の後払いと手付金」ステップ7で、豆の買掛金を手付金を差し引かず40,000で足した225,000を答えると、
 // ステップ5で付く誤解「手付金を消さずに買掛金を全額にする」が付かず汎用文だけが出ていた
-test("負債の合計を買掛金を全額で数えた325,000と答えると、手付金を差し引かない誤解の説明が出る", async ({ page }) => {
+test("負債の合計を買掛金を全額で数えた225,000と答えると、手付金を差し引かない誤解の説明が出る", async ({ page }) => {
   const work = page.getByRole("region", { name: "ワークスペース" });
   const next = () => page.getByRole("button", { name: "次へ →" }).click();
   const done = () => expect(page.getByRole("status").filter({ hasText: "できました" })).toBeVisible();
@@ -41,7 +41,7 @@ test("負債の合計を買掛金を全額で数えた325,000と答えると、�
   await done();
   await next();
   await expect(page.getByText("ステップ7 / 9")).toBeVisible();
-  await work.getByPlaceholder(/金額/).fill("325000");
+  await work.getByPlaceholder(/金額/).fill("225000");
   await work.getByRole("button", { name: "確認する" }).click();
   const status = page.getByRole("status").filter({ hasText: "もう一歩" });
   await expect(status).toBeVisible();

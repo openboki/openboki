@@ -45,7 +45,7 @@ test("商品以外の後払いと手付金の最後の課題が、前受金を�
   await done();
   await next.click();
   await predict();
-  await page.getByPlaceholder("金額(円)").fill("315000");
+  await page.getByPlaceholder("金額(円)").fill("215000");
   await work.getByRole("button", { name: "確認する" }).click();
   await done();
   await next.click();

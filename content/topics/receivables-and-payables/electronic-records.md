@@ -14,7 +14,7 @@ scenario:
   company: カフェ「マメノキ」
   opening:
     - { account: cash, amount: 251000 }
-    - { account: bank_deposit, amount: 152000 }
+    - { account: bank_deposit, amount: 51000 }
     - { account: checking_account, amount: 102500 }
     - { account: petty_cash, amount: 30000 }
     - { account: accounts_receivable, amount: 95000 }
@@ -22,7 +22,7 @@ scenario:
     - { account: notes_payable, amount: 20000 }
     - { account: accounts_payable, amount: 45000 }
     - { account: accounts_payable_other, amount: 80000 }
-    - { account: loans_payable, amount: 200000 }
+    - { account: loans_payable, amount: 100000 }
     - { account: capital_stock, amount: 1000000 }
     - { account: retained_earnings, amount: 40000 }
     - { account: sales, amount: 270000 }
@@ -34,7 +34,7 @@ scenario:
     - { account: supplies_expense, amount: 6500 }
     - { account: travel_expense, amount: 20000 }
     - { account: interest_income, amount: 2000 }
-    - { account: interest_expense, amount: 3000 }
+    - { account: interest_expense, amount: 4000 }
 ---
 
 ## 紙をやめて記録にする
@@ -197,9 +197,9 @@ wrong_patterns:
   - match: 145000
     no_misconception: 未払金まで足した問いの読み違いで、考え方の誤りではない
     feedback: 145,000は未払金80,000まで足した額です。未払金は口約束の後払いで、手形でも電子の記録でもありません。
-  - match: 345000
+  - match: 245000
     no_misconception: 負債の合計を答えた問いの読み違いで、考え方の誤りではない
-    feedback: 345,000は負債の合計です。そのうち、手形と電子の記録で払うと約束したものだけを足しましょう。
+    feedback: 245,000は負債の合計です。そのうち、手形と電子の記録で払うと約束したものだけを足しましょう。
 hint: 支払手形20,000 + 電子記録債務45,000。
 success: 合わせて65,000円です。支払手形20,000と電子記録債務45,000が、それぞれの期日に当座預金から引き落とされます。当座預金の残高は102,500なので、いまのところ足ります。
 ```
@@ -273,7 +273,7 @@ wrong_patterns:
     misconception: receivable_collection_is_sale
     feedback: 売上は、豆を渡した日にもう記録してあります。今日は、持っていた権利がお金に変わっただけで、収益は増えません。
 hint: 電子記録債権(資産)が消えて、同じ金額が普通預金(資産)に入ります。
-success: 電子記録債権が消え、普通預金が232,000に増えました。資産の中で、権利がお金に変わっただけです。売上は270,000のままです。
+success: 電子記録債権が消え、普通預金が131,000に増えました。資産の中で、権利がお金に変わっただけです。売上は270,000のままです。
 ```
 
 ## 約束の形を見分ける

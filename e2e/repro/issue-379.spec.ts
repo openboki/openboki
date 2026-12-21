@@ -55,7 +55,7 @@ test("商品以外の後払いと手付金で、似た4科目の取り違えに�
   await next();
   await predict();
   await next();
-  await work.getByPlaceholder(/^金額\(/).fill("315000");
+  await work.getByPlaceholder(/^金額\(/).fill("215000");
   await work.getByRole("button", { name: "確認する" }).click();
   await next();
 

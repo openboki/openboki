@@ -17,7 +17,7 @@ test("預かったお金、仮のお金: 期首に前受金が無く、売掛金
   await expect(result.locator("[data-account=cash]")).toContainText("272,000");
 });
 
-test("約束を紙にする: 期首に前受金と立替金が無く、負債合計は前受金なしの310,000で正解する", async ({ page }) => {
+test("約束を紙にする: 期首に前受金と立替金が無く、負債合計は前受金なしの210,000で正解する", async ({ page }) => {
   const result = page.getByRole("region", { name: "結果" });
   const work = page.getByRole("region", { name: "ワークスペース" });
   const guide = page.getByRole("region", { name: "ガイド" });
@@ -39,12 +39,12 @@ test("約束を紙にする: 期首に前受金と立替金が無く、負債合
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
 
   await next();
-  await expect(guide).toContainText("買掛金30,000、未払金80,000、借入金200,000でした");
+  await expect(guide).toContainText("買掛金30,000、未払金80,000、借入金100,000でした");
   await expect(guide).not.toContainText("前受金");
-  await work.getByPlaceholder(/金額/).fill("310000");
+  await work.getByPlaceholder(/金額/).fill("210000");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(page.getByText("できました", { exact: true })).toBeVisible();
-  await expect(page.getByText("負債の合計は310,000円で、手形を渡す前と同じです")).toBeVisible();
+  await expect(page.getByText("負債の合計は210,000円で、手形を渡す前と同じです")).toBeVisible();
 });
 
 test("紙をやめて記録にする: 期首が約束を紙にするの終わり(現金251,000、売掛金95,000、売上270,000)と合う", async ({ page }) => {
