@@ -1071,13 +1071,13 @@ misconceptions:
   - id: note_reduces_deposit_at_issue
     name: 手形を振り出した日に当座預金が減る
     description: 約束手形を小切手と同じに扱い、振り出した日に当座預金を減らしてしまう
-    correct: 小切手は受け取った相手がすぐお金に換えられるので、振り出した日に当座預金を減らす。手形は満期日までお金に換えられないので、振り出した日は支払手形という負債を書き、当座預金は満期日に減らす
+    correct: 小切手は受け取った相手がすぐお金に換えられるので、振り出した日に当座預金を減らす。手形は満期日が来るまで払われないので、振り出した日は支払手形という負債を書き、当座預金は満期日に減らす
     concepts: [promissory_note, maturity_date, check]
     remediation: receivables-and-payables/promissory-notes
   - id: note_received_is_money
     name: 受け取った手形はもうお金
     description: 受け取った約束手形を、受け取った小切手と同じように現金や預金として記録してしまう
-    correct: 他人が振り出した小切手はすぐお金に換えられるので現金として扱うが、手形は満期日までお金に換えられない。持っているのは満期日に受け取る権利なので、受取手形という資産で記録し、入金された日に預金へ移す
+    correct: 他人が振り出した小切手はすぐお金に換えられるので現金として扱うが、手形は満期日が来るまで振り出した人から払ってもらえない。持っているのは満期日に受け取る権利なので、受取手形という資産で記録し、入金された日に預金へ移す
     concepts: [promissory_note, maturity_date, check]
     remediation: receivables-and-payables/promissory-notes
   - id: check_treated_as_note
