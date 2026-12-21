@@ -11,7 +11,7 @@ scenario:
   company: カフェ「マメノキ」
   opening:
     - { account: cash, amount: 272000 }
-    - { account: bank_deposit, amount: 199000 }
+    - { account: bank_deposit, amount: 98000 }
     - { account: checking_account, amount: 72500 }
     - { account: petty_cash, amount: 30000 }
     - { account: accounts_receivable, amount: 15000 }
@@ -19,7 +19,7 @@ scenario:
     - { account: equipment, amount: 680000 }
     - { account: accounts_payable, amount: 30000 }
     - { account: accounts_payable_other, amount: 80000 }
-    - { account: loans_payable, amount: 200000 }
+    - { account: loans_payable, amount: 100000 }
     - { account: capital_stock, amount: 1000000 }
     - { account: retained_earnings, amount: 40000 }
     - { account: sales, amount: 130000 }
@@ -30,7 +30,7 @@ scenario:
     - { account: supplies_expense, amount: 6500 }
     - { account: travel_expense, amount: 2000 }
     - { account: interest_income, amount: 2000 }
-    - { account: interest_expense, amount: 3000 }
+    - { account: interest_expense, amount: 4000 }
 ---
 
 ## アルバイトの給料日

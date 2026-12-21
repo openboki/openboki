@@ -25,7 +25,7 @@ async function reachClassify(page: Page) {
   await next();
   await post(page, "買掛金", "支払手形", 30000);
   await next();
-  await work.getByPlaceholder(/金額/).fill("310000");
+  await work.getByPlaceholder(/金額/).fill("210000");
   await work.getByRole("button", { name: "確認する" }).click();
   await expect(page.getByRole("status").filter({ hasText: "できました" })).toBeVisible();
   await next();

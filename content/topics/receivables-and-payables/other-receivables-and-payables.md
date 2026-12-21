@@ -11,11 +11,11 @@ scenario:
   company: カフェ「マメノキ」
   opening:
     - { account: cash, amount: 277000 }
-    - { account: bank_deposit, amount: 199000 }
+    - { account: bank_deposit, amount: 98000 }
     - { account: checking_account, amount: 72500 }
     - { account: petty_cash, amount: 30000 }
     - { account: equipment, amount: 650000 }
-    - { account: loans_payable, amount: 200000 }
+    - { account: loans_payable, amount: 100000 }
     - { account: capital_stock, amount: 1000000 }
     - { account: retained_earnings, amount: 40000 }
     - { account: sales, amount: 110000 }
@@ -26,7 +26,7 @@ scenario:
     - { account: supplies_expense, amount: 6500 }
     - { account: travel_expense, amount: 2000 }
     - { account: interest_income, amount: 2000 }
-    - { account: interest_expense, amount: 3000 }
+    - { account: interest_expense, amount: 4000 }
 ---
 
 ## 商品以外の売り買い
@@ -298,31 +298,31 @@ success: 現金が増え、前受金5,000が負債に並びました。コーヒ
 ```task
 type: calc
 question: いまの負債の合計はいくらですか(円)
-answer: 315000
+answer: 215000
 wrong_patterns:
-  - match: 310000
+  - match: 210000
     misconception: advance_received_is_revenue
     feedback: 前受金5,000も負債です。まだ渡していないコーヒーの分は、これから渡す義務として残っています。
-  - match: 235000
+  - match: 135000
     no_misconception: 未払金80,000の足し忘れで、負債でないと考えたかはこの回答だけでは決められない
     feedback: 椅子の未払金80,000を忘れていませんか。
-  - match: 285000
+  - match: 185000
     no_misconception: 買掛金30,000の足し忘れで、負債でないと考えたかはこの回答だけでは決められない
     feedback: 豆の残額の買掛金30,000も負債です。
-  - match: 325000
+  - match: 225000
     misconception: advance_not_cleared_on_receipt
-    feedback: 325,000は手付金10,000の分が余計に入った額です。豆の買掛金は、先に払った手付金10,000を差し引いた残りの30,000だけです。40,000で数えると、もう払った分まで負債に載ります。
+    feedback: 225,000は手付金10,000の分が余計に入った額です。豆の買掛金は、先に払った手付金10,000を差し引いた残りの30,000だけです。40,000で数えると、もう払った分まで負債に載ります。
   - match: 115000
-    no_misconception: この単元で増えた負債だけを足し、開店時からある借入金200,000を落とした足し忘れで、負債の考え方の誤りではない
-    feedback: 115,000はこの単元で増えた負債だけの合計です。開店のときからある借入金200,000も、いまの負債です。
-  - match: 365000
+    no_misconception: この単元で増えた負債だけを足し、前の単元から残っている借入金100,000を落とした足し忘れで、負債の考え方の誤りではない
+    feedback: 115,000はこの単元で増えた負債だけの合計です。開店のときに借りて、前の単元で200,000を返した残りの借入金100,000も、いまの負債です。
+  - match: 265000
     misconception: nontrade_receivable_payable_confused
-    feedback: 365,000は未収入金50,000まで足した額です。未収入金は「後で受け取る権利」なので資産で、負債には入りません。
-  - match: 1304500
+    feedback: 265,000は未収入金50,000まで足した額です。未収入金は「後で受け取る権利」なので資産で、負債には入りません。
+  - match: 1203500
     no_misconception: 貸借対照表の右側の合計をそのまま読んだ表の読み違いで、負債の考え方の誤りではない
-    feedback: 1,304,500は結果の貸借対照表の「負債・純資産合計」で、負債に純資産(資本金など)まで足した額です。後で果たす義務である負債だけを足しましょう。
-hint: 借入金200,000 + 未払金80,000 + 買掛金30,000 + 前受金5,000。
-success: 負債の合計は315,000円。お金を払う義務が3種類と、商品を渡す義務が1種類並んでいます。
+    feedback: 1,203,500は結果の貸借対照表の「負債・純資産合計」で、負債に純資産(資本金など)まで足した額です。後で果たす義務である負債だけを足しましょう。
+hint: 借入金100,000 + 未払金80,000 + 買掛金30,000 + 前受金5,000。
+success: 負債の合計は215,000円。お金を払う義務が3種類と、商品を渡す義務が1種類並んでいます。
 ```
 
 ## 予約の品を渡す
