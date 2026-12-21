@@ -13,8 +13,9 @@ scenario:
     - { account: cash, amount: 180000 }
     - { account: bank_deposit, amount: 900000 }
     - { account: prepaid_expense, amount: 90000 }
-    - { account: equipment, amount: 600000 }
+    - { account: equipment, amount: 660000 }
     - { account: accrued_expense, amount: 4000 }
+    - { account: accounts_payable_other, amount: 60000 }
     - { account: loans_payable, amount: 600000 }
     - { account: capital_stock, amount: 1000000 }
     - { account: retained_earnings, amount: 166000 }
