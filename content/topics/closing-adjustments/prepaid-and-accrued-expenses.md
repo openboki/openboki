@@ -271,43 +271,48 @@ success: 当期純利益は86,000円増えて、30,000円から116,000円にな�
 ## 似た名前を見分ける
 前払費用と未払費用には、名前のよく似た科目があります。[[advance_payment|前払金]]と[[accounts_payable_other|未払金]]です。
 
-前払金は商品を受け取る前に払う手付金、未払金は備品を買ったときのような、商品以外の代金の後払いでした。どちらも、1回の売り買いの代金です。前払費用と未払費用は、保険・家賃・利息・給料のように、期間を決めて続けて受けるサービスで使います。払った期間と受けた期間のずれを、決算で直すための科目です。
+前払金と未払金は、1回の売り買いの代金を、先に払うときと後で払うときの科目でした。前払費用と未払費用は、期間を決めて続けて受けるサービスで、払った期間と受けた期間のずれを決算で直すための科目です。どちらの組も「先に払う」「後で払う」は同じで、違いは何の代金かです。
 
-決算の日の6つの場面を、使う科目の箱へ分けてみましょう。
+決算整理をしているあいだに、注文してあった新しいレジが店に届きました。代金60,000円は来月払います。レジは売り物ではなく、店で長く使う物です。この「来月払う」は、未払費用でしょうか、未払金でしょうか。1回の売り買いの代金か、期間で受けるサービスかで決めて、記帳してみましょう。
 
 ```task
-type: classify
-labels:
-  prepaid_expense: 前払費用
-  accrued_expense: 未払費用
-  advance_payment: 前払金
-  accounts_payable_other: 未払金
-items:
-  - { id: insurance_ahead, label: 払済みの来期の保険料, answer: prepaid_expense }
-  - { id: wages_due, label: 3月の給料、来月払う, answer: accrued_expense }
-  - { id: beans_deposit, label: 豆の注文の手付金, answer: advance_payment }
-  - { id: fridge_due, label: 冷蔵庫の代金、来月払う, answer: accounts_payable_other }
-  - { id: rent_ahead, label: 払済みの4月分の家賃, answer: prepaid_expense }
-  - { id: interest_due, label: 今期の利息、返済日に払う, answer: accrued_expense }
-misconceptions:
-  insurance_ahead:
-    advance_payment: deferral_vs_advance_confused
-    accrued_expense: prepaid_accrued_confused
-  wages_due:
-    accounts_payable_other: deferral_vs_advance_confused
-    prepaid_expense: prepaid_accrued_confused
-  beans_deposit:
-    prepaid_expense: deferral_vs_advance_confused
-  fridge_due:
-    accrued_expense: deferral_vs_advance_confused
-  rent_ahead:
-    advance_payment: deferral_vs_advance_confused
-    accrued_expense: prepaid_accrued_confused
-  interest_due:
-    accounts_payable_other: deferral_vs_advance_confused
-    prepaid_expense: prepaid_accrued_confused
-hint: 1回の売り買いの代金なら前払金か未払金、期間で受けるサービスなら前払費用か未払費用です。先に払ってあるのか、まだ払っていないのかも確かめましょう。
-success: 保険料と家賃は先に払ってある分なので前払費用、給料と利息はまだ払っていない分なので未払費用です。手付金は前払金、冷蔵庫の代金は未払金で、こちらは1回の売り買いの代金です。
+type: post
+transaction: 注文してあった新しいレジ(店で長く使う物)が届いた。代金60,000円は来月払う
+answer:
+  debit: [{ account: equipment, amount: 60000 }]
+  credit: [{ account: accounts_payable_other, amount: 60000 }]
+wrong_patterns:
+  - match: { swapped: true }
+    misconception: debit_means_increase
+    feedback: 備品は資産なので左で増えます。未払金は後で払う義務なので、右で増えます。左右を入れ替えてみましょう。
+  - match: { credit: [{ account: accrued_expense }] }
+    misconception: deferral_vs_advance_confused
+    feedback: 未払費用は、利息のように期間を決めて続けて受けるサービスの、受けたのにまだ払っていない分です。レジの代金は1回の買い物の代金なので、後で払う義務は未払金です。
+  - match: { credit: [{ account: accounts_payable }] }
+    misconception: nontrade_as_trade
+    feedback: 買掛金は、商品の代金の後払いです。レジは売り物ではないので、代金の後払いは未払金です。
+  - match: { credit: [{ account: loans_payable }] }
+    misconception: payable_as_loan
+    feedback: お金を借りたわけではありません。レジの代金を来月払う約束は、未払金です。
+  - match: { credit: [{ account: cash }] }
+    misconception: credit_purchase_as_cash_payment
+    feedback: 代金は来月払います。きょうお金は動かないので、右は後で払う義務の未払金です。
+  - match: { credit: [{ account: bank_deposit }] }
+    misconception: credit_purchase_as_cash_payment
+    feedback: 代金は来月払います。きょうお金は動かないので、右は後で払う義務の未払金です。
+  - match: { credit: [{ account: prepaid_expense }] }
+    misconception: prepaid_accrued_confused
+    feedback: 前払費用は、先に払ってあってまだ受けていない分です。レジの代金はまだ払っていないので、右は後で払う義務の未払金です。
+  - match: { debit: [{ account: supplies_expense }] }
+    misconception: no_cost_allocation
+    feedback: レジは店で長く使う物なので、買った日の費用ではなく備品という資産です。
+  - match: { debit: [{ account: purchases }] }
+    no_misconception: 売り物と店で使う物の読み違いで、後払いの科目の考え方の誤りではない
+    feedback: 仕入は、売るための商品を買ったときの科目です。レジは店で使う物なので、左は備品です。
+  - match: { unbalanced: true }
+    feedback: 左の合計と右の合計がそろっていません。どちらも60,000にしましょう。
+hint: レジは長く使う物なので備品で、代金は1回の買い物の後払いです。左に備品60,000、右に未払金60,000です。
+success: 備品が600,000から660,000に増え、貸借対照表の負債に未払金60,000が、未払費用4,000とは別の行で並びました。利息のように期間で受けるサービスの未払いは未払費用、レジの代金のような1回の買い物の後払いは未払金です。費用は動かず、当期純利益は116,000のままです。
 ```
 
 ## ふりかえり
@@ -316,5 +321,7 @@ success: 保険料と家賃は先に払ってある分なので前払費用、�
 先に払ってあって、まだ受けていない分は前払費用です。費用から外し、資産として来期へ送ります。受けたのにまだ払っていない分は未払費用です。費用に足し、負債として来期へ送ります。どちらもお金は動かず、費用と当期純利益が変わります。マメノキでは、3つの整理で当期純利益が30,000円から116,000円になりました。
 
 買った年にまとめて費用にせず、使う年数に分ける減価償却と、考え方は同じです。
+
+名前の似た前払金と未払金は、手付金やレジの代金のような1回の売り買いの代金に使い、期間のずれを直す前払費用・未払費用とは別の科目です。
 
 来期へ送った前払費用90,000円と未払費用4,000円は、来期の帳簿でもう一度、費用とかかわります。次は、来期の期首に、この2つを元へ戻す仕訳です。
