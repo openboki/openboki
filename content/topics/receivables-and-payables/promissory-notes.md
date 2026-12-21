@@ -13,19 +13,18 @@ sources:
 scenario:
   company: カフェ「マメノキ」
   opening:
-    - { account: cash, amount: 249000 }
+    - { account: cash, amount: 251000 }
     - { account: bank_deposit, amount: 152000 }
     - { account: checking_account, amount: 72500 }
     - { account: petty_cash, amount: 30000 }
-    - { account: advances_paid, amount: 2000 }
+    - { account: accounts_receivable, amount: 15000 }
     - { account: equipment, amount: 680000 }
     - { account: accounts_payable, amount: 30000 }
     - { account: accounts_payable_other, amount: 80000 }
-    - { account: advance_received, amount: 5000 }
     - { account: loans_payable, amount: 200000 }
     - { account: capital_stock, amount: 1000000 }
     - { account: retained_earnings, amount: 40000 }
-    - { account: sales, amount: 110000 }
+    - { account: sales, amount: 130000 }
     - { account: purchases, amount: 95000 }
     - { account: rent_expense, amount: 50000 }
     - { account: salaries_expense, amount: 100000 }
@@ -126,27 +125,27 @@ success: 買掛金30,000が消え、支払手形30,000が負債に現れまし�
 ## 負債は減ったか
 手形を渡して、問屋への支払いはひと区切りつきました。では、店が負っている義務は軽くなったでしょうか。
 
-手形を渡す前の負債は、買掛金30,000、[[accounts_payable_other|未払金]]80,000、[[advance_received|前受金]]5,000、[[loans_payable|借入金]]200,000でした。いまの負債の合計を、結果の[[balance_sheet|貸借対照表]]を見ずに計算してから、確かめてみましょう。
+手形を渡す前の負債は、買掛金30,000、[[accounts_payable_other|未払金]]80,000、[[loans_payable|借入金]]200,000でした。いまの負債の合計を、結果の[[balance_sheet|貸借対照表]]を見ずに計算してから、確かめてみましょう。
 
 ```task
 type: calc
 question: 手形を渡したあとの、負債の合計はいくらですか(円)
-answer: 315000
+answer: 310000
 wrong_patterns:
-  - match: 285000
+  - match: 280000
     misconception: note_issue_settles_debt
-    feedback: 285,000は、買掛金30,000を引いただけの額です。手形を渡しても払う義務は消えず、支払手形30,000に置き換わって残っています。
-  - match: 345000
+    feedback: 280,000は、買掛金30,000を引いただけの額です。手形を渡しても払う義務は消えず、支払手形30,000に置き換わって残っています。
+  - match: 340000
     no_misconception: 買掛金を消さずに支払手形を足した二重の計上で、手形の考え方の誤りとは決められない
-    feedback: 345,000は、買掛金30,000を残したまま支払手形30,000を足した額です。同じ30,000の義務が、掛けから手形に置き換わりました。買掛金はもう消えています。
+    feedback: 340,000は、買掛金30,000を残したまま支払手形30,000を足した額です。同じ30,000の義務が、掛けから手形に置き換わりました。買掛金はもう消えています。
   - match: 30000
     no_misconception: 支払手形だけを答えた問いの読み違いで、考え方の誤りではない
-    feedback: 30,000は支払手形だけの額です。未払金、前受金、借入金も足して、負債の合計を答えましょう。
-  - match: 115000
+    feedback: 30,000は支払手形だけの額です。未払金、借入金も足して、負債の合計を答えましょう。
+  - match: 110000
     no_misconception: 借入金200,000の足し忘れで、負債でないと考えたかはこの回答だけでは決められない
-    feedback: 115,000は借入金200,000が入っていない額です。借入金も、いまの負債です。
-hint: 支払手形30,000 + 未払金80,000 + 前受金5,000 + 借入金200,000。
-success: 負債の合計は315,000円で、手形を渡す前と同じです。買掛金が支払手形に置き換わっただけで、義務は1円も減っていません。
+    feedback: 110,000は借入金200,000が入っていない額です。借入金も、いまの負債です。
+hint: 支払手形30,000 + 未払金80,000 + 借入金200,000。
+success: 負債の合計は310,000円で、手形を渡す前と同じです。買掛金が支払手形に置き換わっただけで、義務は1円も減っていません。
 ```
 
 ## 満期日が来る
@@ -284,7 +283,7 @@ wrong_patterns:
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも60,000にしましょう。
 hint: 左に受取手形60,000、右に売上60,000です。
-success: 受取手形60,000が資産に現れ、売上は170,000になりました。現金も預金も、今日は増えていません。
+success: 受取手形60,000が資産に現れ、売上は190,000になりました。現金も預金も、今日は増えていません。
 ```
 
 ## 手形が入金される
@@ -329,7 +328,7 @@ wrong_patterns:
   - match: { unbalanced: true }
     feedback: 左の合計と右の合計がそろっていません。どちらも60,000にしましょう。
 hint: 左に当座預金60,000、右に受取手形60,000です。
-success: 受取手形が消え、当座預金が102,500に増えました。資産の中で、権利がお金に変わっただけです。売上は170,000のままです。
+success: 受取手形が消え、当座預金が102,500に増えました。資産の中で、権利がお金に変わっただけです。売上は190,000のままです。
 ```
 
 ## 支払いの形を見分ける
