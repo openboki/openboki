@@ -717,7 +717,7 @@ misconceptions:
   - id: repayment_is_expense
     name: 返済は費用
     description: 借入金を返したときに、出ていったお金を費用として記録してしまう
-    correct: 返済は「返す義務(借入金)」と預金が同じだけ減る取引で、もうけは変わらない。費用になるのは利息だけ
+    correct: 返済は「返す義務(借入金)」と、返したお金(現金や預金)が同じだけ減る取引で、もうけは変わらない。費用になるのは利息だけ
     concepts: [loan, expense]
     remediation: receivables-and-payables/loans
   - id: lending_is_expense
