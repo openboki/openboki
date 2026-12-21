@@ -196,9 +196,15 @@ wrong_patterns:
   - match: { credit: [{ account: equipment, amount: 420000 }] }
     misconception: accumulated_depreciation_left_on_sale
     feedback: 備品は取得原価の720,000で帳簿に載っています。右で720,000をすべて消し、累計額240,000は左で消しましょう。
+  - match: { credit: [{ account: equipment, amount: 420000 }, { account: gain_on_sale_of_fixed_assets }] }
+    misconception: accumulated_depreciation_left_on_sale
+    feedback: 備品は取得原価の720,000で帳簿に載っています。帳簿価額の420,000で消すと差が売却益に見えますが、右で720,000をすべて消し、累計額240,000を左で消すと、差は20,000の固定資産売却損になります。売却益の行は要りません。
   - match: { credit: [{ account: equipment, amount: 480000 }] }
     misconception: accumulated_depreciation_left_on_sale
     feedback: 480,000は期首の帳簿価額で、帳簿に480,000という金額は載っていません。備品は取得原価の720,000で載っているので、右で720,000をすべて消し、累計額240,000は左で消しましょう。
+  - match: { credit: [{ account: equipment, amount: 480000 }, { account: gain_on_sale_of_fixed_assets }] }
+    misconception: accumulated_depreciation_left_on_sale
+    feedback: 480,000は期首の帳簿価額で、帳簿に480,000という金額は載っていません。備品は取得原価の720,000で載っているので、右で720,000をすべて消し、累計額240,000は左で消しましょう。そうすると差は売却益ではなく、20,000の固定資産売却損になります。
   - match: { credit: [{ account: equipment, amount: 400000 }] }
     misconception: asset_removed_at_sale_price
     feedback: 消すのは売った金額ではなく、帳簿に載っている金額です。備品は取得原価の720,000を右で消します。
