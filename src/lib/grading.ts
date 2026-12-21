@@ -73,8 +73,20 @@ export function gradePost(task: TaskOf<"post">, entry: JournalEntry, accounts?: 
       return named && explained;
     });
   };
+  const inPatterns = (side: (typeof sides)[number], account: string) => inAnswers(side, account) || task.wrong_patterns.some((p) => p.match[side]?.some((w) => w.account === account));
+  // 片側だけを名指しするパターンは反対側の行を見ないので、ほかの誤りの行はそれを名指しするパターンの説明を後ろに並べる。
+  // 1か所だけ直させて2回目の誤答にしない。誤解はattemptsに1件だけ保存するので先頭の1件(Issue #1143)
+  const named = (p: (typeof task.wrong_patterns)[number]) => sides.flatMap((side) => (p.match[side] ?? []).map((w) => `${side}:${w.account}`));
+  const wrongLines = sides.flatMap((side) => entry[side].filter((l) => !inAnswers(side, l.account)).map((l) => `${side}:${l.account}`));
+  const withRest = (first: (typeof task.wrong_patterns)[number]) => {
+    const shown = task.wrong_patterns.reduce(
+      (acc, p) => (named(p).some((k) => wrongLines.includes(k) && !acc.some((q) => named(q).includes(k))) && matches(p, inPatterns) ? [...acc, p] : acc),
+      [first],
+    );
+    return ng(shown.map((p) => p.feedback).join("\n"), first.misconception);
+  };
   const pattern = task.wrong_patterns.find((p) => matches(p, inAnswers));
-  if (pattern) return ng(pattern.feedback, pattern.misconception);
+  if (pattern) return withRest(pattern);
   if (answers.some((e) => sameEntry({ debit: e.credit, credit: e.debit }, entry))) return ng(SWAPPED);
   const hasAllLines = (e: JournalEntry) => sides.every((side) => e[side].every((c) => entry[side].some((l) => l.account === c.account && l.amount === c.amount)));
   if (answers.some(hasAllLines)) return ng(EXTRA_LINES);
@@ -84,9 +96,8 @@ export function gradePost(task: TaskOf<"post">, entry: JournalEntry, accounts?: 
   if (behind) return ng(SWAPPED_AND + behind.feedback, behind.misconception);
   // 誤りの行が2本以上あると、どのパターンも相手の行を説明できない。ほかのパターンが名指しする行も説明済みとみなし、
   // 誤解の付くパターンを返す(Issue #702)
-  const inPatterns = (side: (typeof sides)[number], account: string) => inAnswers(side, account) || task.wrong_patterns.some((p) => p.match[side]?.some((w) => w.account === account));
   const combined = task.wrong_patterns.find((p) => p.misconception && matches(p, inPatterns));
-  if (combined) return ng(combined.feedback, combined.misconception);
+  if (combined) return withRest(combined);
   if (answers.some((e) => sameAccounts(e, entry))) return ng(AMOUNT_WRONG);
   if (accounts) {
     // 比較表と同じくtask.answerとだけ比べる
