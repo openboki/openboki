@@ -151,6 +151,9 @@ wrong_patterns:
   - match: { credit: [{ account: cash }] }
     misconception: deposit_is_cash
     feedback: 取引文は普通預金からの支払いです。現金は動いていないので、右は普通預金です。
+  - match: { credit: [{ account: loans_payable }] }
+    no_misconception: 減った側の科目の取り違え。借入金を右に書くと元本が増えるので、利息で元本が減る誤解には当たらない
+    feedback: 利息を払っても、新しく借りたわけではありません。借入金(元本)は300,000のまま動きません。利息は普通預金から払ったので、右は普通預金です。
   - match: { credit: [{ account: checking_account }] }
     misconception: deposit_kinds_confused
     feedback: 払ったのは普通預金の口座からです。当座預金は別の種類の口座で科目も別なので、右は普通預金です。
