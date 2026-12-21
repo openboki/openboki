@@ -204,6 +204,11 @@ misconceptions:
     liability: contra_as_liability
   depreciation_expense:
     liability: expense_as_liability
+  equipment:
+    expense: expense_at_payment
+  loans_payable:
+    equity: capital_loan_confused
+    revenue: revenue_equals_cash_in
 hint: 備品減価償却累計額は資産のマイナス、減価償却費は費用、備品は資産、借入金は負債です。
 success: 右で増える科目でも、負債とは限りません。備品減価償却累計額は資産の箱に入り、資産を減らす向きに働きます。
 ```
