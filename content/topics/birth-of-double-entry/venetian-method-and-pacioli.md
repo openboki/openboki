@@ -221,6 +221,12 @@ wrong_patterns:
   - match: { debit: [{ amount: 100 }] }
     misconception: venture_cost_as_profit
     feedback: 100は絹にかかった額です。売れた130から引いた30が、この口のもうけです。
+  - match: { debit: [{ amount: 230 }] }
+    misconception: venture_adds_both_sides
+    feedback: 230は絹のページの左100と右130を足した額です。左はかかった額、右は売れた額で、向きが逆なので足しません。右130から左100を引いた30が、ページの右に残っている口のもうけです。
+  - match: { debit: [{ amount: 20 }] }
+    no_misconception: 絹のもうけから胡椒の損を正しく引いて今年のもうけを出しており、口のもうけと今年のもうけを取り違えただけ。ステップ5の同じ20と同じく、損を引かない誤解(year_profit_ignores_loss)には当たらない
+    feedback: 20は絹のもうけ30から胡椒の損10を引いた、今年全体のもうけです。ここで移すのは絹の口だけのもうけで、絹のページの右に残っている30です。胡椒の損は次のステップで別に利益と損失の左へ移し、今年のもうけはそのページで引き算されます。
   - match: { unbalanced: true }
     feedback: 借方と貸方には同じ額を書きます。どちらも30にしましょう。
 hint: 口のもうけは利益と損失の右へ。損なら左へ。
