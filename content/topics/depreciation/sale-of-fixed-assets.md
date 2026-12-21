@@ -133,6 +133,9 @@ wrong_patterns:
   - match: { debit: [{ account: loss_on_sale_of_fixed_assets, amount: 350000 }] }
     misconception: sale_gain_loss_vs_cost
     feedback: 850,000を取得原価の1,200,000と比べています。1年半使った分の300,000はもう減価償却費にしました。左で累計額300,000を消すと、損は帳簿価額900,000との差の50,000になります。
+  - match: { debit: [{ account: cash, amount: 1150000 }, { account: loss_on_sale_of_fixed_assets, amount: 50000 }], credit: [{ account: vehicle, amount: 1200000 }] }
+    misconception: accumulated_depreciation_left_on_sale
+    feedback: 現金、固定資産売却損、車両運搬具はどれも使う科目ですが、積んできた車両運搬具減価償却累計額300,000を左で消す行がありません。累計額を書かずに現金を1,150,000にして合計を合わせていますが、受け取った代金は取引文の850,000です。左に累計額300,000を足し、現金は850,000に戻しましょう。
   - match: { debit: [{ account: accumulated_depreciation_equipment }] }
     misconception: accumulated_depreciation_any_asset
     feedback: 備品減価償却累計額は、コーヒーマシンの価値の減りを積む科目です。軽バンを売るときに消すのは車両運搬具減価償却累計額です。
@@ -266,6 +269,9 @@ wrong_patterns:
   - match: { debit: [{ account: loss_on_sale_of_fixed_assets, amount: 120000 }] }
     misconception: sale_gain_loss_vs_cost
     feedback: 480,000を取得原価の600,000と比べています。左で累計額150,000を消すと、帳簿価額450,000より30,000高く売れたことが分かります。
+  - match: { debit: [{ account: accounts_receivable_other, amount: 630000 }], credit: [{ account: equipment, amount: 600000 }, { account: gain_on_sale_of_fixed_assets, amount: 30000 }] }
+    misconception: accumulated_depreciation_left_on_sale
+    feedback: 未収入金、備品、固定資産売却益はどれも使う科目ですが、積んできた備品減価償却累計額150,000を左で消す行がありません。累計額を書かずに未収入金を630,000にして合計を合わせていますが、後で受け取る代金は取引文の480,000です。左に累計額150,000を足し、未収入金は480,000に戻しましょう。
   - match: { debit: [{ account: loss_on_sale_of_fixed_assets }] }
     misconception: sale_gain_loss_confused
     feedback: 帳簿価額450,000のマシンが480,000で売れました。帳簿価額より高く売れたので、売却損ではなく固定資産売却益を右に書きます。
