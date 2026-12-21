@@ -213,7 +213,7 @@ items:
   - { id: bankrupt, label: 得意先が倒産し、売掛金を受け取れないと決まった, answer: bad_debt }
   - { id: late, label: 得意先の支払いが約束より1か月遅れている, answer: not_bad_debt }
   - { id: returned, label: 納めた豆が傷んでいて、得意先から返品された, answer: not_bad_debt }
-  - { id: vanished, label: 得意先が夜逃げして連絡が取れず、回収をあきらめた, answer: bad_debt }
+  - { id: vanished, label: 得意先が夜逃げして行方が分からず、財産も残っていないので、売掛金を受け取れないとはっきりした, answer: bad_debt }
 misconceptions:
   late:
     bad_debt: late_payment_is_bad_debt
