@@ -184,6 +184,12 @@ wrong_patterns:
   - match: { debit: [{ account: advance_payment, amount: 40000 }], credit: [{ account: accounts_payable }] }
     misconception: order_amount_as_deposit
     feedback: 40,000円は予約した豆の代金の全額です。今日払ったのは、そのうち手付金の10,000円だけなので、前払金も現金も10,000です。残りの30,000円は、豆が届いた日に買掛金になります。今日はまだ払う義務も生まれていません。
+  - match: { credit: [{ account: accounts_payable }] }
+    no_misconception: 手付金を現金で払ったという取引文の読み落としで、考え方の誤解ではない(前払金10,000は合っている)
+    feedback: 前払金10,000は合っています。手付金は今日、手元の現金で払ったので、右で減らすのは現金です。予約しただけでは買掛金は生まれず、残りの30,000は豆が届いた日に買掛金になります。
+  - match: { debit: [{ account: accounts_payable }], credit: [{ account: advance_payment }] }
+    no_misconception: 向きの誤りと、手付金を現金で払ったという取引文の読み落としの組み合わせで、考え方の誤解ではない
+    feedback: 向きと科目の2つが違います。増える前払金(権利)は左、払って減る現金は右です。予約しただけでは買掛金は生まれず、残りの30,000は豆が届いた日に買掛金になります。
   - match: { debit: [{ account: suspense_payment }] }
     misconception: prepaid_asset_accounts_confused
     feedback: 手付金は、予約した豆を受け取るために払ったお金なので前払金です。仮払金は、出張の旅費のように使い道や金額がまだ決まっていないお金を置く科目で、あとの単元で扱います。

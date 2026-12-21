@@ -46,7 +46,7 @@ test("貸倒れの仕分けボードで逆の箱に入れても、案内が日�
     await board.getByRole("button", { name: box }).first().click();
   }
   // 箱に入れたときの読み上げは「「項目」を「ラベル」の箱に入れました」
-  await expect(page.getByRole("status").getByText("「得意先が夜逃げして連絡が取れず、回収をあきらめた」を「貸倒れではない」の箱に入れました", { exact: true })).toBeAttached();
+  await expect(page.getByRole("status").getByText("「得意先が夜逃げして行方が分からず、財産も残っていないので、売掛金を受け取れないとはっきりした」を「貸倒れではない」の箱に入れました", { exact: true })).toBeAttached();
   await page.getByRole("button", { name: "確認する" }).click();
   await expect(page.getByRole("status").getByText("もう一歩")).toBeVisible();
   const text = (await page.getByRole("status").allTextContents()).join("");
